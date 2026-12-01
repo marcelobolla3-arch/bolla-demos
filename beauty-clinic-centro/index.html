@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Beauty Clinic · Centro di controllo (demo interna)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<!--
+  GoatCounter: page /beauty-clinic-centro (optional ?p=). ?internal=1 sets skipgc and loads no counter.
+-->
+<script>
+(function(){
+ var BASE='/beauty-clinic-centro';
+ var m=(location.search+location.hash).match(/[?&#]internal=([01])/);
+ var mo=(location.search+location.hash).match(/[?&#]interno=([01])/);
+ var bollaOff=false;
+ function bollaCookie(on){try{var secure="";try{if(location.protocol==="https:")secure="; Secure";}catch(e){}document.cookie=on?"bolla_internal=1; Path=/; Max-Age=34560000; SameSite=Lax"+secure:"bolla_internal=; Path=/; Max-Age=0; SameSite=Lax";}catch(e){}}
+ function bollaStore(on){try{if(on)localStorage.setItem("skipgc","t");else localStorage.removeItem("skipgc");}catch(e){}bollaCookie(on);}
+ try{var qh=location.search+location.hash;var ia=m?qh.lastIndexOf("internal="):-1;var io=mo?qh.lastIndexOf("interno="):-1;if(ia>=0||io>=0){var bollaOn=(io>ia?mo[1]:m[1])==="1";bollaOff=!bollaOn;bollaStore(bollaOn);}}catch(e){}
+ var internal=false;try{internal=localStorage.getItem("skipgc")==="t";}catch(e){}
+ try{if(!internal&&/(?:^|; )bolla_internal=1(?:;|$)/.test(document.cookie||"")){internal=true;try{localStorage.setItem("skipgc","t");}catch(e){}}else if(internal)bollaCookie(true);}catch(e){}
+ var bollaAudit="";try{var bollaPm=location.search.match(/[?&]p=([^&#]*)/)||location.search.match(/[?&]link_id=([^&#]*)/);if(bollaPm)bollaAudit=decodeURIComponent(bollaPm[1]).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60);}catch(e){}if(bollaAudit.indexOf("bmaudit-")===0){internal=true;if(!bollaOff)bollaStore(true);}
+ var sm=location.search.match(/[?&]p=([^&#]*)/);
+ var tag=sm?decodeURIComponent(sm[1]).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60):"";
+ var q=[]; window.bsTrack=function(sub,title){ if(internal) return;
+   var ep=sub+(tag && sub.indexOf("?p=")<0 ? "?p="+tag : "");
+   if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:ep,title:title||sub,event:true}); else q.push([ep,title||sub]); };
+ if(internal) return;
+ window.goatcounter={no_onload:true};
+ var s=document.createElement("script"); s.async=true; s.src="https://gc.zgo.at/count.js";
+ s.setAttribute("data-goatcounter","https://bollastudio.goatcounter.com/count");
+ s.onload=function(){ try{ window.goatcounter.count({path:BASE+'/'+(tag?'?p='+tag:''),title:'Beauty Clinic Centro demo (v2)'});
+   q.forEach(function(e){window.goatcounter.count({path:e[0],title:e[1],event:true});}); q=[]; }catch(e){} };
+ document.head.appendChild(s);
+})();
+</script>
+</head>
+<body>
+<div class="demo-banner">Demo interna di BOLLA STUDIO · clienti, conversazioni e appuntamenti sono <b>dati di esempio</b> · nessun messaggio, email o scontrino reale · Programma BC = bozza da costruire, non installata</div>
+<header class="top">
+  <a class="brand" href="#panoramica"><img src="img/logo.jpg" alt="" class="logo"><div><div class="bname">Beauty Clinic</div><div class="bsub">Estetica Sartoriale · Centro di controllo</div></div></a>
+  <nav class="tabs" id="tabs">
+    <a data-view="panoramica">Panoramica</a>
+    <a data-view="guida">📖 Guida</a>
+    <a data-view="chat">💬 Demo scritta</a>
+    <a data-view="voce">🎙️ Demo voce</a>
+    <a data-view="inbox">📥 Inbox <span class="badge" id="bInbox"></span></a>
+    <a data-view="agenda">📅 Agenda</a>
+    <a data-view="prenotazioni">🗂️ Prenotazioni</a>
+    <a data-view="followup">🔔 Follow-up</a>
+    <a data-view="richiamate">⏱️ Richiamate 5' <span class="badge red" id="bLead"></span></a>
+    <a data-view="controllo">📲 WhatsApp &amp; Telegram</a>
+    <a data-view="programma">🧩 Programma BC (bozza)</a>
+    <a data-view="listino">💶 Listino</a>
+  </nav>
+  <button id="resetBtn" class="ghost sm" title="Ripristina i dati di esempio">↺ Reset</button>
+</header>
+<main id="main">
+  <section class="view" id="v-panoramica"></section>
+  <section class="view" id="v-guida"></section>
+  <section class="view" id="v-chat"></section>
+  <section class="view" id="v-voce"></section>
+  <section class="view" id="v-inbox"></section>
+  <section class="view" id="v-agenda"></section>
+  <section class="view" id="v-prenotazioni"></section>
+  <section class="view" id="v-followup"></section>
+  <section class="view" id="v-richiamate"></section>
+  <section class="view" id="v-controllo"></section>
+  <section class="view" id="v-programma"></section>
+  <section class="view" id="v-listino"></section>
+</main>
+<div id="toast" class="toast"></div>
+<div id="modal" class="modal" hidden><div class="modal-card" id="modalCard"></div></div>
+<script src="data.js"></script>
+<script src="seed.js"></script>
+<script src="engine.js"></script>
+<script src="agent.js"></script>
+<script src="bc.js"></script>
+<script src="guida.js"></script>
+<script src="vendor/elevenlabs-client.js"></script>
+<script src="ai.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

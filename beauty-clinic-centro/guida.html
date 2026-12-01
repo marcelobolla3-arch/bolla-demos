@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Guida alla demo · Beauty Clinic · Centro di controllo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+body{background:var(--bg)}
+.gtop{display:flex;align-items:center;gap:12px;padding:10px 20px;background:#fff;border-bottom:1px solid var(--line)}
+.gtop .bname{font-size:22px}.gtop .sp{flex:1}
+.gwrap{max-width:1000px;margin:0 auto;padding:22px 16px 60px}
+.gfig img{max-width:100%}
+@media print{
+  @page{size:A4;margin:14mm 12mm}
+  body{background:#fff;font-size:12.5px}
+  .demo-banner{background:#fff;color:#2f3432;border:1px solid #2f3432}
+  .gtop a.gbtn,.g-act,.g-cta{display:none!important}
+  .card,.g-hero,tr,.gfig{break-inside:avoid}.gnum,.gbody h3{break-after:avoid}
+  .gstep{box-shadow:none}.card{box-shadow:none}.g-hero{box-shadow:none}
+  .g-h{break-after:avoid}
+  .gfig img{max-height:120mm;width:auto;max-width:100%;margin:0 auto}
+  .gwrap{padding:0}
+}
+</style>
+</head>
+<body>
+<div class="demo-banner">Demo interna di BOLLA STUDIO · clienti, conversazioni e appuntamenti sono <b>dati di esempio</b> · nessun messaggio, email o scontrino reale · Programma BC = bozza da costruire, non installata</div>
+<div class="gtop"><img class="logo" src="img/logo.jpg" alt=""><div><div class="bname">Beauty Clinic</div><div class="bsub">Estetica Sartoriale · Guida alla demo</div></div><div class="sp"></div><a class="gbtn" href="index.html#guida">Apri la demo</a></div>
+<div class="gwrap" id="root"></div>
+<script src="guida.js"></script>
+<script>document.getElementById("root").innerHTML = Guida.html({ img: true });</script>
+<noscript>Per vedere la guida serve JavaScript attivo, oppure apri la scheda «Guida» dentro la demo (index.html#guida).</noscript>
+</body>
+</html>
