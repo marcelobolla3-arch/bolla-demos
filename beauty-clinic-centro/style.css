@@ -167,7 +167,34 @@ table.t{width:100%;border-collapse:collapse;background:#fff;font-size:14px}table
 .flowline{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:13px}.flowline span{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px}.flowline .mid{background:#e3f5ec}.flowline .new{border:2px dashed var(--mint2);background:#fff8e6}.flowline b{color:var(--mint2)}
 .days button i.ex{font-size:9px;color:#8a5a00;font-style:normal}.days button i.vv{font-size:10px;color:#226b4b;font-style:normal}
 @media(max-width:760px){.conn{grid-template-columns:1fr!important}}
-/* Programma BC (bozza) */
+/* Programma BC (demo) */
+.honest{background:#fff8e6;border:1px solid #f1dfb0;border-radius:12px;padding:8px 12px;font-size:13px;color:#6b5420;margin-bottom:10px}
+.bcsub{margin-bottom:12px}.note.bcnote{display:grid;gap:4px;font-size:13.5px;background:#f3faf6;border-color:#d5ebe0;color:var(--ink)}
+.fisc{border:2px solid #e9dcc0;background:linear-gradient(180deg,#fffdf8,#fff)}.fisc-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.flow5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}.flow5 div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:12.5px}.flow5 b{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--mint);color:#173b2d;align-items:center;justify-content:center;font-size:11px;margin-right:4px}
+.scform{display:grid;grid-template-columns:1fr 1.2fr .8fr;gap:10px;align-items:end}.scform .sc-r{grid-column:1/3}.scform .sc-b{align-self:end}.scform label{display:block}.scform select,.scform input,.ldform input:not([type=checkbox]),.ldform select{width:100%}
+.scrow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 10px;border:1px solid var(--line);border-radius:12px;margin-top:8px}.scrow.on{border-color:var(--mint2);background:#f3fbf7}
+.ldform{margin-top:12px;padding:12px;border:2px solid var(--mint2);border-radius:14px;background:#f8fcfa}.ldform h4{margin:0 0 8px}.ldform label{display:block}
+.sedrow{display:grid;grid-template-columns:1fr 200px 84px;gap:6px;align-items:center;margin-top:6px}
+.manual{margin-top:14px;font-size:13.5px}.manual summary{cursor:pointer;color:var(--mint3);font-weight:500}
+.receipt{position:relative;overflow:hidden}.receipt .wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transform:rotate(-12deg);font-size:19px;font-weight:700;color:rgba(162,53,48,.13);pointer-events:none;letter-spacing:.08em}
+.vcard .vhead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.att{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.pdfl{display:inline-block;font-size:13px;padding:5px 11px;border-radius:999px;background:#fdf1f0;color:#a23530;border:1px solid #f3c9c6;text-decoration:none;font-weight:500}.pdfl:hover{background:#fbe3e1}
+.apbox{margin-top:10px;padding:10px 12px;border-radius:12px;background:#f3faf6;border:1px solid #d5ebe0}.aprow{font-size:13px;margin-top:5px}
+.email{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px;background:#fbfdfc}
+.docph{border:1px dashed #cbbf9a;background:#fffdf7;border-radius:10px;padding:12px;font-size:13px;margin:8px 0}
+.tl3{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}.tl3 span{font-size:11.5px;padding:3px 8px;border-radius:999px;background:#f0f2f1;color:#8a948f}.tl3 span.on{background:#e3f5ec;color:#226b4b;font-weight:600}.tl3.sm{margin:0 0 4px}
+.bcnum,.kpi b.bcnum{font-family:Jost,system-ui,sans-serif;font-variant-numeric:tabular-nums;font-weight:600;font-size:30px}.kbtn{text-align:left;color:var(--ink);cursor:pointer}.kbtn.on{border:2px solid var(--mint2);background:#f3fbf7}.kbtn b{display:block}
+.mchan .card{padding:12px}.camp h4{font-size:17px}
+.agchips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.agchips button{background:#fff;color:var(--ink);border:1px solid var(--line);font-size:13.5px;display:inline-flex;gap:6px;align-items:center}.agchips button.on{background:var(--mint2);color:#fff;border-color:var(--mint2)}.agchips i{font-style:normal}
+.console .con-h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.cbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.alarm{background:#fde8e7;color:#a23530;border-radius:10px;padding:8px 12px;font-size:13.5px;margin:6px 0}
+.mchat{display:flex;flex-direction:column;gap:6px;background:var(--wabg);border-radius:14px;padding:10px;max-height:340px;overflow:auto}.mchat .msg{font-size:13.5px}
+.obar{display:grid;grid-template-columns:120px 1fr 44px 56px;gap:8px;align-items:center;font-size:13px;margin-top:4px}.obar .bar{height:8px;background:#eef3f0;border-radius:6px;overflow:hidden}.obar .bar i{display:block;height:100%;background:var(--mint2)}
+.tm-row{padding:7px 0;border-bottom:1px dashed var(--line);font-size:13.5px}.aplist{max-height:330px;overflow:auto}
+.pi textarea{font:inherit}
+@media(max-width:860px){.flow5{grid-template-columns:1fr 1fr}.scform{grid-template-columns:1fr}.scform .sc-r{grid-column:auto}.sedrow{grid-template-columns:1fr 1fr}.obar{grid-template-columns:90px 1fr 40px}}
 .receipt{font-family:ui-monospace,Menlo,monospace;background:#fffdf7;border:1px dashed #cbbf9a;border-radius:8px;padding:10px;font-size:12px}
 .receipt .rr{display:flex;justify-content:space-between;gap:8px;margin-top:3px}.receipt .tot{border-top:1px dashed #cbbf9a;padding-top:4px;font-weight:700}
 .agents .card{display:flex;flex-direction:column}.agents .card p{flex:1}
@@ -200,3 +227,4 @@ table.gt td{vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--li
 .g-foot{margin-top:30px;text-align:center}
 #simDbl.pulse{animation:pls 1.3s ease-in-out 4}@keyframes pls{0%,100%{box-shadow:0 0 0 0 rgba(217,83,79,.5)}50%{box-shadow:0 0 0 10px rgba(217,83,79,0)}}
 @media(max-width:760px){.g-two{grid-template-columns:1fr}.gstep{flex-direction:column;gap:8px}.g-hero{padding:20px 16px}}
+.receipt .rr span:last-child{white-space:nowrap;text-align:right}.pi{box-shadow:none}

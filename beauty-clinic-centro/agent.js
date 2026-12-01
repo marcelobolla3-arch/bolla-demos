@@ -95,6 +95,7 @@
       if (st.svc.noBook) { info(st.svc, out); return; }
       if (!st.sede) { st.step = "sede"; out.push(sediLine()); return; }
       if (!st.pick) { offer(out); return; }
+      if (st.moving) { st.step = "confirm"; out.push(`Sposto il tuo appuntamento per ${svcName(st.svc)} da ${E.dayLabel(st.moving.day)} alle ${E.hhmm(st.moving.start)} a ${E.dayLabel(st.pick.day)} alle ${E.hhmm(st.pick.start)} (${E.sedeOf(st.sede).nome})${E.dayKind(st.sede, st.pick.day) === "esempio" ? " (orario di agenda di prova ESEMPIO: giorni da indicare)" : ""}. Va bene?`); return; }
       if (!st.nome) { st.step = "nome"; out.push("Perfetto. Mi dici nome e cognome?"); return; }
       if (!st.tel) {
         st.step = "tel";
@@ -164,6 +165,20 @@
       if (st.step === "confirm") {
         if (has(t, /\b(si|ok|va bene|confermo|perfetto|esatto|certo|giusto|corretto)\b/)) {
           const p = st.pick, x = st.svc;
+          if (st.moving) {
+            const mv = await E.move(st.moving.id, p.day, p.start);
+            if (mv.ok) {
+              const b = mv.booking; st.booking = b; st.moving = null; st.step = "done";
+              E.notify({ kind: "info", title: "Avviso operatrice · spostamento", text: `${b.op} (${E.sedeOf(b.sede).nome}): ${b.cliente} · ${svcName(x)} ora è ${E.dayLabel(b.day)} alle ${E.hhmm(b.start)} in ${b.cabina}. Spostato dalla cliente con l'assistente (${D.canali[canale] ? D.canali[canale].nome : canale}).`, ref: b.id });
+              out.push(`Fatto: ho spostato il tuo appuntamento per ${svcName(x)} a ${E.dayLabel(b.day)} alle ${E.hhmm(b.start)} a ${E.sedeOf(b.sede).nome}. Il vecchio orario è di nuovo libero e ho avvisato la tua estetista.`);
+              out.push({ auto: true, text: b.followups[0].testo });
+            } else {
+              st.pick = null; st.step = "pick";
+              if (mv.alternatives && mv.alternatives.length) { st.offered = mv.alternatives.map(start => ({ day: p.day, start })); out.push(`Mi dispiace, quell'orario è appena stato preso. ${E.cap(E.dayLabel(p.day))} ho ancora libero alle ${mv.alternatives.map(E.hhmm).join(", ").replace(/, ([^,]*)$/, " o alle $1")}: quale preferisci? Il tuo appuntamento attuale resta valido finché non scegli.`); }
+              else { st.day = null; offer(out, "Mi dispiace, quell'orario è appena stato preso. "); }
+            }
+            return out;
+          }
           const r = await E.book({ sede: st.sede, day: p.day, start: p.start, dur: x.dur, servizio: x.id, cliente: st.nome, tel: st.tel, canale, convId: opts.convId });
           if (r.ok) {
             st.booking = r.booking; st.step = "done";
@@ -205,7 +220,7 @@
         if (has(t, /parcheggi/)) out.push("Sul parcheggio non ho informazioni: te lo dice lo staff.");
         out.push(giorniSede(sd)); return out;
       }
-      if (has(t, /ricordami|mi ricordi|promemoria|quando ho l appuntamento|a che ora ho|ho un appuntamento/)) {
+      if (has(t, /ricordami|mi ricordi|promemoria|quando ho l appuntamento|a che ora ho|ho un appuntamento/) && !has(t, /spost|cancell|disdi|annull|rimand/)) {
         const b = st.booking || (opts.nome ? E.S.bookings.find(x => x.cliente.startsWith(opts.nome) && x.stato !== "cancellato") : null);
         if (b) { const se = E.sedeOf(b.sede); out.push(`Il tuo appuntamento per ${svcName(E.servOf(b.servizio))} è ${E.dayLabel(b.day)} alle ${E.hhmm(b.start)} a ${se.nome}${se.indirizzoOk ? ", " + se.indirizzo : ""}. Ti mando anche il promemoria il giorno prima.`); }
         else out.push("Mi dici nome e cognome? Controllo l'agenda e ti scrivo giorno e ora.");
@@ -221,7 +236,15 @@
         st.step = "offerConsult"; if (opts.onFlag) opts.onFlag("Domanda medica: serve l'estetista"); return out;
       }
       if (has(t, /spost|cancell|disdi|annull|rimand/)) {
-        if (st.booking) { out.push(`Nessun problema. Il tuo appuntamento è ${E.dayLabel(st.booking.day)} alle ${E.hhmm(st.booking.start)}: a che ora ti farebbe comodo? Ti propongo io gli orari liberi.`); E.setStato(st.booking.id, "cancellato"); st.svc = E.servOf(st.booking.servizio); st.sede = st.booking.sede; st.pick = null; st.booking = null; offer(out, ""); }
+        if (st.booking && has(t, /annull|cancell|disdi/) && !has(t, /spost|rimand|cambi/)) {
+          const b = st.booking; E.setStato(b.id, "cancellato");
+          E.notify({ kind: "info", title: "Avviso operatrice · annullamento", text: `${b.op} (${E.sedeOf(b.sede).nome}): ${b.cliente} ha annullato ${svcName(E.servOf(b.servizio))} di ${E.dayLabel(b.day)} alle ${E.hhmm(b.start)} (${b.cabina}). Slot di nuovo libero.`, ref: b.id });
+          st.svc = E.servOf(b.servizio); st.sede = b.sede; st.booking = null; st.pick = null; st.step = "offerBook";
+          out.push(`Fatto: ho annullato il tuo appuntamento per ${svcName(st.svc)} di ${E.dayLabel(b.day)} alle ${E.hhmm(b.start)} e ho avvisato la tua estetista. Se vuoi un nuovo orario scrivimi pure, te lo cerco io.`); return out;
+        }
+        if (st.booking) { /* RIMODULA: l'appuntamento resta suo finché non sceglie il nuovo orario; poi E.move() con lo stesso lock anti-overbooking */
+          out.push(`Nessun problema. Il tuo appuntamento per ${svcName(E.servOf(st.booking.servizio))} è ${E.dayLabel(st.booking.day)} alle ${E.hhmm(st.booking.start)}: lo tengo fermo finché non scegli il nuovo orario.`);
+          st.moving = st.booking; st.svc = E.servOf(st.booking.servizio); st.sede = st.booking.sede; st.pick = null; st.day = null; offer(out, ""); }
         else out.push("Certo. Mi dici nome, giorno dell'appuntamento e telefono? Lo staff lo sposta e ricevi la conferma.");
         return out;
       }

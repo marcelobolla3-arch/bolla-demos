@@ -5,7 +5,7 @@
    In produzione: transazione nel database + vincolo di esclusione (es. PostgreSQL EXCLUDE). */
 (function (G) {
   const D = G.DEMO;
-  const KEY = "bc-demo-v2c";
+  const KEY = "bc-demo-v2d";
   const S = { bookings: [], convs: [], notifs: [], leads: [], log: [], stats: { conflitti: 0, risposte: [] }, version: 0, seq: 100, base: null };
   const subs = [];
   let NOW = () => Date.now();
@@ -127,14 +127,14 @@
       const f = findFree(b.sede, day, start, b.dur);
       if (!f) { b.stato = old.stato || "confermato"; const r = refuse({ ...b, day, start, canale: "staff" }); return r; }
       b.stato = old.stato === "bloccato" ? "bloccato" : "confermato"; b.day = day; b.start = start; b.cabina = f.cabina; b.op = f.op; b.followups = followupsFor(b);
-      notify({ kind: "info", title: "Appuntamento spostato", text: `${b.cliente} · ${svcName(servOf(b.servizio))}: da ${dayLabel(old.day)} ${hhmm(old.start)} a ${dayLabel(day)} ${hhmm(start)} (${sedeOf(b.sede).nome}). La cliente riceve il nuovo messaggio di conferma.`, ref: b.id });
+      notify({ kind: "info", title: "Appuntamento spostato", text: `${b.cliente} · ${svcName(servOf(b.servizio))}: da ${dayLabel(old.day)} ${hhmm(old.start)} a ${dayLabel(day)} ${hhmm(start)} (${sedeOf(b.sede).nome}, ${b.cabina}, ${b.op}). La cliente riceve il nuovo messaggio di conferma.`, ref: b.id });
       emit({ type: "stato", booking: b }); return { ok: true, booking: b };
     });
   }
   function setStato(id, stato) {
     const b = S.bookings.find(x => x.id === id); if (!b) return null; b.stato = stato;
     if (stato === "arrivata") notify({ kind: "arrivo", title: "Cliente arrivata", text: `${b.cliente} è in sede a ${sedeOf(b.sede).nome} per ${servOf(b.servizio).n} delle ${hhmm(b.start)}: ${b.cabina} da preparare.`, ref: b.id, actions: ["Cabina pronta"] });
-    if (stato === "cancellato") notify({ kind: "info", title: "Appuntamento cancellato", text: `${b.cliente} · ${dayLabel(b.day)} ${hhmm(b.start)} a ${sedeOf(b.sede).nome}: slot di nuovo libero in agenda.`, ref: b.id });
+    if (stato === "cancellato") notify({ kind: "info", title: "Appuntamento cancellato", text: `${b.cliente} · ${dayLabel(b.day)} ${hhmm(b.start)} a ${sedeOf(b.sede).nome} (${b.cabina}, ${b.op}): slot di nuovo libero in agenda.`, ref: b.id });
     emit({ type: "stato", booking: b }); return b;
   }
 
