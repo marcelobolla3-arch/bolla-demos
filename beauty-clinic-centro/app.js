@@ -1,6 +1,8 @@
 /* Centro di controllo Beauty Clinic – demo locale BOLLA STUDIO */
 (function () {
   const E = Engine, D = DEMO, $ = s => document.querySelector(s);
+  const T = (...a) => { try { window.bsEv && window.bsEv(...a); } catch (e) {} }; /* contatori d'uso: mai testo digitato */
+  const micCat = e => { const m = String(e && (e.message || e.name || e) || ""); return /not-allowed|denied|permission|notallowed/i.test(m) ? "negato" : /audio-capture|notfound|no.?mic/i.test(m) ? "assente" : /no-speech/i.test(m) ? "nessun-audio" : /network/i.test(m) ? "rete" : "altro"; };
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const chB = k => { const c = D.canali[k] || { short: k, col: "#888", nome: k }; return `<span class="ch" style="background:${c.col}" title="${esc(c.nome)}">${c.short}</span>`; };
   const ago = ts => { const s = Math.max(0, (E.now() - ts) / 1000); if (s < 60) return "ora"; if (s < 3600) return Math.floor(s / 60) + " min fa"; if (s < 86400) return Math.floor(s / 3600) + " h fa"; return Math.floor(s / 86400) + " g fa"; };
@@ -23,7 +25,7 @@
   }
   document.querySelectorAll("#tabs a").forEach(a => a.href = "#" + a.dataset.view);
   window.addEventListener("hashchange", () => go(location.hash.slice(1).split("?")[0]));
-  $("#resetBtn").onclick = () => { if (confirm("Ripristinare i dati di esempio?")) { E.reset(); chatState = null; toast("Dati di esempio ripristinati"); go(view); } };
+  $("#resetBtn").onclick = () => { const okr = confirm("Ripristinare i dati di esempio?"); T("reset", okr ? "confermato" : "annullato"); if (okr) { E.reset(); chatState = null; toast("Dati di esempio ripristinati"); go(view); } };
   let pend = 0;
   E.on(ev => { badges(); if (view === "programma" || view === "guida") return; if (["chat", "voce"].includes(view)) { (view === "chat" ? chatSide : voiceSide)(); return; } clearTimeout(pend); pend = setTimeout(() => R[view] && R[view](), 80); });
   function badges() {
@@ -118,10 +120,10 @@
   function startAI() {
     clog("Connessione all'assistente AI (nuovo agente ElevenLabs " + AI.AGENT_ID + ")…");
     chatState.ai = AI.textSession({ canale: chatState.canale,
-      onConnect: () => clog("✓ Assistente AI connesso", "ok"),
+      onConnect: () => { T("chat", "ai", "connesso"); clog("✓ Assistente AI connesso", "ok"); },
       onAgent: t => { typing(false); pushMsg("out", t); },
       onTool: (n, p, r) => clog(n === "bc_cerca_disponibilita" ? `🔎 L'AI legge l'agenda: ${esc(p.sede)} · ${esc(p.trattamento)} → ${r.disponibilita ? r.disponibilita.map(d => d.giorno + " " + d.orari.join(", ")).join(" | ") : "-"}` : (r.ok ? `🔒 L'AI ha bloccato ${r.giorno} ${r.ora} (${r.cabina})` : `⛔ Slot già preso: alternative ${(r.alternative || []).join(", ")}`), r.ok === false ? "warn" : "ok"),
-      onError: m => { typing(false); clog("⚠️ " + m, "warn"); pushMsg("sys", "Assistente AI non disponibile: passo al motore locale."); chatState.engine = "locale"; chatState.ai = null; renderChatEngine(); } });
+      onError: m => { T("chat", "ai", "errore"); typing(false); clog("⚠️ " + m, "warn"); pushMsg("sys", "Assistente AI non disponibile: passo al motore locale."); chatState.engine = "locale"; chatState.ai = null; renderChatEngine(); } });
   }
   function pushMsg(who, text, label) {
     const c = E.conv(chatState.conv); if (!c) return;
@@ -241,33 +243,33 @@
   async function browserLoop() {
     while (V.live) {
       $("#vStatus").textContent = "Ti ascolto… parla pure";
-      let heard = ""; try { heard = await AI.browserVoice.listen(); } catch (e) { $("#vStatus").textContent = "Microfono non disponibile (" + e + "): usa il campo di testo"; V.live = false; break; }
-      if (!V.live) break; if (!heard) continue;
+      let heard = ""; try { heard = await AI.browserVoice.listen(); } catch (e) { T("voce", "browser", "errore-microfono", micCat(e)); $("#vStatus").textContent = "Microfono non disponibile (" + e + "): usa il campo di testo"; V.live = false; break; }
+      if (!V.live) break; if (!heard) continue; T("voce", "browser", "ha-parlato", window.bsEvCat ? window.bsEvCat(heard) : "");
       $("#vStatus").textContent = "Giulia risponde…"; await browserTurn(heard);
     }
     voiceUI();
   }
   async function vStart() {
-    V.t = []; V.log = [];
+    V.t = []; V.log = []; T("voce", "avvia-chiamata", V.engine === "el" ? "elevenlabs" : "browser");
     if (V.engine === "browser") {
       V.agent = LocalAgent.create("telefono"); V.live = true; voiceUI();
       vAdd("a", "Ciao, sono Giulia di Beauty Clinic – Estetica Sartoriale. Dimmi pure, come posso aiutarti?");
       if (AI.browserVoice.canSpeak) await AI.browserVoice.speak("Ciao, sono Giulia di Beauty Clinic, Estetica Sartoriale. Dimmi pure, come posso aiutarti?");
-      if (AI.browserVoice.canListen) browserLoop(); else { $("#vStatus").textContent = "Questo browser non ha il riconoscimento vocale: scrivi nel campo qui sotto, Giulia risponde a voce."; }
+      if (AI.browserVoice.canListen) browserLoop(); else { T("voce", "browser", "riconoscimento-non-supportato"); $("#vStatus").textContent = "Questo browser non ha il riconoscimento vocale: scrivi nel campo qui sotto, Giulia risponde a voce."; }
       return;
     }
     V.live = true; voiceUI(); $("#vStatus").textContent = "Connessione all'agente ElevenLabs…";
     try {
       V.conv = await AI.voiceSession({
-        onStatus: (s, why) => { $("#vStatus").textContent = s === "connesso" ? "In chiamata · parla pure" : "Chiamata chiusa" + (why ? " · " + why : ""); if (s !== "connesso") { V.live = false; voiceUI(); } },
+        onStatus: (s, why) => { T("voce", "elevenlabs", s === "connesso" ? "connesso" : "chiusa"); $("#vStatus").textContent = s === "connesso" ? "In chiamata · parla pure" : "Chiamata chiusa" + (why ? " · " + why : ""); if (s !== "connesso") { V.live = false; voiceUI(); } },
         onMode: m => { const o = $("#orb"); if (o) o.classList.toggle("speak", m === "speaking"); },
-        onMessage: (role, msg) => vAdd(role === "user" ? "u" : "a", msg),
+        onMessage: (role, msg) => { if (role === "user") T("voce", "elevenlabs", "ha-parlato"); vAdd(role === "user" ? "u" : "a", msg); },
         onTool: (n, p, r) => vLog(n === "bc_cerca_disponibilita" ? `🔎 Agenda letta: ${esc(p.sede)} · ${esc(p.trattamento)}` : (r.ok ? `🔒 Slot bloccato: ${r.giorno} ${r.ora} (${r.cabina})` : "⛔ Slot già preso: alternative " + (r.alternative || []).join(", ")), r.ok === false ? "warn" : "ok"),
-        onError: m => { vLog("⚠️ " + m, "warn"); }
+        onError: m => { T("voce", "elevenlabs", "errore"); vLog("⚠️ " + m, "warn"); }
       });
-    } catch (e) { V.live = false; vLog("⚠️ " + (/not available|3000/i.test(String(e && (e.message || e.reason || e))) ? "Agente ElevenLabs non raggiungibile in questo momento. Usa la voce del browser (scheda «Voce del browser»)." : "Connessione non riuscita: " + (e && e.message || e)), "warn"); voiceUI(); $("#vStatus").textContent = "Non connesso"; }
+    } catch (e) { T("voce", "elevenlabs", /denied|permission|notallowed/i.test(String(e && (e.message || e.name || e))) ? "microfono-negato" : /not available|3000/i.test(String(e && (e.message || e.reason || e))) ? "agente-non-raggiungibile" : "connessione-fallita"); V.live = false; vLog("⚠️ " + (/not available|3000/i.test(String(e && (e.message || e.reason || e))) ? "Agente ElevenLabs non raggiungibile in questo momento. Usa la voce del browser (scheda «Voce del browser»)." : "Connessione non riuscita: " + (e && e.message || e)), "warn"); voiceUI(); $("#vStatus").textContent = "Non connesso"; }
   }
-  function vStop() { V.live = false; AI.browserVoice.stop(); if (V.conv) { try { V.conv.endSession(); } catch (e) {} V.conv = null; } voiceUI(); $("#vStatus").textContent = "Chiamata terminata"; }
+  function vStop() { T("voce", "fine-chiamata", V.engine === "el" ? "elevenlabs" : "browser"); V.live = false; AI.browserVoice.stop(); if (V.conv) { try { V.conv.endSession(); } catch (e) {} V.conv = null; } voiceUI(); $("#vStatus").textContent = "Chiamata terminata"; }
   function voiceUI() { const o = $("#orb"); if (!o) return; o.classList.toggle("live", V.live); o.textContent = V.live ? "■" : "🎙️"; $("#vBtn").textContent = V.live ? "Termina chiamata" : "Avvia chiamata"; document.querySelectorAll("#vEng button").forEach(b => b.classList.toggle("on", b.dataset.e === V.engine)); }
   function voiceSide() {
     const t = $("#vT"); if (t) { t.innerHTML = V.t.map(x => `<div class="${x.k}">${esc(x.t)}</div>`).join("") || `<div class="s">La trascrizione della chiamata appare qui.</div>`; t.scrollTop = t.scrollHeight; }
