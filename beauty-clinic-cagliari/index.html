@@ -368,5 +368,187 @@ document.getElementById("voiceBtn").addEventListener("click",function(){
   if(b){b.click();}},500);
 });
 </script>
+<script>
+/* Contatori d'uso (GoatCounter, solo osservazione: nessun testo digitato, nessuna modifica all'agente o alla voce). Path: /beauty-clinic-cagliari/ev/<area>/<azione> */
+(function(W){
+/* BOLLA STUDIO · contatori d'uso (GoatCounter, senza cookie). Mai testo digitato, nomi, email o telefoni: solo categorie. */
+function bsMakeCore(W, BASE) {
+  var D = W.document, last = {}, total = 0, MAX = 800, onceSet = {};
+  function isInternal() {
+    try { if (W.localStorage.getItem("skipgc") === "t") return true; } catch (e) {}
+    try { if (/(?:^|; )bolla_internal=1(?:;|$)/.test(D.cookie || "")) return true; } catch (e) {}
+    return false;
+  }
+  function slug(s, n) {
+    s = String(s == null ? "" : s).toLowerCase();
+    try { s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); } catch (e) {}
+    return s.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, n || 40) || "x";
+  }
+  /* categoria di un messaggio (it/en/es): il testo NON esce mai dal browser, solo la categoria */
+  function cat(text) {
+    var t = String(text || "").toLowerCase();
+    try { t = t.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); } catch (e) {}
+    if (/@/.test(t) || /\d[\d\s.\-]{6,}\d/.test(t)) return "dati-contatto";
+    if (/sono qui|sono arrivat|i'?m here|i am here|estoy aqui|ya llegue/.test(t)) return "sono-qui";
+    if (/person|operator|titolare|umano|parlare con|human|someone|speak to|hablar con|alguien/.test(t)) return "persona";
+    if (/annull|cancell|disdic|cancel|anular/.test(t)) return "annulla";
+    if (/spost|cambia|anticip|posticip|rinvi|riprogramm|resched|change my|move my|cambiar|mover|aplazar/.test(t)) return "sposta";
+    if (/prenot|appuntament|fissare|posto|disponibil|libero|liber[ai]|book|appointment|available|reserv|cita|turno|disponib/.test(t)) return "prenota";
+    if (/quanto cost|prezz|costa|costano|listino|tariff|euro|how much|price|cost|cuanto|precio|cuesta|tarifa/.test(t)) return "prezzi";
+    if (/apert|chius|orari|sabato|domenica|giorni|quando|open|opening|hours|closed|saturday|sunday|abiert|horario|cerrad|sabado|domingo/.test(t)) return "orari";
+    if (/trattament|fate|laser|cera|ceretta|massagg|oxygeneo|needling|dermo|viso|epilaz|geneo|peeling|depila|wax|facial|massage|treatment|tratamiento|waxing/.test(t)) return "trattamenti";
+    if (/^\s*(si|ok|va bene|certo|confermo|dai|volentieri|perfetto|yes|yeah|sure|vale|claro|de acuerdo)\b/.test(t)) return "conferma";
+    if (/^\s*(no|no grazie|niente|basta|nope|no thanks)\b/.test(t)) return "no";
+    if (/^\s*(ciao|salve|buongiorno|buonasera|hello|hi|hey|hola|buenas|buenos)\b/.test(t)) return "saluto";
+    return "altro";
+  }
+  /* ev("chat","msg","prezzi") -> BASE/ev/chat/msg/prezzi ; stessa voce al massimo una volta ogni 3 s */
+  function ev() {
+    try {
+      if (typeof W.bsTrack !== "function" || total >= MAX || isInternal()) return false;
+      var parts = [], i;
+      for (i = 0; i < arguments.length; i++) { var a = arguments[i]; if (a !== "" && a != null) parts.push(slug(a)); }
+      if (!parts.length) return false;
+      var path = BASE + "/ev/" + parts.join("/"), now = Date.now();
+      if (last[path] && now - last[path] < 3000) return false;
+      last[path] = now; total++;
+      W.bsTrack(path, "BC ev " + parts.join(" "));
+      return true;
+    } catch (e) { return false; }
+  }
+  function once(key) { if (onceSet[key]) return false; onceSet[key] = 1; return true; }
+  function evOnce() { var k = [].join.call(arguments, "/"); if (!once(k)) return false; return ev.apply(null, arguments); }
+  function sessOnce(key) {
+    try { var k = "bsev:" + BASE + ":" + key; if (W.sessionStorage.getItem(k)) return false; W.sessionStorage.setItem(k, "1"); return true; } catch (e) { return once("s:" + key); }
+  }
+  /* tempo sulla pagina (solo a scheda visibile): 30 s, 2 min, 5 min, 10 min; ritorno alla scheda */
+  function engagement() {
+    var vis = 0, lastTick = Date.now(), hiddenAt = 0, B = [[30, "30s"], [120, "2m"], [300, "5m"], [600, "10m"]];
+    function hid() { return !!D.hidden; }
+    setInterval(function () {
+      try {
+        var n = Date.now(); if (!hid()) vis += n - lastTick; lastTick = n;
+        for (var i = 0; i < B.length; i++) if (vis >= B[i][0] * 1000 && sessOnce("t" + B[i][1])) ev("tempo", B[i][1]);
+      } catch (e) {}
+    }, 1000);
+    D.addEventListener("visibilitychange", function () {
+      try {
+        var n = Date.now();
+        if (hid()) { vis += n - lastTick; hiddenAt = n; } else { if (hiddenAt && n - hiddenAt >= 5000) ev("tempo", "ritorno-alla-scheda"); hiddenAt = 0; }
+        lastTick = n;
+      } catch (e) {}
+    });
+  }
+  function scrollDepth() {
+    var T = [25, 50, 75, 90], busy = 0;
+    W.addEventListener("scroll", function () {
+      if (busy) return; busy = 1;
+      setTimeout(function () {
+        busy = 0;
+        try {
+          var h = D.documentElement, max = Math.max(1, (h.scrollHeight || 1) - (W.innerHeight || 1)), p = Math.round(100 * (W.pageYOffset || h.scrollTop || 0) / max);
+          for (var i = 0; i < T.length; i++) if (p >= T[i]) evOnce("scroll", String(T[i]));
+        } catch (e) {}
+      }, 400);
+    }, { passive: true });
+  }
+  return { cat: cat, ev: ev, once: once, evOnce: evOnce, slug: slug, isInternal: isInternal, engagement: engagement, scrollDepth: scrollDepth };
+}
+
+  try {
+    var D = W.document, C = bsMakeCore(W, "/beauty-clinic-cagliari"), ev = C.ev, slug = C.slug, cat = C.cat;
+    if (C.isInternal()) return;
+    function $(s) { return D.querySelector(s); }
+    function attr(el, n) { return el && el.getAttribute ? el.getAttribute(n) : null; }
+    function lang() { return (W.lang || D.documentElement.lang || "it"); }
+    var h = W.location.hash || "";
+    ev("avvio", h ? slug(h.split("?")[0]) : "senza-hash"); ev("avvio", "lingua", lang());
+    var hs = h.slice(1).split("?")[0]; if (hs) ev("avvio", "sezione", hs);
+
+    /* sezioni viste */
+    try {
+      if ("IntersectionObserver" in W) {
+        var names = [[".hero", "hero"], [".pain", "perche"], ["#chat", "chat"], [".phone", "chat-telefono"], ["#voce", "voce"], [".card.staff", "pannello-staff"], [".strip", "foto"], [".svc", "listino"], [".info", "dove-orari-contatti"], ["footer", "footer"]];
+        var io = new W.IntersectionObserver(function (es) {
+          es.forEach(function (en) {
+            if (!en.isIntersecting || !(en.intersectionRatio >= 0.3 || en.intersectionRect.height >= 0.4 * (W.innerHeight || 700))) return;
+            C.evOnce("sezione", attr(en.target, "data-bsname"), "vista");
+          });
+        }, { threshold: [0, 0.1, 0.2, 0.3, 0.5, 0.8] });
+        names.forEach(function (n) { var el = $(n[0]); if (el) { el.setAttribute("data-bsname", n[1]); io.observe(el); } });
+        var how = D.querySelector("ol"); how = how && how.closest(".card"); if (how) { how.setAttribute("data-bsname", "come-funziona"); io.observe(how); }
+      }
+    } catch (e) {}
+
+    /* clic: CTA e pulsanti */
+    D.addEventListener("click", function (e) {
+      try {
+        var t = e.target; if (!t || !t.closest) return;
+        var el;
+        if ((el = t.closest("#chips button"))) { var i = Array.prototype.indexOf.call(el.parentNode.children, el); ev("chat", "suggerimento", String(i)); ev("chat", "msg", cat(el.textContent)); ev("chat", "msg-origine", "suggerimento"); ev("chat", "msg-lingua", lang()); expectReply(); return; }
+        if ((el = t.closest("#langs button"))) { ev("lingua", attr(el, "data-l")); return; }
+        if (t.closest("#voiceBtn")) { ev("voce", "pulsante-chiamata", lang()); micState("click"); startVoicePoll(); }
+        if ((el = t.closest("[data-track]"))) { ev("cta", attr(el, "data-title") || slug(attr(el, "data-track").split("/").pop())); return; }
+        if (t.closest("#waForm")) return;
+        if ((el = t.closest("a[href], button, summary"))) { var lbl = (el.textContent || "").replace(/\s+/g, " ").trim(); ev("clic", el.id || lbl.slice(0, 30) || attr(el, "aria-label") || el.tagName); }
+      } catch (er) {}
+    }, true);
+
+    /* chat */
+    var waitT = 0;
+    function expectReply() { try { clearTimeout(waitT); waitT = setTimeout(function () { ev("chat", "nessuna-risposta-dopo-25s"); }, 25000); } catch (e) {} }
+    var wf = $("#waForm"), wi = $("#waInput");
+    if (wf) wf.addEventListener("submit", function () { try { ev("chat", "msg", cat(wi && wi.value)); ev("chat", "msg-origine", "scritto"); ev("chat", "msg-lingua", lang()); if (wi && wi.value.trim()) expectReply(); } catch (e) {} }, true);
+    if (wi) wi.addEventListener("focus", function () { C.evOnce("chat", "campo-selezionato"); }, true);
+    try {
+      var wb = $("#waBody");
+      if (wb && W.MutationObserver) new W.MutationObserver(function (ms) {
+        ms.forEach(function (m) { for (var k = 0; k < m.addedNodes.length; k++) { var n = m.addedNodes[k]; if (!n.classList) continue;
+          if (n.classList.contains("msg") && n.classList.contains("bot")) { clearTimeout(waitT); ev("chat", "risposta-assistente"); }
+          else if (n.classList.contains("sys") && W.COPY && W.COPY[lang()] && n.textContent === W.COPY[lang()].err) ev("chat", "errore-connessione"); } });
+      }).observe(wb, { childList: true });
+      var sl = $("#staffList"), rows = 0;
+      if (sl && W.MutationObserver) new W.MutationObserver(function () { var n = sl.querySelectorAll("tr").length; if (n > rows && n > 1) ev("chat", "richiesta-registrata"); rows = n; }).observe(sl, { childList: true, subtree: true });
+    } catch (e) {}
+
+    /* voce: widget ElevenLabs (solo osservazione, nessuna modifica) */
+    var callAt = 0, live = false, endedSeen = false, pollT = 0, pollN = 0, noLiveT = 0;
+    function micState(why) {
+      try { if (!navigator.permissions || !navigator.permissions.query) return;
+        navigator.permissions.query({ name: "microphone" }).then(function (s) {
+          ev("voce", "microfono-stato", s.state);
+          if (!s.__bs) { s.__bs = 1; s.addEventListener("change", function () { ev("voce", "microfono", s.state === "denied" ? "negato" : s.state === "granted" ? "consentito" : s.state); }); }
+        }, function () {});
+      } catch (e) {}
+    }
+    function bucket(ms) { var s = ms / 1000; return s < 10 ? "meno-di-10s" : s < 30 ? "10-30s" : s < 60 ? "30-60s" : s < 180 ? "1-3m" : "oltre-3m"; }
+    function widgetState() {
+      var w = $("elevenlabs-convai"), r = w && w.shadowRoot, lw = (W.COPY && W.COPY[lang()] && W.COPY[lang()].w) || {}, endL = String(lw.end_call || "").toLowerCase(), newL = String(lw.new_call || "").toLowerCase(), isLive = false, isNew = false;
+      if (!r || !endL) return { live: false, nuova: false };
+      r.querySelectorAll("button").forEach(function (b) { var a = (b.getAttribute("aria-label") || "").toLowerCase().trim(), x = (b.textContent || "").toLowerCase().trim(); if (newL && (a === newL || x === newL)) isNew = true; else if (a === endL || x === endL) isLive = true; });
+      return { live: isLive, nuova: isNew };
+    }
+    function startVoicePoll() {
+      if (pollT) { pollN = 0; return; }
+      pollT = setInterval(function () {
+        try {
+          if (++pollN > 2400) { clearInterval(pollT); pollT = 0; return; }
+          var st = widgetState(), now = Date.now();
+          if (st.live && !live) { live = true; endedSeen = false; callAt = now; ev("voce", "chiamata-connessa", lang()); }
+          else if (!st.live && live) { live = false; ev("voce", "chiamata-terminata", bucket(now - callAt)); }
+          else if (st.nuova && !live && !endedSeen && callAt) { endedSeen = true; }
+        } catch (e) {}
+      }, 1000);
+    }
+    D.addEventListener("elevenlabs-convai:call", function () {
+      try { ev("voce", "chiamata-avviata", lang()); micState("call"); startVoicePoll(); live = false; callAt = Date.now();
+        clearTimeout(noLiveT); noLiveT = setTimeout(function () { if (!live) ev("voce", "chiamata-connessione-non-rilevata"); }, 25000); } catch (e) {}
+    }, true);
+    W.addEventListener("pagehide", function () { try { if (live) ev("voce", "chiamata-terminata", bucket(Date.now() - callAt)); } catch (e) {} });
+
+    C.scrollDepth(); C.engagement();
+  } catch (e) {}
+})(window);
+</script>
 </body>
 </html>
