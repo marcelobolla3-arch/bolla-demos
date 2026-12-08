@@ -98,6 +98,30 @@ footer{max-width:980px;margin:0 auto;padding:0 16px 32px;font-size:14px;color:va
  var tag=sm?decodeURIComponent(sm[1]).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60):"";
  var q=[];
  window.bsTrack=function(sub,title){ if(internal) return; var ep=BASE+sub+(tag?"?p="+tag:""); if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:ep,title:title||sub,event:true}); else q.push([ep,title||sub]); };
+ /* bs-click-links: contatori di clic su PDF, link esterni, telefono e pulsanti verso le demo */
+ document.addEventListener("click",function(e){
+  try{
+   var t=e.target; if(!t) return;
+   var a=(t.closest?t:t.parentElement); a=a&&a.closest?a.closest("a[href]"):null;
+   if(!a||!window.bsTrack) return;
+   var h=(a.getAttribute("href")||"").trim(), u; try{u=new URL(a.href,location.href);}catch(x){u=null;}
+   var host=u?u.hostname.toLowerCase():"", path=u?u.pathname:"", ev=null, ti="";
+   if(/\.pdf$/i.test(path)&&/manuale-giteinbarca\.pdf$/i.test(path)){ev="/pdf-download";ti="PDF scaricato";}
+   else if(/^tel:/i.test(h)){
+     if(h.replace(/\D/g,"")==="393445240254"){ev="/click-tel";ti="Clic telefono Marcelo";}
+     else {ev="/click-tel-giteinbarca";ti="Clic telefono Giteinbarca (chat)";}
+   }
+   else if(host==="bollastudio.com"||host==="www.bollastudio.com"){ev="/click-web";ti="Clic bollastudio.com";}
+   else if(/(^|\.)linkedin\.com$/.test(host)){ev="/click-linkedin";ti="Clic LinkedIn";}
+   else if(/(^|\.)giteinbarca\.(com|it)$/.test(host)){ev="/click-giteinbarca";ti="Clic sito Giteinbarca (chat)";}
+   else if(u&&host===location.hostname&&a.classList.contains("btn")){
+     if(/\/giteinbarca\/whatsapp\/?$/.test(path)){ev="/cta-whatsapp";ti="Pulsante Prova la chat";}
+     else if(/\/giteinbarca\/voce\/?$/.test(path)){ev="/cta-voce";ti="Pulsante Prova la voce";}
+     else if(/\/giteinbarca\/manuale\/?$/.test(path)){ev="/cta-manuale";ti="Pulsante Leggi il manuale";}
+   }
+   if(ev) window.bsTrack(ev,ti);
+  }catch(er){}
+ },true);
  if(internal) return;
  window.goatcounter={no_onload:true};
  var s=document.createElement("script"); s.async=true; s.src="https://gc.zgo.at/count.js";
