@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2A4D78">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../img/logo.webp">
+<title>Demo per Giteinbarca · assistente WhatsApp · BOLLA STUDIO</title>
+<style>
+:root{--navy:#2A4D78;--blue:#3AA6F5;--sun:#f6bb06;--ink:#14243a;--muted:#5d6b7d;--line:#dfe6ee;--bg:#f3f7fb;--wa:#075e54;--chat:#efeae2;--out:#d9fdd3}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--navy)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.studio{background:var(--navy);color:#fff;padding:14px 16px}
+.studio-in{max-width:980px;margin:0 auto}
+.pill{display:inline-block;background:var(--sun);color:#14243a;font-weight:800;font-size:12px;letter-spacing:.08em;padding:4px 9px;border-radius:999px;margin-right:6px}
+.studio h1{margin:0;font-size:18px;line-height:1.35;font-weight:700}
+.studio p{margin:6px 0 0;font-size:14.5px;color:#dbe7f5}
+.studio .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.studio .links a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.55);color:#fff;text-decoration:none;font-size:15px}
+.studio .links a.tel{background:#fff;color:var(--navy);font-weight:700;border-color:#fff}
+.hero{position:relative;color:#fff;background:#2A4D78 url(../img/hero.webp) center/cover;min-height:150px}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,36,58,.82),rgba(20,36,58,.35))}
+.hero-in{position:relative;max-width:980px;margin:0 auto;padding:22px 16px;display:flex;gap:14px;align-items:center}
+.hero img.logo{width:64px;height:64px;border-radius:50%;background:#fff;flex:none}
+.hero h2{margin:0;font-size:24px;line-height:1.2}
+.hero p{margin:4px 0 0;font-size:15px;color:#e8f1fb}
+.nav{max-width:980px;margin:0 auto;padding:10px 16px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.nav a.back{display:inline-flex;min-height:44px;align-items:center;font-size:15px}
+.langs{display:flex;gap:6px;flex-wrap:wrap}
+.langs button{min-height:40px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:0 14px;font-size:15px;cursor:pointer;color:var(--ink)}
+.langs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+main{max-width:980px;margin:0 auto;padding:12px 16px 40px;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){main{grid-template-columns:1fr}}
+.tabs{display:flex;gap:6px;margin:0 0 10px}
+.tabs button{flex:1;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;color:var(--ink)}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.phone{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(20,36,58,.12);display:flex;flex-direction:column;height:min(680px,calc(100vh - 150px));min-height:480px}
+.wa-head{background:var(--wa);color:#fff;padding:10px 12px;display:flex;align-items:center;gap:10px}
+.wa-head img{width:40px;height:40px;border-radius:50%;background:#fff}
+.wa-head b{display:block;font-size:16px;line-height:1.2}
+.wa-head small{opacity:.85;font-size:12.5px}
+.demo-strip{background:#fff7d6;border-bottom:1px solid #f0dc8a;color:#5b4700;font-size:12.5px;padding:6px 12px;line-height:1.35}
+.msgs{flex:1;overflow:auto;background:var(--chat);padding:12px 10px;display:flex;flex-direction:column;gap:6px;scroll-behavior:smooth}
+.m{max-width:86%;padding:7px 10px 5px;border-radius:10px;font-size:15px;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.12);word-wrap:break-word;overflow-wrap:anywhere}
+.m .t{display:block;text-align:right;font-size:11px;color:#667781;margin-top:2px}
+.m.bot{align-self:flex-start;background:#fff;border-top-left-radius:2px}
+.m.user{align-self:flex-end;background:var(--out);border-top-right-radius:2px}
+.m.staff{align-self:flex-start;background:#e3f2fd;border-top-left-radius:2px;border-left:3px solid var(--blue)}
+.m .who{display:block;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:2px}
+.card{align-self:flex-start;max-width:90%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.card .tag{display:inline-block;background:var(--sun);color:#14243a;font-weight:800;font-size:11px;letter-spacing:.06em;padding:3px 8px;border-radius:999px;margin-bottom:6px}
+.card.sum table{border-collapse:collapse;width:100%}
+.card.sum td{padding:3px 0;vertical-align:top}
+.card.sum td:first-child{color:var(--muted);padding-right:10px;white-space:nowrap}
+.seatbar{height:8px;background:#e6edf4;border-radius:6px;overflow:hidden;margin-top:6px}
+.seatbar i{display:block;height:100%;background:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:6px 10px;background:var(--chat);border-top:1px solid rgba(0,0,0,.05)}
+.chips button{border:1px solid #b9d9c6;background:#fff;color:#0b6b3a;border-radius:999px;padding:0 12px;min-height:38px;font-size:14px;cursor:pointer}
+.compose{display:flex;gap:8px;padding:8px;background:#f0f2f5}
+.compose input{flex:1;min-height:46px;border:0;border-radius:24px;padding:0 16px;font-size:16px;background:#fff}
+.compose button{width:46px;height:46px;border:0;border-radius:50%;background:var(--wa);color:#fff;font-size:20px;cursor:pointer}
+.typing{align-self:flex-start;background:#fff;border-radius:10px;padding:8px 12px;color:#667781;font-size:14px}
+.side{font-size:15.5px}
+.side .box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.side h3{margin:0 0 8px;font-size:17px}
+.side ul{margin:0;padding-left:20px}.side li{margin:0 0 6px}
+.side .try button{display:block;width:100%;text-align:left;margin:0 0 6px;min-height:44px;border:1px solid var(--line);background:#f8fbfe;border-radius:10px;padding:8px 12px;font-size:15px;cursor:pointer;color:var(--ink)}
+.small{font-size:13.5px;color:var(--muted)}
+.staff-view{display:none}
+.staff-view.on{display:block}
+.guest-view.off{display:none}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.panel h3{margin:0 0 8px;font-size:17px}
+.req{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px;font-size:14.5px}
+.req .st{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#fff1c2;color:#6a5200}
+.req .st.ok{background:#d8f3e0;color:#0b6b3a}
+.req button,.panel button.act{min-height:40px;border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:10px;padding:0 12px;font-size:14.5px;cursor:pointer;margin:6px 6px 0 0}
+.panel button.act.primary,.req button.primary{background:var(--navy);color:#fff}
+.staff-compose{display:flex;gap:8px;margin-top:8px}
+.staff-compose input{flex:1;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px}
+.rep td,.rep th{padding:4px 8px;text-align:left;font-size:14.5px;border-bottom:1px solid var(--line)}
+.rep{border-collapse:collapse;width:100%}
+.empty{color:var(--muted);font-size:14.5px}
+footer{max-width:980px;margin:0 auto;padding:0 16px 32px;font-size:14px;color:var(--muted)}
+</style>
+<script>
+(function(){
+ var BASE='/giteinbarca/whatsapp';
+ var m=(location.search+location.hash).match(/[?&#]internal=([01])/);
+ function setInt(on){try{if(on)localStorage.setItem("skipgc","t");else localStorage.removeItem("skipgc");}catch(e){}try{document.cookie=on?"bolla_internal=1; Path=/; Max-Age=34560000; SameSite=Lax":"bolla_internal=; Path=/; Max-Age=0; SameSite=Lax";}catch(e){}}
+ if(m) setInt(m[1]==="1");
+ var internal=false;try{internal=localStorage.getItem("skipgc")==="t";}catch(e){}
+ try{if(!internal&&/(?:^|; )bolla_internal=1(?:;|$)/.test(document.cookie||"")){internal=true;}}catch(e){}
+ var sm=location.search.match(/[?&]p=([^&#]*)/);
+ var tag=sm?decodeURIComponent(sm[1]).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60):"";
+ var q=[];
+ window.bsTrack=function(sub,title){ if(internal) return; var ep=BASE+sub+(tag?"?p="+tag:""); if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:ep,title:title||sub,event:true}); else q.push([ep,title||sub]); };
+ if(internal) return;
+ window.goatcounter={no_onload:true};
+ var s=document.createElement("script"); s.async=true; s.src="https://gc.zgo.at/count.js";
+ s.setAttribute("data-goatcounter","https://bollastudio.goatcounter.com/count");
+ s.onload=function(){ try{ window.goatcounter.count({path:BASE+'/'+(tag?'?p='+tag:''),title:'Giteinbarca WhatsApp demo'}); q.forEach(function(e){window.goatcounter.count({path:e[0],title:e[1],event:true});}); q=[]; }catch(e){} };
+ document.head.appendChild(s);
+})();
+</script>
+</head>
+<body>
+<div class="studio"><div class="studio-in">
+  <h1><span class="pill">DEMO</span><span id="hTitle">Demo per Giteinbarca: l'assistente che risponde 24/7 su WhatsApp e sito</span></h1>
+  <p id="hSub">Prova qui sotto come risponderebbe ai vostri ospiti, nella loro lingua, con i dati pubblicati su giteinbarca.com. Non è il sito ufficiale di Gite in Barca: è una dimostrazione preparata da BOLLA STUDIO.</p>
+  <div class="links">
+    <a href="https://bollastudio.com" target="_blank" rel="noopener">bollastudio.com</a>
+    <a href="https://linkedin.com/in/marcelo-bolla-ai" target="_blank" rel="noopener">linkedin.com/in/marcelo-bolla-ai</a>
+    <a class="tel" href="tel:+393445240254">Marcelo Bolla · +39 344 524 0254</a>
+  </div>
+</div></div>
+<div class="hero"><div class="hero-in"><img class="logo" src="../img/logo.webp" alt="Logo Gite in Barca"><div><h2>Gite in Barca · Lady Luna 3</h2><p id="heroP">Escursioni in barca da Palau e La Maddalena, tutti i giorni da maggio a ottobre.</p></div></div></div>
+<div class="nav">
+  <a class="back" id="back" href="../">← Tutte le demo per Giteinbarca</a>
+  <div class="langs" id="langs" aria-label="Lingua dell'interfaccia"></div>
+</div>
+<main>
+  <section>
+    <div class="tabs" role="tablist"><button class="on" id="tabGuest" role="tab">Vista ospite</button><button id="tabStaff" role="tab">Vista staff</button></div>
+    <div class="guest-view" id="guestView">
+      <div class="phone">
+        <div class="wa-head"><img src="../img/logo.webp" alt=""><div><b>Gite in Barca · Assistente</b><small id="waSub">risponde 24 ore su 24</small></div></div>
+        <div class="demo-strip" id="demoStrip">Demo: nessun messaggio reale viene inviato. I posti liberi sono un ESEMPIO. Prezzi, orari e regole vengono dal sito.</div>
+        <div class="msgs" id="msgs" aria-live="polite"></div>
+        <div class="chips" id="chips"></div>
+        <form class="compose" id="form" autocomplete="off"><input id="inp" type="text" enterkeyhint="send" placeholder="Scrivi un messaggio…" aria-label="Messaggio"><button type="submit" aria-label="Invia">➤</button></form>
+      </div>
+    </div>
+    <div class="staff-view" id="staffView">
+      <div class="panel"><h3 id="sRq">Richieste di prenotazione (esempio)</h3><div id="reqList" class="empty">Nessuna richiesta ancora. Prova a prenotare nella «Vista ospite».</div></div>
+      <div class="panel"><h3 id="sTake">Subentra nella conversazione</h3>
+        <p class="small" id="sTakeP">Se lo staff scrive, l'assistente si ferma e lascia parlare la persona. Il messaggio compare nella chat dell'ospite.</p>
+        <button class="act primary" id="btnTake">Subentra (l'assistente si ferma)</button><button class="act" id="btnGive" disabled>Restituisci all'assistente</button>
+        <div class="staff-compose"><input id="staffInp" placeholder="Rispondi come staff…" aria-label="Messaggio dello staff" disabled><button class="act primary" id="staffSend" disabled>Invia</button></div>
+      </div>
+      <div class="panel"><h3 id="sRep">Riepilogo (esempio)</h3><div id="report" class="empty">Nessuna conversazione ancora.</div></div>
+    </div>
+  </section>
+  <aside class="side">
+    <div class="box try"><h3 id="sTry">Domande da provare</h3><div id="tryList"></div></div>
+    <div class="box"><h3 id="sRules">Come risponde</h3><ul id="rulesList"></ul></div>
+    <div class="box"><h3 id="sSrc">Fonti dei dati</h3><p class="small" id="srcP"></p></div>
+  </aside>
+</main>
+<footer id="foot">Demo creata da Marcelo Bolla · BOLLA STUDIO. Non è il sito ufficiale di Gite in Barca e non è gestita da Gite in Barca.</footer>
+<script src="engine.js"></script>
+<script>
+(function(){
+var UI={
+it:{title:"Demo per Giteinbarca: l'assistente che risponde 24/7 su WhatsApp e sito",sub:"Prova qui sotto come risponderebbe ai vostri ospiti, nella loro lingua, con i dati pubblicati su giteinbarca.com. Non è il sito ufficiale di Gite in Barca: è una dimostrazione preparata da BOLLA STUDIO.",hero:"Escursioni in barca da Palau e La Maddalena, tutti i giorni da maggio a ottobre.",back:"← Tutte le demo per Giteinbarca",guest:"Vista ospite",staff:"Vista staff",sub2:"risponde 24 ore su 24",strip:"Demo: nessun messaggio reale viene inviato. I posti liberi sono un ESEMPIO. Prezzi, orari e regole vengono dal sito.",ph:"Scrivi un messaggio…",tryT:"Domande da provare",tries:["Quanto costa la gita e che orari ci sono da Palau?","Cosa è incluso? Si mangia a bordo?","Abbiamo due bambini di 5 e 8 anni: ci sono sconti?","Cosa succede se c'è maltempo? Posso cancellare?","Vorrei prenotare per 4 persone il 15 luglio","Do you have a tour in English? What's the price in August?","Wann fährt das Boot ab und wo ist der Treffpunkt in Palau?"],rulesT:"Come risponde",rules:["Usa solo ciò che è scritto su giteinbarca.com.","Se il sito non lo dice, non inventa: passa la domanda allo staff.","Risponde nella lingua dell'ospite (italiano, inglese, tedesco, francese, spagnolo).","Raccoglie data, persone, porto, nome e contatto e prepara una richiesta per lo staff.","I posti liberi qui sono un esempio finto: nella versione reale verrebbero dal vostro sistema di prenotazione."],srcT:"Fonti dei dati",src:"Pagine di giteinbarca.com lette il 08/12/2026: Prezzi, Escursioni, Informazioni, Come raggiungerci, FAQ, La barca, Noleggio barca, Contatti, Chi siamo, Arcipelago. Dove le pagine si contraddicono (es. orari di rientro) l'assistente lo dice.",foot:"Demo creata da Marcelo Bolla · BOLLA STUDIO. Non è il sito ufficiale di Gite in Barca e non è gestita da Gite in Barca.",sRq:"Richieste di prenotazione (esempio)",noReq:"Nessuna richiesta ancora. Prova a prenotare nella «Vista ospite».",sTake:"Subentra nella conversazione",sTakeP:"Se lo staff scrive, l'assistente si ferma e lascia parlare la persona. Il messaggio compare nella chat dell'ospite.",take:"Subentra (l'assistente si ferma)",give:"Restituisci all'assistente",staffPh:"Rispondi come staff…",send:"Invia",sRep:"Riepilogo (esempio)",noRep:"Nessuna conversazione ancora.",toConfirm:"Da confermare",confirmed:"Confermata dallo staff",confirmBtn:"Conferma e avvisa l'ospite",staffName:"Staff Gite in Barca",handoffOn:"Lo staff è subentrato: l'assistente non risponde finché non glielo restituisci.",handoffOff:"L'assistente ha ripreso la conversazione.",confirmMsg:"Ciao {n}! La tua richiesta {r} è confermata. Ti aspettiamo!",rLang:"Lingue",rTopic:"Argomenti",rMsgs:"Messaggi ospite",rUnans:"Domande senza risposta (a carico dello staff)",none:"nessuna",guestLabel:"Ospite"},
+en:{title:"Demo for Giteinbarca: the assistant that answers 24/7 on WhatsApp and your website",sub:"Try below how it would answer your guests, in their language, with the data published on giteinbarca.com. This is not the official Gite in Barca site: it is a demonstration prepared by BOLLA STUDIO.",hero:"Boat excursions from Palau and La Maddalena, every day from May to October.",back:"← All Giteinbarca demos",guest:"Guest view",staff:"Staff view",sub2:"answers 24/7",strip:"Demo: no real message is sent. Free seats are an EXAMPLE. Prices, times and rules come from the website.",ph:"Type a message…",tryT:"Questions to try",tries:["How much is the trip and what times from Palau?","What's included? Is food served on board?","We have two kids aged 5 and 8: any discount?","What if the weather is bad? Can I cancel?","I'd like to book for 4 people on 15 July","Wann fährt das Boot ab und wo ist der Treffpunkt in Palau?","Quel est le prix pour 3 adultes le 2 septembre ?"],rulesT:"How it answers",rules:["It only uses what is written on giteinbarca.com.","If the website doesn't say, it doesn't make things up: the question goes to staff.","It answers in the guest's language (Italian, English, German, French, Spanish).","It collects date, guests, port, name and contact and prepares a request for staff.","Free seats here are a fake example: in the real version they would come from your booking system."],srcT:"Data sources",src:"Pages of giteinbarca.com read on 08/12/2026: Prices, Excursions, Information, How to find us, FAQ, The boat, Rent a boat, Contact, About us, Archipelago. Where pages contradict each other (e.g. return times) the assistant says so.",foot:"Demo created by Marcelo Bolla · BOLLA STUDIO. Not the official Gite in Barca website and not run by Gite in Barca.",sRq:"Booking requests (example)",noReq:"No requests yet. Try booking in the “Guest view”.",sTake:"Step into the conversation",sTakeP:"When staff write, the assistant stops and lets the person talk. The message appears in the guest's chat.",take:"Take over (assistant stops)",give:"Hand back to the assistant",staffPh:"Reply as staff…",send:"Send",sRep:"Summary (example)",noRep:"No conversation yet.",toConfirm:"To confirm",confirmed:"Confirmed by staff",confirmBtn:"Confirm and notify guest",staffName:"Gite in Barca staff",handoffOn:"Staff took over: the assistant won't answer until you hand it back.",handoffOff:"The assistant resumed the conversation.",confirmMsg:"Hello {n}! Your request {r} is confirmed. See you on board!",rLang:"Languages",rTopic:"Topics",rMsgs:"Guest messages",rUnans:"Unanswered questions (for staff)",none:"none",guestLabel:"Guest"},
+de:{title:"Demo für Giteinbarca: der Assistent, der 24/7 auf WhatsApp und Website antwortet",sub:"Probieren Sie unten aus, wie er Ihren Gästen in deren Sprache antworten würde – mit den auf giteinbarca.com veröffentlichten Daten. Dies ist nicht die offizielle Seite von Gite in Barca, sondern eine Demonstration von BOLLA STUDIO.",hero:"Bootsausflüge ab Palau und La Maddalena, täglich von Mai bis Oktober.",back:"← Alle Demos für Giteinbarca",guest:"Gastansicht",staff:"Team-Ansicht",sub2:"antwortet rund um die Uhr",strip:"Demo: Es wird keine echte Nachricht gesendet. Freie Plätze sind ein BEISPIEL. Preise, Zeiten und Regeln stammen von der Website.",ph:"Nachricht schreiben…",tryT:"Fragen zum Ausprobieren",tries:["Was kostet der Ausflug und wann fährt er in Palau ab?","Was ist inklusive? Gibt es Essen an Bord?","Wir haben zwei Kinder (5 und 8): gibt es Ermäßigung?","Was passiert bei schlechtem Wetter? Kann ich stornieren?","Ich möchte für 4 Personen am 15. Juli buchen","How much for 2 adults on 20 August?","¿Se puede ir con perro?"],rulesT:"So antwortet er",rules:["Er nutzt nur, was auf giteinbarca.com steht.","Steht es nicht auf der Website, erfindet er nichts: Die Frage geht ans Team.","Er antwortet in der Sprache des Gastes (Italienisch, Englisch, Deutsch, Französisch, Spanisch).","Er sammelt Datum, Personen, Hafen, Name und Kontakt und bereitet eine Anfrage für das Team vor.","Freie Plätze sind hier ein erfundenes Beispiel: In der echten Version kämen sie aus Ihrem Buchungssystem."],srcT:"Datenquellen",src:"Seiten von giteinbarca.com, gelesen am 08.12.2026: Preise, Ausflüge, Informationen, Anfahrt, FAQ, Das Boot, Boot mieten, Kontakt, Über uns, Archipel. Wo sich Seiten widersprechen (z. B. Rückkehrzeiten), sagt der Assistent es.",foot:"Demo erstellt von Marcelo Bolla · BOLLA STUDIO. Nicht die offizielle Website von Gite in Barca und nicht von Gite in Barca betrieben.",sRq:"Buchungsanfragen (Beispiel)",noReq:"Noch keine Anfragen. Probieren Sie eine Buchung in der «Gastansicht».",sTake:"In das Gespräch einsteigen",sTakeP:"Wenn das Team schreibt, stoppt der Assistent und lässt die Person sprechen. Die Nachricht erscheint im Chat des Gastes.",take:"Übernehmen (Assistent stoppt)",give:"An den Assistenten zurückgeben",staffPh:"Als Team antworten…",send:"Senden",sRep:"Übersicht (Beispiel)",noRep:"Noch kein Gespräch.",toConfirm:"Zu bestätigen",confirmed:"Vom Team bestätigt",confirmBtn:"Bestätigen und Gast informieren",staffName:"Team Gite in Barca",handoffOn:"Das Team hat übernommen: Der Assistent antwortet nicht, bis Sie zurückgeben.",handoffOff:"Der Assistent hat das Gespräch wieder übernommen.",confirmMsg:"Hallo {n}! Ihre Anfrage {r} ist bestätigt. Bis bald an Bord!",rLang:"Sprachen",rTopic:"Themen",rMsgs:"Gastnachrichten",rUnans:"Unbeantwortete Fragen (für das Team)",none:"keine",guestLabel:"Gast"},
+fr:{title:"Démo pour Giteinbarca : l'assistant qui répond 24h/24 sur WhatsApp et sur le site",sub:"Essayez ci-dessous comment il répondrait à vos clients, dans leur langue, avec les données publiées sur giteinbarca.com. Ce n'est pas le site officiel de Gite in Barca : c'est une démonstration préparée par BOLLA STUDIO.",hero:"Excursions en bateau depuis Palau et La Maddalena, tous les jours de mai à octobre.",back:"← Toutes les démos pour Giteinbarca",guest:"Vue client",staff:"Vue équipe",sub2:"répond 24h/24",strip:"Démo : aucun vrai message n'est envoyé. Les places libres sont un EXEMPLE. Prix, horaires et règles viennent du site.",ph:"Écrire un message…",tryT:"Questions à essayer",tries:["Quel est le prix et les horaires depuis Palau ?","Qu'est-ce qui est inclus ? Peut-on manger à bord ?","Nous avons deux enfants de 5 et 8 ans : y a-t-il une réduction ?","Que se passe-t-il en cas de mauvais temps ? Puis-je annuler ?","Je voudrais réserver pour 4 personnes le 15 juillet","What time does the boat leave from Palau?","Hola, ¿cuánto cuesta para 2 adultos el 1 de julio?"],rulesT:"Comment il répond",rules:["Il n'utilise que ce qui est écrit sur giteinbarca.com.","Si le site ne le dit pas, il n'invente pas : la question passe à l'équipe.","Il répond dans la langue du client (italien, anglais, allemand, français, espagnol).","Il recueille date, personnes, port, nom et contact et prépare une demande pour l'équipe.","Les places libres sont ici un faux exemple : dans la vraie version elles viendraient de votre système de réservation."],srcT:"Sources des données",src:"Pages de giteinbarca.com lues le 08/12/2026 : Prix, Excursions, Informations, Comment nous trouver, FAQ, Le bateau, Louer un bateau, Contact, À propos, Archipel. Quand des pages se contredisent (ex. horaires de retour), l'assistant le dit.",foot:"Démo créée par Marcelo Bolla · BOLLA STUDIO. Ce n'est pas le site officiel de Gite in Barca et il n'est pas géré par Gite in Barca.",sRq:"Demandes de réservation (exemple)",noReq:"Aucune demande pour l'instant. Essayez de réserver dans la « Vue client ».",sTake:"Prendre la main dans la conversation",sTakeP:"Quand l'équipe écrit, l'assistant s'arrête et laisse parler la personne. Le message apparaît dans le chat du client.",take:"Prendre la main (l'assistant s'arrête)",give:"Rendre à l'assistant",staffPh:"Répondre en tant qu'équipe…",send:"Envoyer",sRep:"Résumé (exemple)",noRep:"Aucune conversation pour l'instant.",toConfirm:"À confirmer",confirmed:"Confirmée par l'équipe",confirmBtn:"Confirmer et prévenir le client",staffName:"Équipe Gite in Barca",handoffOn:"L'équipe a pris la main : l'assistant ne répond pas tant que vous ne le lui rendez pas.",handoffOff:"L'assistant a repris la conversation.",confirmMsg:"Bonjour {n} ! Votre demande {r} est confirmée. À bientôt à bord !",rLang:"Langues",rTopic:"Sujets",rMsgs:"Messages des clients",rUnans:"Questions sans réponse (pour l'équipe)",none:"aucune",guestLabel:"Client"},
+es:{title:"Demo para Giteinbarca: el asistente que responde 24/7 en WhatsApp y en la web",sub:"Prueba abajo cómo respondería a tus huéspedes, en su idioma, con los datos publicados en giteinbarca.com. No es el sitio oficial de Gite in Barca: es una demostración preparada por BOLLA STUDIO.",hero:"Excursiones en barco desde Palau y La Maddalena, todos los días de mayo a octubre.",back:"← Todas las demos para Giteinbarca",guest:"Vista huésped",staff:"Vista del equipo",sub2:"responde las 24 horas",strip:"Demo: no se envía ningún mensaje real. Las plazas libres son un EJEMPLO. Precios, horarios y normas vienen de la web.",ph:"Escribe un mensaje…",tryT:"Preguntas para probar",tries:["¿Cuánto cuesta la excursión y qué horarios hay desde Palau?","¿Qué incluye? ¿Se come a bordo?","Somos 2 adultos y 2 niños de 5 y 8 años: ¿hay descuento?","¿Qué pasa si hay mal tiempo? ¿Puedo cancelar?","Quiero reservar para 4 personas el 15 de julio","How much for 2 adults on 20 August?","Wann fährt das Boot ab?"],rulesT:"Cómo responde",rules:["Solo usa lo que está escrito en giteinbarca.com.","Si la web no lo dice, no inventa: la pregunta pasa al equipo.","Responde en el idioma del huésped (italiano, inglés, alemán, francés, español).","Recoge fecha, personas, puerto, nombre y contacto y prepara una solicitud para el equipo.","Las plazas libres aquí son un ejemplo falso: en la versión real vendrían de vuestro sistema de reservas."],srcT:"Fuentes de los datos",src:"Páginas de giteinbarca.com leídas el 08/12/2026: Precios, Excursiones, Información, Cómo llegar, FAQ, El barco, Alquiler de barco, Contacto, Quiénes somos, Archipiélago. Cuando las páginas se contradicen (p. ej. horas de regreso) el asistente lo dice.",foot:"Demo creada por Marcelo Bolla · BOLLA STUDIO. No es el sitio oficial de Gite in Barca ni lo gestiona Gite in Barca.",sRq:"Solicitudes de reserva (ejemplo)",noReq:"Aún no hay solicitudes. Prueba a reservar en la «Vista huésped».",sTake:"Intervenir en la conversación",sTakeP:"Cuando el equipo escribe, el asistente se detiene y deja hablar a la persona. El mensaje aparece en el chat del huésped.",take:"Intervenir (el asistente se detiene)",give:"Devolver al asistente",staffPh:"Responder como equipo…",send:"Enviar",sRep:"Resumen (ejemplo)",noRep:"Aún no hay conversaciones.",toConfirm:"Por confirmar",confirmed:"Confirmada por el equipo",confirmBtn:"Confirmar y avisar al huésped",staffName:"Equipo Gite in Barca",handoffOn:"El equipo ha intervenido: el asistente no responde hasta que se lo devuelvas.",handoffOff:"El asistente ha retomado la conversación.",confirmMsg:"¡Hola {n}! Tu solicitud {r} está confirmada. ¡Te esperamos a bordo!",rLang:"Idiomas",rTopic:"Temas",rMsgs:"Mensajes de huéspedes",rUnans:"Preguntas sin respuesta (para el equipo)",none:"ninguna",guestLabel:"Huésped"}
+};
+var LN={it:"Italiano",en:"English",de:"Deutsch",fr:"Français",es:"Español"};
+var ui="it", S=GIB.newState(), reqs=[], stats={msgs:0,langs:{},topics:{},unans:[]}, $=function(id){return document.getElementById(id)};
+var qs=new URLSearchParams(location.search); var ql=qs.get("lang"); if(ql&&UI[ql]) ui=ql;
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function rich(s){
+  var h=esc(s);
+  h=h.replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)])/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
+  h=h.replace(/(\+39 \d{3} \d{3} \d{4})/g,function(m){return '<a href="tel:'+m.replace(/\s/g,"")+'">'+m+'</a>'});
+  return h.replace(/\n/g,"<br>");
+}
+function hhmm(){var d=new Date();return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
+function add(cls,html,who){var d=document.createElement("div");d.className="m "+cls;d.innerHTML=(who?'<span class="who">'+esc(who)+'</span>':"")+html+'<span class="t">'+hhmm()+'</span>';$("msgs").appendChild(d);$("msgs").scrollTop=1e9;return d}
+function addCard(c){
+  var d=document.createElement("div");
+  if(c.type==="avail"){var pct=Math.round(100*(150-c.n)/150);d.className="card";d.innerHTML='<span class="tag">'+esc(c.title)+'</span><div>'+esc(c.text)+'</div><div class="seatbar"><i style="width:'+pct+'%"></i></div>';}
+  else {d.className="card sum";d.innerHTML='<b>'+esc(c.title)+'</b><table>'+c.rows.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>'}).join("")+'</table>';}
+  $("msgs").appendChild(d);$("msgs").scrollTop=1e9;
+}
+function setChips(list){var c=$("chips");c.innerHTML="";(list||[]).forEach(function(t){var b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=function(){send(t)};c.appendChild(b)})}
+function applyUI(){
+  var t=UI[ui];document.documentElement.lang=ui;
+  $("hTitle").textContent=t.title;$("hSub").textContent=t.sub;$("heroP").textContent=t.hero;$("back").textContent=t.back;$("back").setAttribute("href","../"+(location.search||""));
+  $("tabGuest").textContent=t.guest;$("tabStaff").textContent=t.staff;$("waSub").textContent=t.sub2;$("demoStrip").textContent=t.strip;$("inp").placeholder=t.ph;
+  $("sTry").textContent=t.tryT;$("tryList").innerHTML="";t.tries.forEach(function(q){var b=document.createElement("button");b.type="button";b.textContent=q;b.onclick=function(){showGuest();send(q)};$("tryList").appendChild(b)});
+  $("sRules").textContent=t.rulesT;$("rulesList").innerHTML=t.rules.map(function(r){return "<li>"+esc(r)+"</li>"}).join("");
+  $("sSrc").textContent=t.srcT;$("srcP").textContent=t.src;$("foot").textContent=t.foot;
+  $("sRq").textContent=t.sRq;$("sTake").textContent=t.sTake;$("sTakeP").textContent=t.sTakeP;$("btnTake").textContent=t.take;$("btnGive").textContent=t.give;$("staffInp").placeholder=t.staffPh;$("staffSend").textContent=t.send;$("sRep").textContent=t.sRep;
+  document.querySelectorAll("#langs button").forEach(function(b){b.classList.toggle("on",b.dataset.l===ui)});
+  renderReqs();renderReport();
+}
+var L=$("langs");Object.keys(LN).forEach(function(k){var b=document.createElement("button");b.type="button";b.dataset.l=k;b.textContent=LN[k];b.onclick=function(){ui=k;applyUI();bsTrack&&bsTrack("/ui-"+k,"UI "+k)};L.appendChild(b)});
+function showGuest(){$("guestView").classList.remove("off");$("staffView").classList.remove("on");$("tabGuest").classList.add("on");$("tabStaff").classList.remove("on")}
+function showStaff(){$("guestView").classList.add("off");$("staffView").classList.add("on");$("tabStaff").classList.add("on");$("tabGuest").classList.remove("on");renderReqs();renderReport();bsTrack("/staff-view","Staff view")}
+$("tabGuest").onclick=showGuest;$("tabStaff").onclick=showStaff;
+function renderReqs(){
+  var t=UI[ui],box=$("reqList");
+  if(!reqs.length){box.className="empty";box.textContent=t.noReq;return}
+  box.className="";box.innerHTML="";
+  reqs.slice().reverse().forEach(function(r){
+    var d=document.createElement("div");d.className="req";
+    var party=GIB.partyText(r,r.lang||ui);
+    d.innerHTML='<b>'+esc(r.ref)+'</b> <span class="st'+(r.confirmed?" ok":"")+'">'+esc(r.confirmed?t.confirmed:t.toConfirm)+'</span><br>'+esc(GIB.fmtDate(r.date,ui))+' · '+esc(party)+' · '+esc(GIB.PORTS[r.port][ui])+'<br>'+esc(r.name)+' · '+esc(r.phone)+(r.total!=null?' · '+esc(GIB.eur(r.total)):"");
+    if(!r.confirmed){var b=document.createElement("button");b.className="primary";b.textContent=t.confirmBtn;b.onclick=function(){r.confirmed=true;renderReqs();add("staff",rich(t.confirmMsg.replace("{n}",r.name.split(" ")[0]).replace("{r}",r.ref)),t.staffName);bsTrack("/staff-confirm","Staff confirm")};d.appendChild(b)}
+    box.appendChild(d);
+  });
+}
+function renderReport(){
+  var t=UI[ui],box=$("report");
+  if(!stats.msgs){box.className="empty";box.textContent=t.noRep;return}
+  box.className="";
+  var ls=Object.keys(stats.langs).map(function(k){return LN[k]+": "+stats.langs[k]}).join(" · ");
+  var tp=Object.keys(stats.topics).sort(function(a,b){return stats.topics[b]-stats.topics[a]}).map(function(k){return k+" ("+stats.topics[k]+")"}).join(", ");
+  box.innerHTML='<table class="rep"><tr><th>'+esc(t.rMsgs)+'</th><td>'+stats.msgs+'</td></tr><tr><th>'+esc(t.rLang)+'</th><td>'+esc(ls)+'</td></tr><tr><th>'+esc(t.rTopic)+'</th><td>'+esc(tp||t.none)+'</td></tr><tr><th>'+esc(t.rUnans)+'</th><td>'+(stats.unans.length?stats.unans.map(function(q){return "• "+esc(q)}).join("<br>"):esc(t.none))+'</td></tr></table>';
+}
+var busy=false;
+function bot(res){
+  var i=0;
+  (function next(){
+    if(i>=res.msgs.length){busy=false;return}
+    var m=res.msgs[i++];
+    var ty=document.createElement("div");ty.className="typing";ty.textContent="…";$("msgs").appendChild(ty);$("msgs").scrollTop=1e9;
+    setTimeout(function(){
+      ty.remove();
+      if(m.type==="avail")addCard(m);else if(m.type==="summary")addCard(m.card);else add("bot",rich(m.text));
+      if(m.chips&&i>=res.msgs.length)setChips(m.chips);
+      next();
+    },i===1?450:650);
+  })();
+}
+function send(text){
+  text=String(text||"").trim();if(!text||busy)return;
+  $("inp").value="";setChips([]);
+  add("user",rich(text));
+  stats.msgs++;
+  var res=GIB.respond(S,text);
+  stats.langs[res.lang]=(stats.langs[res.lang]||0)+1;
+  (res.topics||[]).forEach(function(k){stats.topics[k]=(stats.topics[k]||0)+1});
+  if(res.fallback)stats.unans.push(text.slice(0,120));
+  renderReport();
+  if(window.bsTrack){(res.topics||["x"]).slice(0,2).forEach(function(k){bsTrack("/chat/"+k,"Chat "+k)});bsTrack("/lang-"+res.lang,"Msg lang "+res.lang);}
+  if(res.request){reqs.push(res.request);renderReqs();bsTrack&&bsTrack("/richiesta","Richiesta inviata")}
+  if(res.handoff){return}
+  busy=true;bot(res);
+}
+$("form").addEventListener("submit",function(e){e.preventDefault();send($("inp").value)});
+$("btnTake").onclick=function(){S.handoff=true;$("btnTake").disabled=true;$("btnGive").disabled=false;$("staffInp").disabled=false;$("staffSend").disabled=false;add("bot",rich(UI[ui].handoffOn));bsTrack("/staff-take","Staff take")};
+$("btnGive").onclick=function(){S.handoff=false;$("btnTake").disabled=false;$("btnGive").disabled=true;$("staffInp").disabled=true;$("staffSend").disabled=true;add("bot",rich(UI[ui].handoffOff))};
+function staffSend(){var v=$("staffInp").value.trim();if(!v)return;$("staffInp").value="";add("staff",rich(v),UI[ui].staffName)}
+$("staffSend").onclick=staffSend;$("staffInp").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();staffSend()}});
+applyUI();
+S.lang="it";
+var greet=GIB.KB.greet[ui]||GIB.KB.greet.it; S.lang=ui;
+add("bot",rich(greet));setChips(GIB.CHIPS.start[ui]);
+window.__gib={S:S,send:send};
+})();
+</script>
+</body>
+</html>
