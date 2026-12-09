@@ -1,0 +1,125 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#1f5f57"><title>Demo per Centro Veterinario Polispecialistico Airone · BOLLA STUDIO</title><style>:root{--g:#1f5f57;--g2:#2f8f83;--sun:#f2b705;--ink:#14243a;--muted:#5d6b7d;--line:#dfe6ee;--bg:#f3f7f6;--wa:#075e54;--chat:#efeae2;--out:#d9fdd3}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+a{color:var(--g)}.in{max-width:1000px;margin:0 auto;padding:0 16px}
+.studio{background:var(--g);color:#fff;padding:14px 0}.studio h1{margin:0;font-size:18px;line-height:1.35}.studio p{margin:6px 0 0;font-size:14.5px;color:#dcefeb}
+.pill{display:inline-block;background:var(--sun);color:#14243a;font-weight:800;font-size:12px;letter-spacing:.08em;padding:4px 9px;border-radius:999px;margin-right:6px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.links a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.6);color:#fff;text-decoration:none;font-size:15px}.links a.tel{background:#fff;color:var(--g);font-weight:700}
+.hero{background:linear-gradient(90deg,#173f3a,#2f8f83);color:#fff;padding:20px 0}.hero .in{display:flex;gap:14px;align-items:center}.hero h2{margin:0;font-size:24px}.hero p{margin:4px 0 0;color:#e3f4f1}
+.logo,.av{width:60px;height:60px;border-radius:50%;background:#fff;color:var(--g);display:grid;place-items:center;font-weight:800;font-size:20px;flex:none}.av{width:40px;height:40px;font-size:14px}
+main{padding-top:10px;padding-bottom:30px}.grid{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:22px;align-items:start}@media(max-width:840px){.grid{grid-template-columns:1fr}}
+h2{font-size:20px;margin:18px 0 10px}
+.phone{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(20,36,58,.12);display:flex;flex-direction:column;height:640px;max-height:82vh}
+.wa-head{background:var(--wa);color:#fff;padding:10px 12px;display:flex;gap:10px;align-items:center}.wa-head b{display:block}.wa-head small{opacity:.85;font-size:12.5px}
+.demo-strip{background:#fff7d6;border-bottom:1px solid #f0dc8a;color:#5b4700;font-size:12.5px;padding:6px 12px}
+.msgs{flex:1;overflow:auto;background:var(--chat);padding:12px 10px;display:flex;flex-direction:column;gap:6px}
+.m{max-width:86%;padding:7px 10px;border-radius:10px;font-size:15px;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.12);overflow-wrap:anywhere}.m.bot{align-self:flex-start;background:#fff}.m.user{align-self:flex-end;background:var(--out)}
+.card{align-self:flex-start;max-width:90%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px}.card .tag{display:inline-block;background:var(--sun);font-weight:800;font-size:11px;padding:3px 8px;border-radius:999px;margin-bottom:6px}.card td{padding:2px 8px 2px 0;vertical-align:top}.card td:first-child{color:var(--muted)}
+.telbtn{align-self:flex-start;background:#c62828;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:10px 16px}
+.typing{align-self:flex-start;background:#fff;border-radius:10px;padding:6px 12px;color:#667781;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:6px 10px;background:var(--chat);border-top:1px solid rgba(0,0,0,.05)}.chips button{border:1px solid #b9d9c6;background:#fff;color:#0b6b3a;border-radius:999px;padding:0 12px;min-height:38px;font-size:14px;cursor:pointer}
+.compose{display:flex;gap:8px;padding:8px;background:#f0f2f5}.compose input{flex:1;min-height:46px;border:0;border-radius:24px;padding:0 16px;font-size:16px}.compose button{width:46px;height:46px;border:0;border-radius:50%;background:var(--wa);color:#fff;font-size:20px;cursor:pointer}
+.c{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px}.c h3{margin:0 0 8px;font-size:17px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:999px;background:var(--g);color:#fff;text-decoration:none;font-weight:700;margin-top:6px}.btn.alt{background:var(--g2)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}.steps li{counter-increment:s;display:flex;gap:10px;margin:0 0 10px}.steps li:before{content:counter(s);flex:0 0 30px;height:30px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:700}
+.small{font-size:13.5px;color:var(--muted)}footer{padding-bottom:32px;font-size:14px;color:var(--muted)}
+</style><script>
+(function(){
+ var BASE='/airone-coldrerio';
+ var m=(location.search+location.hash).match(/[?&#]internal=([01])/);
+ function setInt(on){try{if(on)localStorage.setItem("skipgc","t");else localStorage.removeItem("skipgc");}catch(e){}try{document.cookie=on?"bolla_internal=1; Path=/; Max-Age=34560000; SameSite=Lax":"bolla_internal=; Path=/; Max-Age=0; SameSite=Lax";}catch(e){}}
+ if(m) setInt(m[1]==="1");
+ var internal=false;try{internal=localStorage.getItem("skipgc")==="t";}catch(e){}
+ try{if(!internal&&/(?:^|; )bolla_internal=1(?:;|$)/.test(document.cookie||"")){internal=true;}}catch(e){}
+ var sm=location.search.match(/[?&]p=([^&#]*)/);
+ var tag=sm?decodeURIComponent(sm[1]).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60):"";
+ var q=[];
+ window.bsTrack=function(sub,title){ if(internal) return; var ep=BASE+sub+(tag?"?p="+tag:""); if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:ep,title:title||sub,event:true}); else q.push([ep,title||sub]); };
+ document.addEventListener("click",function(ev){
+  try{
+   var t=ev.target; var a=t&&t.closest?t.closest("a[href]"):null; if(!a||!window.bsTrack) return;
+   var h=(a.getAttribute("href")||"").trim(), u; try{u=new URL(a.href,location.href);}catch(x){u=null;}
+   var host=u?u.hostname.toLowerCase():"", path=u?u.pathname:"", evn=null, ti="";
+   if(/\.pdf$/i.test(path)){evn="/pdf-download";ti="PDF manuale scaricato";}
+   else if(/^tel:/i.test(h)){ if(h.replace(/\D/g,"")==="393445240254"){evn="/click-tel";ti="Clic telefono Marcelo";} else {evn="/click-tel-clinica";ti="Clic telefono clinica (chat)";} }
+   else if(host==="bollastudio.com"||host==="www.bollastudio.com"){evn="/click-web";ti="Clic bollastudio.com";}
+   else if(/(^|\.)linkedin\.com$/.test(host)){evn="/click-linkedin";ti="Clic LinkedIn";}
+   else if(host&&host!==location.hostname){evn="/click-sito-clinica";ti="Clic sito clinica";}
+   else if(a.getAttribute("data-ev")){evn="/"+a.getAttribute("data-ev");ti=a.textContent.trim().slice(0,40);}
+   if(evn) window.bsTrack(evn,ti);
+  }catch(er){}
+ },true);
+ if(internal) return;
+ window.goatcounter={no_onload:true};
+ var s=document.createElement("script"); s.async=true; s.src="https://gc.zgo.at/count.js";
+ s.setAttribute("data-goatcounter","https://bollastudio.goatcounter.com/count");
+ s.onload=function(){ try{ window.goatcounter.count({path:BASE+'/'+(tag?'?p='+tag:''),title:"Demo per Centro Veterinario Polispecialistico Airone"}); q.forEach(function(x){window.goatcounter.count({path:x[0],title:x[1],event:true});}); q=[]; }catch(x){} };
+ document.head.appendChild(s);
+})();
+</script></head><body>
+<div class="studio"><div class="in"><h1><span class="pill">DEMO</span>Assistente 24/7 per Centro Veterinario Polispecialistico Airone: WhatsApp, chat e telefono</h1>
+<p>Preparata da BOLLA STUDIO con i dati pubblicati su centroveterinarioairone.ch. Non è il sito ufficiale di Airone.</p>
+<div class="links"><a href="https://bollastudio.com" target="_blank" rel="noopener">bollastudio.com</a><a href="https://linkedin.com/in/marcelo-bolla-ai" target="_blank" rel="noopener">LinkedIn</a><a class="tel" href="tel:+393445240254">Marcelo Bolla · +39 344 524 0254</a></div></div></div>
+<div class="hero"><div class="in"><div class="logo">A</div><div><h2>Centro Veterinario Polispecialistico Airone</h2><p>Via San Gottardo 10, 6877 Coldrerio · 091 682 02 00</p></div></div></div>
+<main class="in">
+<section class="grid">
+<div><h2>1 · Chat scritta (stile WhatsApp)</h2>
+<div class="phone"><div class="wa-head"><div class="av">A</div><div><b>Centro Veterinario Polispecialistico Airone</b><small>Assistente virtuale · risponde 24/7</small></div></div>
+<div class="demo-strip">Demo: le risposte usano i dati pubblici della clinica. Nessun messaggio arriva davvero alla clinica.</div>
+<div class="msgs" id="msgs"></div><div class="chips" id="chips"><button data-k="prenota">📅 Prenotare una visita</button><button data-k="orari">🕒 Orari e indirizzo</button><button data-k="urgenza">🚨 È un&#x27;urgenza</button><button data-k="vaccini">💉 Vaccini e richiami</button><button data-k="prezzi">💬 Quanto costa?</button><button data-k="persona">👩‍⚕️ Parlare con una persona</button></div>
+<form class="compose" id="compose"><input id="inp" placeholder="Scriva una domanda…" autocomplete="off" aria-label="Messaggio"><button aria-label="Invia">➤</button></form></div></div>
+<div><h2>2 · Assistente telefonico (voce)</h2>
+<div class="c"><p>Risponde alle chiamate come la reception di Airone, in italiano (e in tedesco, francese o inglese), con voce naturale.</p>
+<ol class="steps"><li>Tocchi «Parla con l'assistente» qui sotto o il pulsante rotondo in basso a destra.</li><li>Prema «Inizia la conversazione» e consenta il microfono.</li><li>Parli come un cliente. Per finire, «Termina».</li></ol>
+<p><a class="btn" href="#" id="voiceBtn" data-ev="cta-voce">🎙️ Parla con l'assistente</a></p>
+<p class="small">Da provare: «Vorrei un appuntamento per il vaccino del mio gatto», «Siete aperti sabato?», «Il mio cane ha mangiato del cioccolato», «Quanto costa una visita?»</p></div>
+<div class="c"><h3>3 · Manuale</h3><p>Come provare le due demo e come funzionerebbe ogni giorno.</p><a class="btn" href="#manuale" data-ev="cta-manuale">Leggi il manuale</a> <a class="btn alt" href="manuale-airone-coldrerio.pdf" download>Scarica il PDF</a></div>
+</div></section>
+
+<h2 id="manuale">Manuale d'uso (breve)</h2>
+<div class="c"><h3>1 · Cos'è</h3><p>Un assistente virtuale per Centro Veterinario Polispecialistico Airone che risponde ai proprietari 24 ore su 24: per scritto (WhatsApp o chat sul sito) e al telefono, con voce naturale in italiano. Risponde solo con i dati pubblicati su centroveterinarioairone.ch, raccoglie le richieste di appuntamento e passa sempre allo staff quello che richiede una persona.</p></div>
+<div class="c"><h3>2 · Come provare la chat scritta</h3><ol class="steps"><li>Nella finestra in stile WhatsApp tocchi uno dei pulsanti (per esempio «Prenotare una visita» o «È un'urgenza»).</li><li>Oppure scriva una domanda con parole sue: orari, vaccini, prezzi, urgenza, parlare con qualcuno.</li><li>Guardi come l'assistente prepara il riepilogo per lo staff.</li></ol></div>
+<div class="c"><h3>3 · Come provare l'assistente telefonico</h3><ol class="steps"><li>Tocchi il pulsante «Parla con l'assistente» (sul telefono è in basso a destra).</li><li>Prema «Inizia la conversazione» e consenta l'uso del microfono.</li><li>Parli come un cliente: «Vorrei un appuntamento per il vaccino», «Siete aperti sabato?», «Il mio cane ha mangiato del cioccolato».</li><li>Per chiudere prema «Termina». Può parlare anche in tedesco, francese o inglese.</li></ol></div>
+<div class="c"><h3>4 · Cosa fa l'assistente e cosa resta allo staff</h3><ul>
+<li><b>Fa:</b> orari, indirizzo, servizi, animali seguiti, come prenotare; raccoglie nome, telefono, animale, motivo e preferenza di orario.</li>
+<li><b>Urgenze:</b> non fa domande lunghe e dà subito il numero giusto: il numero 091 682 02 00.</li>
+<li><b>Non fa mai:</b> diagnosi, consigli su farmaci o dosi, prezzi (rimanda sempre alla clinica), conferme di appuntamento.</li>
+<li><b>Passa allo staff:</b> reclami, referti, casi delicati e chi chiede di parlare con una persona.</li></ul></div>
+<div class="c"><h3>5 · Come funzionerebbe ogni giorno</h3><ul>
+<li>Il vostro numero WhatsApp Business e/o la linea telefonica (per esempio fuori orario o quando la linea è occupata) vengono collegati all'assistente.</li>
+<li>Ogni richiesta arriva allo staff come riepilogo ordinato; lo staff conferma l'appuntamento nel proprio gestionale.</li>
+<li>Orari, servizi e regole si aggiornano quando cambiano; le urgenze restano sempre al telefono con il veterinario.</li></ul></div>
+<div class="c"><h3>Dati usati in questa demo</h3><p>Fonte: centroveterinarioairone.ch, letto il 9 dicembre 2026.</p><ul><li>Lunedì, martedì, mercoledì e venerdì: 8:00–12:00 e 14:00–18:00</li><li>Giovedì: 8:00–12:00 e 14:00–20:00</li><li>Sabato: 9:00–12:00</li><li>Domenica: chiuso</li><li>Telefono: 091 682 02 00</li><li>Indirizzo: Via San Gottardo 10, 6877 Coldrerio</li></ul><p class="small">È una dimostrazione: nessun appuntamento viene creato e nessun messaggio arriva alla clinica. Le conversazioni vocali possono essere registrate per valutare la demo: non inserisca dati personali veri.</p></div>
+<div class="c"><h3>Contatti</h3><p>Marcelo Bolla · BOLLA STUDIO · Olbia<br>bollastudio.com · linkedin.com/in/marcelo-bolla-ai · +39 344 524 0254</p></div>
+<p class="small">Sito della clinica: <a href="https://www.centroveterinarioairone.ch" target="_blank" rel="noopener">centroveterinarioairone.ch</a></p>
+</main><footer class="in">Demo creata da Marcelo Bolla · BOLLA STUDIO (Olbia). Non è il sito ufficiale di Centro Veterinario Polispecialistico Airone e non è gestita dalla clinica.</footer>
+<script>window.CHAT={"prenota": {"label": "📅 Prenotare una visita", "user": "Buongiorno, vorrei prenotare una visita per il mio gatto.", "bot": ["Buongiorno! Certo, La aiuto io. Per preparare la richiesta mi servono pochi dati: nome dell'animale, specie ed età, motivo della visita e giorno o fascia oraria che preferisce.", "__user__Si chiama Luna, gatta di 6 anni. Controllo annuale e vaccino. Preferirei giovedì pomeriggio.", "Perfetto. Ultima cosa: il Suo nome e un numero di telefono per la conferma?", "__user__Paola Rossi, 079 000 00 00 (numero di esempio).", "__card__", "Ho preso nota. Lo staff di Airone La ricontatta per confermare giorno e ora. Se nel frattempo Luna sta male, mi scriva «urgenza»."], "card": {"Proprietaria": "Paola Rossi · 079 000 00 00", "Animale": "Luna, gatta, 6 anni", "Motivo": "Controllo annuale + vaccino", "Preferenza": "Giovedì pomeriggio", "Stato": "Da confermare dallo staff"}}, "orari": {"label": "🕒 Orari e indirizzo", "user": "A che ora siete aperti?", "bot": ["Ecco gli orari di Centro Veterinario Polispecialistico Airone:<br>Lunedì, martedì, mercoledì e venerdì: 8:00–12:00 e 14:00–18:00<br>Giovedì: 8:00–12:00 e 14:00–20:00<br>Sabato: 9:00–12:00<br>Domenica: chiuso", "Ci trova in Via San Gottardo 10, 6877 Coldrerio. Vuole che prepari una richiesta di appuntamento?"]}, "urgenza": {"label": "🚨 È un'urgenza", "user": "Aiuto, il mio cane ha mangiato del cioccolato!", "bot": ["Capisco, è importante muoversi subito. Non aspetti: chiami adesso il numero 091 682 02 00.", "__tel__091 682 02 00", "Tenga a portata di mano la confezione e dica quanto ne ha mangiato e quando. Io non posso dare indicazioni mediche: le dà il veterinario al telefono."]}, "vaccini": {"label": "💉 Vaccini e richiami", "user": "Quando devo fare il richiamo del vaccino del mio cane?", "bot": ["Il piano vaccinale e la data dei richiami li decide il veterinario in base al Suo cane (età, stile di vita, vaccini già fatti).", "Posso preparare una richiesta di visita vaccinale, oppure chiedere allo staff di controllare la scheda del Suo cane e richiamarLa. Cosa preferisce?"]}, "prezzi": {"label": "💬 Quanto costa?", "user": "Quanto costa una sterilizzazione?", "bot": ["Per i costi è meglio chiedere direttamente alla clinica: dipendono dall'animale e da cosa serve, e lo staff Le dà l'informazione giusta.", "Vuole che faccia richiamare? Mi lasci nome e numero e passo la domanda allo staff."]}, "persona": {"label": "👩‍⚕️ Parlare con una persona", "user": "Vorrei parlare con qualcuno dello staff.", "bot": ["Certo. Mi lascia nome, numero di telefono e in due parole il motivo? Passo subito la richiesta allo staff, che La richiama appena possibile.", "Se invece è un'urgenza, chiami il numero 091 682 02 00."]}};window.CLINIC={"name": "Centro Veterinario Polispecialistico Airone", "short": "Airone"};(function(){var M=document.getElementById("msgs"),D=window.CHAT,busy=false;
+function add(cls,h){var d=document.createElement("div");d.className=cls;d.innerHTML=h;M.appendChild(d);M.scrollTop=M.scrollHeight;return d;}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]});}
+function play(k,typed){if(busy)return;busy=true;var s=D[k];if(!typed)add("m user",esc(s.user));var i=0;
+ if(window.bsTrack)window.bsTrack("/chat-"+k,"Chat: "+s.label);
+ function next(){if(i>=s.bot.length){busy=false;return;}var b=s.bot[i++];
+  if(b.indexOf("__user__")===0){setTimeout(function(){add("m user",esc(b.slice(8)));next();},700);return;}
+  var t=add("typing","sta scrivendo…");setTimeout(function(){t.remove();
+   if(b==="__card__"){var r="";for(var x in s.card)r+="<tr><td>"+esc(x)+"</td><td>"+esc(s.card[x])+"</td></tr>";add("card",'<span class="tag">RICHIESTA PER LO STAFF</span><table>'+r+"</table>");}
+   else if(b.indexOf("__tel__")===0){var n=b.slice(7);var d=document.createElement("a");d.className="telbtn";d.href="tel:+41"+n.replace(/\s/g,"").slice(1);d.textContent="📞 Chiama "+n;M.appendChild(d);M.scrollTop=M.scrollHeight;}
+   else add("m bot",b);next();},650+Math.min(900,b.length*6));}
+ next();}
+function route(t){t=t.toLowerCase();
+ if(/urgen|emergen|sangu|veleno|avvelen|cioccolat|investit|respir|convuls|vomit|non si alza|grave|aiuto|notte/.test(t))return"urgenza";
+ if(/prezz|cost|quanto|tariff|chf|franchi/.test(t))return"prezzi";
+ if(/vaccin|richiam|antirabbic/.test(t))return"vaccini";
+ if(/orari|aperti|apert|chius|sabato|domenica|dove|indirizz|arrivare/.test(t))return"orari";
+ if(/persona|staff|parlare|veterinari|dottor|reclam|richiam/.test(t))return"persona";
+ if(/prenot|appuntament|visita|controllo|fissare/.test(t))return"prenota";return null;}
+document.getElementById("chips").addEventListener("click",function(e){var b=e.target.closest("button");if(b)play(b.getAttribute("data-k"));});
+document.getElementById("compose").addEventListener("submit",function(e){e.preventDefault();var inp=document.getElementById("inp"),v=inp.value.trim();if(!v||busy)return;inp.value="";add("m user",esc(v));if(window.bsTrack)window.bsTrack("/chat-scritto","Chat: domanda scritta");
+ var k=route(v);if(k)play(k,true);else setTimeout(function(){add("m bot","Posso aiutarLa con appuntamenti, orari, vaccini, urgenze o passarLa allo staff. Se è un'urgenza, scriva «urgenza».");},600);});
+add("m bot","Buongiorno! Sono l'assistente virtuale di "+esc(window.CLINIC.name)+". Come posso aiutarLa? Tocchi un pulsante qui sotto o scriva la Sua domanda.");})();
+</script>
+<script>(function(){var ID="agent_4901m9e9q79fehbrv761h0xxxmcg";var el=document.createElement("elevenlabs-convai");el.setAttribute("agent-id",ID);el.setAttribute("placement","bottom-right");
+var qs=new URLSearchParams(location.search).get("lang");if(/^(it|en|de|fr)$/.test(qs||""))el.setAttribute("override-language",qs);
+el.setAttribute("text-contents",JSON.stringify({main_label:"Assistente vocale",start_call:"Inizia la conversazione",new_call:"Nuova conversazione",end_call:"Termina",listening_status:"In ascolto",speaking_status:"Parla per interrompere",connecting_status:"Connessione",accept_terms:"Accetta",dismiss_terms:"Annulla"}));
+document.body.appendChild(el);var s=document.createElement("script");s.src="https://unpkg.com/@elevenlabs/convai-widget-embed";s.async=true;document.body.appendChild(s);
+document.addEventListener("elevenlabs-convai:call",function(){if(window.bsTrack)window.bsTrack("/voce-start","Voce avviata")},true);
+document.getElementById("voiceBtn").addEventListener("click",function(ev){ev.preventDefault();try{var w=document.querySelector("elevenlabs-convai");var r=w&&w.shadowRoot;var b=r&&(r.querySelector('button[aria-label*="conversazione" i]')||r.querySelector("button"));if(b)b.click();else w.scrollIntoView();}catch(x){}});})();</script>
+</body></html>
