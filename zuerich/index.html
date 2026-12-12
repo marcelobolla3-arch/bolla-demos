@@ -15,6 +15,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,Bl
 a{color:var(--navy)}
 .top{background:var(--navy);color:#fff;padding:12px 18px;font-weight:800;letter-spacing:.08em;font-size:14px}
 .top span{opacity:.8;font-weight:500;letter-spacing:0;margin-left:8px}
+.top{display:flex;align-items:center;gap:8px}
+.top .brand{color:#fff;text-decoration:none;font-weight:800}
+.top .haupt{margin-left:auto;color:#fff;font-weight:500;letter-spacing:0;font-size:13.5px;text-decoration:underline;text-underline-offset:3px}
+footer.site a{color:var(--muted)}
 .wrap{max-width:720px;margin:0 auto;padding:0 18px}
 .hero{padding:26px 0 8px}
 .kicker{font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--navy);text-transform:uppercase;margin:0 0 8px}
@@ -67,6 +71,7 @@ footer.site{max-width:720px;margin:0 auto;padding:10px 18px 96px;font-size:14px;
    var host=u?u.hostname.toLowerCase():"", path=u?u.pathname:"", ev=null, ti="";
    if(/^mailto:/i.test(h)){ev="/click-email";ti="Klick E-Mail";}
    else if(host==="wa.me"||/(^|\.)whatsapp\.com$/.test(host)){ev="/click-whatsapp";ti="Klick WhatsApp";}
+   else if(host==="bollastudio.com"||host==="www.bollastudio.com"){ev="/click-hauptseite";ti="Klick Hauptseite bollastudio.com/de";}
    else if(host==="demo.bollastudio.com"){
      if(/^\/ambarra\/?$/.test(path)){ev="/demo-ambarra-chat";ti="Demo Ambàra Chat";}
      else if(/^\/voz\/schloss-wuelflingen\/?$/.test(path)){ev="/demo-schloss-sprache";ti="Demo Schloss Wülflingen Sprache";}
@@ -85,7 +90,7 @@ footer.site{max-width:720px;margin:0 auto;padding:10px 18px 96px;font-size:14px;
 </script>
 </head>
 <body>
-<div class="top">BOLLA STUDIO<span>· KI-Assistenten</span></div>
+<div class="top"><a class="brand" href="https://bollastudio.com/de">BOLLA STUDIO</a><span>· KI-Assistenten</span><a class="haupt" href="https://bollastudio.com/de">Zur Hauptseite</a></div>
 <main class="wrap">
 <section class="hero">
 <p class="kicker">Für Betriebe in Zürich</p>
@@ -145,7 +150,7 @@ footer.site{max-width:720px;margin:0 auto;padding:10px 18px 96px;font-size:14px;
 <a class="mail" href="mailto:marcelo@bollastudio.com?subject=KI-Assistent%20f%C3%BCr%20meinen%20Betrieb%20in%20Z%C3%BCrich">oder per E-Mail: marcelo@bollastudio.com</a>
 </section>
 </main>
-<footer class="site">Marcelo Bolla · BOLLA STUDIO · Olbia, Italien · <a href="https://bollastudio.com/de" target="_blank" rel="noopener">bollastudio.com/de</a></footer>
+<footer class="site">Marcelo Bolla · <a href="https://bollastudio.com/de">BOLLA STUDIO</a> · Olbia, Italien · <a href="https://bollastudio.com/de">Zur Hauptseite</a></footer>
 <div class="sticky"><a class="btn wa" href="https://wa.me/393445240254?text=Guten%20Tag%20Marcelo%2C%20ich%20habe%20die%20Demos%20f%C3%BCr%20Z%C3%BCrcher%20Betriebe%20gesehen.%20Ich%20m%C3%B6chte%20einen%20KI-Assistenten%20f%C3%BCr%20meinen%20Betrieb%20besprechen." target="_blank" rel="noopener">WhatsApp · Frage stellen</a></div>
 </body>
 </html>
