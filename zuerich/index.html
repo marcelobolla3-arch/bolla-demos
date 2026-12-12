@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>KI-Assistenten für Zürcher Betriebe · Demos testen | BOLLA STUDIO</title>
+<meta name="description" content="Testen Sie selbst KI-Assistenten für WhatsApp, Website und Telefon. Demos von BOLLA STUDIO für Restaurants, Autohäuser und weitere Betriebe in Zürich.">
+<link rel="canonical" href="https://demo.bollastudio.com/zuerich/">
+<style>
+:root{--bg:#f3f7fb;--ink:#14243a;--muted:#5d6b7d;--line:#dfe6ee;--navy:#2A4D78;--wa:#1fa855}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.5}
+a{color:var(--navy)}
+.top{background:var(--navy);color:#fff;padding:12px 18px;font-weight:800;letter-spacing:.08em;font-size:14px}
+.top span{opacity:.8;font-weight:500;letter-spacing:0;margin-left:8px}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+.hero{padding:26px 0 8px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--navy);text-transform:uppercase;margin:0 0 8px}
+h1{font-size:30px;line-height:1.15;margin:0 0 12px}
+.lead{font-size:18px;color:var(--muted);margin:0 0 18px}
+h2{font-size:23px;line-height:1.25;margin:30px 0 12px}
+.cards{display:grid;gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.tag{font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.card h3{margin:4px 0 6px;font-size:20px}
+.card p{margin:0 0 12px;color:var(--ink)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 18px;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:17px}
+.pain{background:#fff;border:1px solid var(--line);border-left:5px solid var(--navy);border-radius:14px;padding:18px;margin-top:28px}
+.pain h2{margin:0 0 8px}
+.pain p{margin:0}
+.quotes{display:grid;gap:14px}
+blockquote{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+blockquote p{margin:0 0 8px}
+blockquote footer{font-weight:700}
+blockquote small{display:block;color:var(--muted);font-weight:400;margin-top:2px}
+.cta{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 18px;margin:30px 0 18px;text-align:center}
+.cta h2{margin:0 0 8px}
+.cta p{margin:0 0 16px;color:var(--muted)}
+.wa{background:var(--wa);font-size:19px;min-height:58px}
+.mail{display:inline-block;margin-top:14px;font-weight:600}
+.note{font-size:14px;color:var(--muted);margin:18px 0}
+footer.site{max-width:720px;margin:0 auto;padding:10px 18px 96px;font-size:14px;color:var(--muted)}
+.sticky{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(243,247,251,.94);backdrop-filter:blur(6px);border-top:1px solid var(--line)}
+.sticky .wa{max-width:720px;margin:0 auto}
+@media (min-width:700px){.cards,.quotes{grid-template-columns:1fr 1fr}.cards .card:first-child{grid-column:1/-1}h1{font-size:38px}}
+</style>
+<script>
+(function(){
+ var BASE='/zuerich';
+ var m=(location.search+location.hash).match(/[?&#]internal=([01])/);
+ function setInt(on){try{if(on)localStorage.setItem("skipgc","t");else localStorage.removeItem("skipgc");}catch(e){}try{document.cookie=on?"bolla_internal=1; Path=/; Max-Age=34560000; SameSite=Lax":"bolla_internal=; Path=/; Max-Age=0; SameSite=Lax";}catch(e){}}
+ if(m) setInt(m[1]==="1");
+ var internal=false;try{internal=localStorage.getItem("skipgc")==="t";}catch(e){}
+ try{if(!internal&&/(?:^|; )bolla_internal=1(?:;|$)/.test(document.cookie||"")){internal=true;}}catch(e){}
+ var sm=location.search.match(/[?&](?:p|utm_content)=([^&#]*)/);
+ var tag=sm?decodeURIComponent(sm[1]).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60):"";
+ var q=[];
+ window.bsTrack=function(sub,title){ if(internal) return; var ep=BASE+sub+(tag?"?p="+tag:""); if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:ep,title:title||sub,event:true}); else q.push([ep,title||sub]); };
+ document.addEventListener("click",function(e){
+  try{
+   var t=e.target; if(!t) return;
+   var a=(t.closest?t:t.parentElement); a=a&&a.closest?a.closest("a[href]"):null;
+   if(!a||!window.bsTrack) return;
+   var h=(a.getAttribute("href")||"").trim(), u; try{u=new URL(a.href,location.href);}catch(x){u=null;}
+   var host=u?u.hostname.toLowerCase():"", path=u?u.pathname:"", ev=null, ti="";
+   if(/^mailto:/i.test(h)){ev="/click-email";ti="Klick E-Mail";}
+   else if(host==="wa.me"||/(^|\.)whatsapp\.com$/.test(host)){ev="/click-whatsapp";ti="Klick WhatsApp";}
+   else if(host==="demo.bollastudio.com"){
+     if(/^\/ambarra\/?$/.test(path)){ev="/demo-ambarra-chat";ti="Demo Ambàra Chat";}
+     else if(/^\/voz\/schloss-wuelflingen\/?$/.test(path)){ev="/demo-schloss-sprache";ti="Demo Schloss Wülflingen Sprache";}
+     else if(/^\/voz\/ambarra\/?$/.test(path)){ev="/demo-ambarra-sprache";ti="Demo Ambàra Sprache";}
+   }
+   if(ev) window.bsTrack(ev,ti);
+  }catch(er){}
+ },true);
+ if(internal) return;
+ window.goatcounter={no_onload:true};
+ var s=document.createElement("script"); s.async=true; s.src="https://gc.zgo.at/count.js";
+ s.setAttribute("data-goatcounter","https://bollastudio.goatcounter.com/count");
+ s.onload=function(){ try{ window.goatcounter.count({path:BASE+'/'+(tag?'?p='+tag:''),title:'Zürich Ads · Demos KI-Assistenten'}); q.forEach(function(e){window.goatcounter.count({path:e[0],title:e[1],event:true});}); q=[]; }catch(e){} };
+ document.head.appendChild(s);
+})();
+</script>
+</head>
+<body>
+<div class="top">BOLLA STUDIO<span>· KI-Assistenten</span></div>
+<main class="wrap">
+<section class="hero">
+<p class="kicker">Für Betriebe in Zürich</p>
+<h1>KI-Assistenten, die Anfragen beantworten, auch wenn Sie gerade keine Zeit haben.</h1>
+<p class="lead">Für Restaurants, Autohäuser und weitere Betriebe: Assistenten für WhatsApp, Website und Telefon. Testen Sie die Demos gleich selbst, ohne Anmeldung.</p>
+<a class="btn" href="#demos">Demos testen</a>
+</section>
+
+<section id="demos">
+<h2>Demo wählen. Selbst testen.</h2>
+<div class="cards">
+<div class="card">
+<div class="tag">01 / WhatsApp + Web</div>
+<h3>Ambàra · Chat</h3>
+<p>Testen Sie, wie der Assistent eine Tischanfrage aufnimmt, zum Beispiel «Ist am Samstag ein Tisch für vier frei?», und die Bestätigung dem Team überlässt.</p>
+<a class="btn" href="https://demo.bollastudio.com/ambarra/?p=ambarra&amp;lang=de" target="_blank" rel="noopener">Demo ausprobieren</a>
+</div>
+<div class="card">
+<div class="tag">02 / Sprache · DE + EN</div>
+<h3>Schloss Wülflingen · Sprache</h3>
+<p>Sprechen Sie mit dem Assistenten auf Deutsch oder Englisch und fragen Sie zum Beispiel nach einem Tisch für vier.</p>
+<a class="btn" href="https://demo.bollastudio.com/voz/schloss-wuelflingen/?p=schloss-wuelflingen" target="_blank" rel="noopener">Demo ausprobieren</a>
+</div>
+<div class="card">
+<div class="tag">03 / Sprache · IT + EN / ES / DE / FR</div>
+<h3>Ambàra · Sprache</h3>
+<p>Fragen Sie nach Öffnungszeiten oder testen Sie eine Tischanfrage per Sprache.</p>
+<a class="btn" href="https://demo.bollastudio.com/voz/ambarra/?p=ambarra" target="_blank" rel="noopener">Demo ausprobieren</a>
+</div>
+</div>
+<p class="note">Demos von BOLLA STUDIO. Dies sind nicht die offiziellen Websites der Betriebe; sie belegen keine Geschäftsbeziehung. Verwenden Sie fiktive Angaben und keine sensiblen Informationen.</p>
+</section>
+
+<section class="pain">
+<h2>Ihr nächster Kunde schreibt nicht immer während der Bürozeiten.</h2>
+<p>Eine Anfrage um 23:47 Uhr kann eine Sprachnachricht in einer anderen Sprache sein. Sehen Sie, wie ein Assistent die Details sammeln und den nächsten Schritt Ihrem Team überlassen könnte.</p>
+</section>
+
+<section>
+<h2>In ihren Worten.</h2>
+<div class="quotes">
+<blockquote>
+<p>Marcelo hat unsere mehrsprachige Website gestaltet und an der Integration von Redsys-Zahlungen und der Reservationsverwaltung mit Bókun gearbeitet. Er hat uns bei der Inbetriebnahme begleitet und die Nutzung der Werkzeuge erklärt.</p>
+<footer>Rumbo Verdadero<small>Aus dem Englischen übersetzt.</small></footer>
+</blockquote>
+<blockquote>
+<p>Marcelo hat meine professionelle Website gestaltet und meinen digitalen Auftritt, mein MioDottore-Profil sowie Materialien für die Verwaltung und Kommunikation meiner Tätigkeit organisiert.</p>
+<footer>Cecilia Ardaist<small>Aus dem Englischen übersetzt.</small></footer>
+</blockquote>
+</div>
+</section>
+
+<section class="cta" id="kontakt">
+<h2>Möchten Sie so einen Assistenten für Ihren Betrieb?</h2>
+<p>Schreiben Sie mir kurz, welche Anfragen bei Ihnen liegen bleiben. Ich antworte persönlich.</p>
+<a class="btn wa" href="https://wa.me/393445240254?text=Guten%20Tag%20Marcelo%2C%20ich%20habe%20die%20Demos%20f%C3%BCr%20Z%C3%BCrcher%20Betriebe%20gesehen.%20Ich%20m%C3%B6chte%20einen%20KI-Assistenten%20f%C3%BCr%20meinen%20Betrieb%20besprechen." target="_blank" rel="noopener">Per WhatsApp schreiben</a>
+<a class="mail" href="mailto:marcelo@bollastudio.com?subject=KI-Assistent%20f%C3%BCr%20meinen%20Betrieb%20in%20Z%C3%BCrich">oder per E-Mail: marcelo@bollastudio.com</a>
+</section>
+</main>
+<footer class="site">Marcelo Bolla · BOLLA STUDIO · Olbia, Italien · <a href="https://bollastudio.com/de" target="_blank" rel="noopener">bollastudio.com/de</a></footer>
+<div class="sticky"><a class="btn wa" href="https://wa.me/393445240254?text=Guten%20Tag%20Marcelo%2C%20ich%20habe%20die%20Demos%20f%C3%BCr%20Z%C3%BCrcher%20Betriebe%20gesehen.%20Ich%20m%C3%B6chte%20einen%20KI-Assistenten%20f%C3%BCr%20meinen%20Betrieb%20besprechen." target="_blank" rel="noopener">WhatsApp · Frage stellen</a></div>
+</body>
+</html>
