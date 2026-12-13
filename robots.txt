@@ -1,2 +1,25 @@
+# Demos are unlisted (noindex on every page). Link-preview crawlers are allowed
+# so shared links (LinkedIn, Facebook, X, Slack, WhatsApp, Telegram) show a title and image.
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Facebot
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: Slackbot
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+User-agent: TelegramBot
+Allow: /
+
 User-agent: *
 Disallow: /
