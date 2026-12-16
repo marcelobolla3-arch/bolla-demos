@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1d1d1b">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%238d3b1f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' fill='white' font-family='Georgia'%3EA%3C/text%3E%3C/svg%3E">
+<title>Ambàra: la asistente que explica cómo fue creada · BOLLA STUDIO</title>
+<style>
+  :root{--ink:#1d1d1b;--muted:#6b6a66;--line:#e4e2dc;--bg:#faf9f6;--card:#ffffff;--accent:#8d3b1f}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .studio{background:#1d1d1b;color:#f6f1ea;padding:16px 16px 14px}
+  .studio-in{max-width:760px;margin:0 auto}
+  .studio-kicker{margin:0;font-size:18px;line-height:1.35;font-weight:700}
+  .demo-pill{display:inline-block;background:#8d3b1f;color:#fff;font-size:13px;letter-spacing:.08em;font-weight:700;padding:5px 9px;border-radius:999px;vertical-align:middle;margin-right:6px}
+  .studio-plain{margin:8px 0 0;font-size:16px;line-height:1.45}
+  .studio-name{margin:12px 0 0;font-size:17px;font-weight:700}
+  .studio-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;align-items:center}
+  .studio-tel{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;background:#fff;color:#1d1d1b;border-radius:999px;font-weight:700;text-decoration:none;font-size:17px}
+  .studio-web{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.5);border-radius:999px;color:#fff;text-decoration:none;font-size:16px}
+  .studio-rest{margin:12px 0 0;background:rgba(255,255,255,.08);border-radius:10px;padding:10px 12px;font-size:15px;line-height:1.45;color:#f3efe8}
+  header,main,footer{max-width:760px;margin:0 auto;padding:0 20px}
+  header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+  .brand{font-weight:600;letter-spacing:.22em;font-size:13px;text-decoration:none;color:var(--ink);min-height:44px;display:inline-flex;align-items:center}
+  .langs{display:flex;gap:8px}
+  .langs button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:10px 16px;font-size:16px;cursor:pointer;min-height:44px}
+  .langs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  main{padding-top:22px;padding-bottom:28px}
+  .eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:32px;line-height:1.25;margin:0 0 12px}
+  p.lead{font-size:18px;color:#3a3936;margin:0 0 18px}
+  .back{margin:0 0 18px;font-size:17px}
+  .back a{display:inline-flex;align-items:center;min-height:44px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 8px;margin-bottom:16px}
+  .card h2{font-size:20px;font-weight:700;margin:0 0 12px}
+  .steps{list-style:none;margin:0;padding:0;counter-reset:step}
+  .steps li{counter-increment:step;display:flex;gap:12px;align-items:flex-start;margin:0 0 14px;font-size:18px;line-height:1.4}
+  .steps li::before{content:counter(step);flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center;font-size:18px}
+  .mic{margin:0 0 12px;padding:12px 14px;background:#fff4d6;border:1px dashed #d9a400;border-radius:12px;font-size:16px;line-height:1.45}
+  ul{margin:0;padding-left:22px}
+  ul li{margin:0 0 10px;font-size:17px}
+  .note{font-size:16px;color:#3a3936;margin:8px 0 0;line-height:1.5}
+  .voice-hold{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 16px}
+  .voice-hold[hidden]{display:none}
+  .voice-hold b{display:block;font-size:18px;margin-bottom:6px}
+  .voice-hold p{margin:0;font-size:17px;color:#3a3936}
+  footer{border-top:1px solid var(--line);padding-top:18px;padding-bottom:calc(260px + env(safe-area-inset-bottom));font-size:16px;color:#3a3936;line-height:1.5}
+  .foot-links{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;align-items:center}
+  footer .studio-tel{background:#1d1d1b;color:#fff}
+  footer .studio-web{color:#1d1d1b;border-color:#1d1d1b}
+  .point{position:fixed;z-index:2;right:16px;bottom:152px;max-width:min(220px,calc(100vw - 32px));pointer-events:none}
+  .point[hidden]{display:none}
+  .point-label{margin:0;background:var(--accent);color:#fff;font-weight:700;font-size:16px;line-height:1.25;padding:10px 12px;border-radius:14px;box-shadow:0 8px 20px rgba(29,29,27,.2);position:relative;animation:nudge 1.4s ease-in-out infinite}
+  .point-label::after{content:"";position:absolute;right:28px;bottom:-9px;border-width:9px 8px 0;border-style:solid;border-color:var(--accent) transparent transparent}
+  @keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+  @media (prefers-reduced-motion:reduce){.point-label{animation:none}}
+  @media (min-width:900px){
+    .point{right:300px;bottom:58px;max-width:240px}
+    .point-label::after{right:-9px;bottom:16px;border-width:8px 0 8px 9px;border-color:transparent transparent transparent var(--accent)}
+  }
+  @media (max-width:560px){
+    header,main,footer{padding-left:16px;padding-right:16px}
+    h1{font-size:28px}
+    header{align-items:flex-start}
+  }
+</style>
+<!--
+  Voice wrapper: Ambàra demo that explains how it was created (for Marcelo, 16/12/2026). Original /voz/ambarra/ untouched.
+  AGENT_ID is Ambàra's ElevenLabs agent. The forbidden id is refused and is not loaded.
+  Do not paste another client's agent id here.
+  GoatCounter: page /ambara-creacion/voice (optional ?p=). Event /ambara-creacion/voice-start.
+  ?internal=1 sets localStorage skipgc and loads no counter. ?internal=0 clears it.
+-->
+<script>
+(function(){
+ var BASE='/ambara-creacion/voice';
+ var m=(location.search+location.hash).match(/[?&#]internal=([01])/);
+ var mo=(location.search+location.hash).match(/[?&#]interno=([01])/);
+ var bollaOff=false;
+ function bollaCookie(on){try{var secure="";try{if(location.protocol==="https:")secure="; Secure";}catch(e){}document.cookie=on?"bolla_internal=1; Path=/; Max-Age=34560000; SameSite=Lax"+secure:"bolla_internal=; Path=/; Max-Age=0; SameSite=Lax";}catch(e){}}
+ function bollaStore(on){try{if(on)localStorage.setItem("skipgc","t");else localStorage.removeItem("skipgc");}catch(e){}bollaCookie(on);}
+ try{var qh=location.search+location.hash;var ia=m?qh.lastIndexOf("internal="):-1;var io=mo?qh.lastIndexOf("interno="):-1;if(ia>=0||io>=0){var bollaOn=(io>ia?mo[1]:m[1])==="1";bollaOff=!bollaOn;bollaStore(bollaOn);}}catch(e){}
+ var internal=false;try{internal=localStorage.getItem("skipgc")==="t";}catch(e){}
+ try{if(!internal&&/(?:^|; )bolla_internal=1(?:;|$)/.test(document.cookie||"")){internal=true;try{localStorage.setItem("skipgc","t");}catch(e){}}else if(internal)bollaCookie(true);}catch(e){}
+ var bollaAudit="";try{var bollaPm=location.search.match(/[?&]p=([^&#]*)/)||location.search.match(/[?&]link_id=([^&#]*)/);if(bollaPm)bollaAudit=decodeURIComponent(bollaPm[1]).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60);}catch(e){}if(bollaAudit.indexOf("bmaudit-")===0){internal=true;if(!bollaOff)bollaStore(true);}
+ var sm=location.search.match(/[?&]p=([^&#]*)/);
+ var tag=sm?decodeURIComponent(sm[1]).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60):"";
+ var q=[]; window.bsTrack=function(sub,title){ if(internal) return;
+   var ep=sub+(tag && sub.indexOf("?p=")<0 ? "?p="+tag : "");
+   if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:ep,title:title||sub,event:true}); else q.push([ep,title||sub]); };
+ if(internal) return;
+ window.goatcounter={no_onload:true};
+ var s=document.createElement("script"); s.async=true; s.src="https://gc.zgo.at/count.js";
+ s.setAttribute("data-goatcounter","https://bollastudio.goatcounter.com/count");
+ s.onload=function(){ try{ window.goatcounter.count({path:BASE+'/'+(tag?'?p='+tag:''),title:'Ambàra demo – cómo fue creada'});
+   q.forEach(function(e){window.goatcounter.count({path:e[0],title:e[1],event:true});}); q=[]; }catch(e){} };
+ document.head.appendChild(s);
+})();
+</script>
+<!-- Open Graph / link preview -->
+<meta property="og:title" content="Ambàra: la asistente que explica cómo fue creada · BOLLA STUDIO">
+<meta property="og:description" content="Demo de voz de BOLLA STUDIO: la asistente de Ambàra explica cómo fue creada, con qué herramientas y cómo funciona un sistema de reservas sin overbooking.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://demo.bollastudio.com/voz/ambara-creacion/">
+<meta property="og:image" content="https://demo.bollastudio.com/voz/ambara-creacion/og.png">
+<meta property="og:image:secure_url" content="https://demo.bollastudio.com/voz/ambara-creacion/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:site_name" content="BOLLA STUDIO">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="studio">
+  <div class="studio-in">
+    <p class="studio-kicker"><span class="demo-pill">DEMO</span> <span data-k="studioKicker"></span></p>
+    <p class="studio-plain" data-k="studioPlain"></p>
+    <p class="studio-name">Marcelo Bolla · BOLLA STUDIO</p>
+    <p class="studio-actions">
+      <a class="studio-tel" href="tel:+393445240254">+39 344 524 0254</a>
+      <a class="studio-web" href="https://bollastudio.com" target="_blank" rel="noopener">bollastudio.com</a>
+    </p>
+    <p class="studio-rest" data-k="studioRest"></p>
+  </div>
+</div>
+<header>
+  <a class="brand" href="https://bollastudio.com" target="_blank" rel="noopener">BOLLA STUDIO</a>
+  <div class="langs" id="langs"><button type="button" data-l="it" class="on">Italiano</button><button type="button" data-l="en">English</button></div>
+</header>
+<main>
+  <p class="eyebrow" data-k="eyebrow"></p>
+  <h1 data-k="h1"></h1>
+  <p class="lead" data-k="lead"></p>
+
+  <div class="card">
+    <h2 data-k="howTitle"></h2>
+    <ol class="steps">
+      <li data-k="how1"></li>
+      <li data-k="how2"></li>
+      <li data-k="how3"></li>
+      <li data-k="how4"></li>
+      <li data-k="how5"></li>
+      <li data-k="how6"></li>
+    </ol>
+    <p class="mic" data-k="mic"></p>
+  </div>
+
+  <p class="back" hidden><a id="back" href="https://bollastudio.com" data-k="back"></a></p>
+
+  <div class="voice-hold" id="voiceHold" hidden>
+    <b data-k="holdTitle"></b>
+    <p data-k="hold"></p>
+  </div>
+
+  <div class="card">
+    <h2 data-k="tryTitle"></h2>
+    <ul>
+      <li data-k="try1"></li>
+      <li data-k="try2"></li>
+      <li data-k="try3"></li>
+      <li data-k="try4"></li>
+    </ul>
+  </div>
+
+  <p class="note" data-k="note"></p>
+</main>
+<footer>
+  <p class="foot-line" data-k="foot"></p>
+  <p class="foot-links">
+    <a class="studio-tel" href="tel:+393445240254">+39 344 524 0254</a>
+    <a class="studio-web" href="https://bollastudio.com" target="_blank" rel="noopener">bollastudio.com</a>
+  </p>
+</footer>
+
+<div class="point" id="point">
+  <p class="point-label" data-k="point"></p>
+</div>
+
+<script>
+/* ElevenLabs agent: copy of the Ambàra agent that also explains how it was created (16/12/2026). The original Ambàra agent is not used here. */
+var AGENT_ID = "agent_8101m9znh499frbt46q7z738ymf0";
+
+var COPY={
+ it:{
+  studioKicker:"creata da BOLLA STUDIO",
+  studioPlain:"Non è il sito ufficiale di Ambàra e non è gestita dal ristorante.",
+  studioRest:"Il telefono del ristorante, pubblicato sul suo sito, è +39 340 199 1233. Non è il numero di BOLLA STUDIO.",
+  eyebrow:"Prova da fare sul telefono",
+  h1:"Parla con l'assistente di Ambàra",
+  lead:"Si usa il microfono del telefono. L'assistente risponde con ciò che Ambàra ha scritto sul suo sito. Un tavolo si può chiedere, ma non viene confermato.",
+  back:"← Prova con WhatsApp, Instagram e Google",
+  howTitle:"Come si usa",
+  how1:"Guarda in basso a destra. C'è un pulsante rotondo.",
+  how2:"Tocca quel pulsante.",
+  how3:"Tocca «Inizia la conversazione».",
+  how4:"Se il telefono lo chiede, consenti il microfono.",
+  how5:"Parla.",
+  how6:"Per chiudere, tocca «Termina».",
+  mic:"Se non senti nulla, alza il volume del telefono e controlla il permesso del microfono.",
+  point:"Tocca qui in basso a destra",
+  tryTitle:"Cose che puoi dire",
+  try1:"Un tavolo per sabato sera, senza aspettarti una conferma",
+  try2:"Gli orari, l'indirizzo, o la strada verso le spiagge scritte sul sito",
+  try3:"Un'allergia o un gruppo: deve passare a una persona",
+  try4:"La stessa domanda in inglese, o in un'altra lingua",
+  note:"Questa è una prova. Non parte nessuna telefonata e non si crea una prenotazione. Il ristorante pubblica un link che si chiama Plateform: da qui non si invia nulla e l'API non è verificata. L'assistente dice solo ciò che è già scritto sul sito di Ambàra.",
+  holdTitle:"Voce non disponibile",
+  hold:"Il pulsante per parlare non è pronto. Non viene usato l'assistente di un altro locale e non c'è un audio sostitutivo.",
+  foot:"Demo creata da Marcelo Bolla · BOLLA STUDIO. Non è il sito ufficiale di Ambàra e non è gestita dal ristorante.",
+  widget:{
+    main_label:"Assistente vocale",
+    start_call:"Inizia la conversazione",
+    new_call:"Nuova conversazione",
+    end_call:"Termina",
+    listening_status:"In ascolto",
+    speaking_status:"Parla per interrompere",
+    connecting_status:"Connessione in corso",
+    accept_terms:"Accetta",
+    dismiss_terms:"Annulla",
+    end_call_confirm:"Termina la conversazione",
+    cancel_end_confirmation:"Annulla",
+    end_call_confirmation_title:"Terminare la conversazione?",
+    end_call_confirmation_description:"L'assistente smette di ascoltare. Si può iniziare una nuova conversazione quando si vuole.",
+    mute_microphone:"Disattiva il microfono",
+    user_ended_conversation:"Hai chiuso la conversazione",
+    agent_ended_conversation:"L'assistente ha chiuso la conversazione"
+  }
+ },
+ en:{
+  studioKicker:"created by BOLLA STUDIO",
+  studioPlain:"This is not the official Ambàra website and the restaurant does not run it.",
+  studioRest:"The restaurant phone, published on its website, is +39 340 199 1233. That is not the BOLLA STUDIO number.",
+  eyebrow:"A trial for your phone",
+  h1:"Speak with the Ambàra assistant",
+  lead:"It uses the phone microphone. The assistant answers from what Ambàra has written on its website. You can ask for a table, but it is not confirmed.",
+  back:"← Try WhatsApp, Instagram and Google",
+  howTitle:"How to use it",
+  how1:"Look at the bottom right. There is a round button.",
+  how2:"Tap that button.",
+  how3:"Tap “Start conversation”.",
+  how4:"If the phone asks, allow the microphone.",
+  how5:"Speak.",
+  how6:"To finish, tap “End”.",
+  mic:"If you hear nothing, turn the volume up and check that the microphone is allowed.",
+  point:"Tap here, at the bottom right",
+  tryTitle:"Things you can say",
+  try1:"A table for Saturday evening, without expecting a confirmation",
+  try2:"The hours, the address, or the road toward the beaches named on the website",
+  try3:"An allergy or a group: that should go to a person",
+  try4:"The same question in Italian, or in another language",
+  note:"This is a trial. No phone call is placed and no reservation is created. The restaurant publishes a link called Plateform: nothing is sent from here and the API is not verified. The assistant says only what is already written on Ambàra's website.",
+  holdTitle:"Voice is not available",
+  hold:"The button for speaking is not ready. Another place's assistant is not used and there is no stand-in audio.",
+  foot:"Demo created by Marcelo Bolla · BOLLA STUDIO. This is not the official Ambàra website and the restaurant does not run it.",
+  widget:{
+    main_label:"Voice assistant",
+    start_call:"Start conversation",
+    new_call:"New conversation",
+    end_call:"End",
+    listening_status:"Listening",
+    speaking_status:"Speak to interrupt",
+    connecting_status:"Connecting",
+    accept_terms:"Accept",
+    dismiss_terms:"Cancel",
+    end_call_confirm:"End conversation",
+    cancel_end_confirmation:"Cancel",
+    end_call_confirmation_title:"End the conversation?",
+    end_call_confirmation_description:"The assistant will stop listening. You can start a new conversation whenever you want.",
+    mute_microphone:"Mute microphone",
+    user_ended_conversation:"You ended the conversation",
+    agent_ended_conversation:"The assistant ended the conversation"
+  }
+ }
+};
+
+/* Schloss Wülflingen's agent must never be mounted on this page. */
+var FORBIDDEN_AGENT={"agent_3101m5z30nvbf06rvwp6def0k85b":1};
+function validAgent(id){
+  id=String(id||"");
+  return /^agent_[a-z0-9]+$/i.test(id) && !/pendiente/i.test(id) && !FORBIDDEN_AGENT[id.toLowerCase()];
+}
+
+function apply(lang){
+  var t=COPY[lang];
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-k]").forEach(function(el){
+    var k=el.getAttribute("data-k");
+    if(t[k]!=null && k!=="widget") el.textContent=t[k];
+  });
+  document.querySelectorAll("#langs button").forEach(function(b){b.classList.toggle("on", b.getAttribute("data-l")===lang);});
+  var back=document.getElementById("back");
+  var q=location.search||"";
+  
+  var widget=document.querySelector("elevenlabs-convai");
+  if(widget) widget.setAttribute("text-contents", JSON.stringify(t.widget));
+  try{ sessionStorage.setItem("ambaraCreacionLang", lang); }catch(e){}
+}
+
+document.querySelectorAll("#langs button").forEach(function(b){
+  b.addEventListener("click", function(){
+    apply(b.getAttribute("data-l"));
+    if(window.bsTrack) window.bsTrack("/ambara-creacion/voice-lang-"+b.getAttribute("data-l"), "Voice lang "+b.getAttribute("data-l"));
+  });
+});
+
+var saved="it";
+try{ saved=sessionStorage.getItem("ambaraCreacionLang")||"es"; }catch(e){}
+window.bsInitLang=saved;
+if(!COPY[saved]) saved="it";
+apply(saved);
+
+if(validAgent(AGENT_ID)){
+  var el=document.createElement("elevenlabs-convai");
+  el.setAttribute("agent-id", AGENT_ID);
+  el.setAttribute("placement","bottom-right");
+  el.setAttribute("override-language", (COPY[saved]&&saved!=="it")?saved:"es");
+  el.setAttribute("text-contents", JSON.stringify(COPY[saved].widget));
+  document.body.appendChild(el);
+  var sc=document.createElement("script");
+  sc.src="https://unpkg.com/@elevenlabs/convai-widget-embed";
+  sc.async=true;
+  sc.type="text/javascript";
+  document.body.appendChild(sc);
+  (function(){
+    var last=0;
+    document.addEventListener("elevenlabs-convai:call", function(){
+      var n=Date.now(); if(n-last<4000) return; last=n;
+      if(window.bsTrack) window.bsTrack("/ambara-creacion/voice-start","Conversazione vocale avviata");
+    }, true);
+  })();
+}else{
+  document.getElementById("voiceHold").hidden=false;
+  var hint=document.getElementById("point");
+  if(hint) hint.hidden=true;
+}
+</script>
+<script>
+/* Spanish entry point for the Ambàra voice demo. The agent has an es language preset. */
+COPY.es={...COPY.it,
+ studioKicker:'creada por BOLLA STUDIO',studioPlain:'No es el sitio oficial de Ambàra ni lo gestiona el bar.',studioRest:'El teléfono del bar, publicado en su web, es +39 340 199 1233. No es el número de BOLLA STUDIO.',
+ eyebrow:'Demo de voz · BOLLA STUDIO',h1:'Hablá con la asistente de Ambàra y preguntale cómo fue creada',lead:'Sabe la información pública del bar Ambàra y también explica quién la hizo, con qué herramientas, cuánto trabaja, cuánto cuesta un sistema así y cómo se evita el overbooking.',back:'bollastudio.com',
+ howTitle:'Cómo se usa',how1:'Buscá el botón de voz abajo a la derecha.',how2:'Tocá ese botón.',how3:'Tocá «Iniciar conversación».',how4:'Si el teléfono o la compu lo pide, permití el micrófono.',how5:'Hablá en español (también entiende italiano e inglés).',how6:'Para terminar, tocá «Finalizar».',mic:'Si no escuchás nada, subí el volumen y revisá el permiso del micrófono.',point:'Tocá el botón de voz',
+ tryTitle:'Preguntas que podés hacerle',try1:'¿Cómo fuiste creada? ¿Quién te hizo y para qué?',try2:'¿Cuánto puede mejorar un restaurante o un hotel? ¿Cuánto podés trabajar?',try3:'¿Cuánto cuesta al inicio y por año una herramienta así?',try4:'Si alguien quiere reservar a las 3 de la mañana, ¿puede? ¿Cómo evitás el overbooking?',
+ note:'Esta es una demo. No se realiza ninguna llamada ni se crea una reserva real: el software de reservas no está conectado aquí. Los datos del bar vienen de la web pública de Ambàra.',holdTitle:'Voz no disponible',hold:'El asistente de voz no está disponible. No hay un audio de reemplazo.',foot:'Demo creada por Marcelo Bolla · BOLLA STUDIO con Grok Bot y ElevenLabs. No es el sitio oficial de Ambàra ni lo gestiona el bar.',
+ widget:{...COPY.it.widget,start_chat:'Mensaje',change_language:'Cambiar idioma',chatting_status:'Chat con el asistente',input_label:'Escribí tu mensaje',input_placeholder:'Escribí un mensaje...',input_placeholder_text_only:'Escribí un mensaje...',input_placeholder_new_conversation:'Iniciar una conversación nueva',send_message:'Enviar',error_occurred:'Ocurrió un error',queue_waiting_status:'Todos los asistentes están ocupados. Te conectaremos cuando haya uno disponible.',queue_waiting_status_short:'Esperando un asistente',text_mode:'Pasar a texto',voice_mode:'Pasar a voz',switched_to_text_mode:'Pasaste a texto',switched_to_voice_mode:'Pasaste a voz',go_back:'Volver',submit:'Enviar',copy:'Copiar',copied:'Copiado',main_label:'Asistente de voz',start_call:'Iniciar conversación',new_call:'Nueva conversación',end_call:'Finalizar',listening_status:'Escuchando',speaking_status:'Hablá para interrumpir',connecting_status:'Conectando',accept_terms:'Aceptar',dismiss_terms:'Cancelar',end_call_confirm:'Finalizar conversación',cancel_end_confirmation:'Cancelar',end_call_confirmation_title:'¿Finalizar la conversación?',end_call_confirmation_description:'El asistente dejará de escuchar. Podés iniciar otra conversación cuando quieras.',mute_microphone:'Silenciar micrófono',user_ended_conversation:'Terminaste la conversación',agent_ended_conversation:'El asistente terminó la conversación'}
+};
+(function(){
+ var langs=document.getElementById('langs');var button=document.createElement('button');button.type='button';button.dataset.l='es';button.textContent='Español';langs.insertBefore(button,langs.firstChild);
+ function setVoiceLanguage(lang){var widget=document.querySelector('elevenlabs-convai');if(widget)widget.setAttribute('override-language',lang);}
+ button.addEventListener('click',function(){apply('es');setVoiceLanguage('es');if(window.bsTrack)window.bsTrack('/ambara-creacion/voice-lang-'+button.dataset.l,'Voice lang '+button.dataset.l);});
+ langs.querySelectorAll('button[data-l="it"],button[data-l="en"]').forEach(function(b){b.addEventListener('click',function(){setVoiceLanguage(b.dataset.l);});});
+ var requested=new URLSearchParams(location.search).get('lang');
+ var cur=window.bsInitLang||'es'; if(requested&&COPY[requested])cur=requested; if(!COPY[cur])cur='es'; apply(cur);setVoiceLanguage(cur);
+})();
+</script>
+</body>
+</html>
