@@ -18,7 +18,7 @@
   let view = "panoramica";
   const R = {};
   function go(v) {
-    if (!R[v]) v = "panoramica"; view = v;
+    if (!R[v]) v = "commerciale"; view = v;
     document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
     document.querySelectorAll("#tabs a").forEach(a => a.classList.toggle("on", a.dataset.view === v));
     R[v](); window.scrollTo(0, 0);
@@ -27,7 +27,7 @@
   window.addEventListener("hashchange", () => go(location.hash.slice(1).split("?")[0]));
   $("#resetBtn").onclick = () => { const okr = confirm("Ripristinare i dati di esempio?"); T("reset", okr ? "confermato" : "annullato"); if (okr) { E.reset(); chatState = null; toast("Dati di esempio ripristinati"); go(view); } };
   let pend = 0;
-  E.on(ev => { badges(); if (view === "programma" || view === "guida") return; if (["chat", "voce"].includes(view)) { (view === "chat" ? chatSide : voiceSide)(); return; } clearTimeout(pend); pend = setTimeout(() => R[view] && R[view](), 80); });
+  E.on(ev => { badges(); if (view === "programma" || view === "guida") return; if (view === "chat") { chatSide(); return; } if (view === "voce" || view === "commerciale") return; clearTimeout(pend); pend = setTimeout(() => R[view] && R[view](), 80); });
   function badges() {
     const u = E.S.convs.filter(c => c.stato !== "chiusa" && c.msgs.length && c.msgs[c.msgs.length - 1].who === "in").length;
     $("#bInbox").textContent = u || ""; const l = E.S.leads.filter(x => x.stato === "da_chiamare").length; $("#bLead").textContent = l || "";
@@ -81,7 +81,7 @@
         </table></div>
       <div class="card"><h3>Le sedi e i giorni</h3><p class="small muted" style="margin-top:0">5 sedi confermate: Cagliari, Olbia, Sassari, Oristano e Milano. I giorni <b>non sono inventati</b>: dove non li conosciamo c'è scritto «da indicare». Cabine e operatrici sono esempi. La fascia 9–19 è la scheda Google di <b>Cagliari</b> (da confermare), non un fatto per tutte le sedi.</p>
         <div class="grid g2">${D.sedi.map(s => `<div class="sede-card"><h4>${s.nome}</h4>${sedePill(s)}<div class="small" style="margin-top:4px">${esc(s.indirizzo)}</div><div class="small" style="margin-top:6px"><b>Giorni:</b> ${giorniPill(s)}</div><div class="tiny muted">${s.giorni.verificati.length ? esc(s.giorni.etichetta) + " (via Lazio 48, presso Villa Tina)" : "lun–ven sono mostrati solo come prova ESEMPIO: non sono i loro giorni"}</div><div class="tiny muted">${esc(s.fonte)} · ${s.cabine.length} cabine (esempio)</div></div>`).join("")}</div>
-        <div class="note" style="margin-top:12px">🎙️ La voce della demo è la voce italiana del browser, scelta e regolata per suonare il più naturale possibile. Non è qualità ElevenLabs e non cloniamo nessuna voce.<br>🍕 La stessa architettura (canali → assistente → agenda → follow-up → chat di controllo) si può usare anche per il ristorante di Cagliari.</div>
+        <div class="note" style="margin-top:12px">🎙️ La voce della demo è Giulia, agente vocale <b>ElevenLabs</b> (scheda «Reparto Commerciale» o pulsante «Parla con Giulia» in basso a destra).<br>🍕 La stessa architettura (canali → assistente → agenda → follow-up → chat di controllo) si può usare anche per il ristorante di Cagliari.</div>
       </div>
     </div>`;
   };
@@ -111,9 +111,8 @@
   function newChat(canale, engine) {
     if (chatState && chatState.ai) chatState.ai.close();
     const c = E.addConv({ id: "live" + Date.now(), canale, sede: null, cliente: "Tu (prova live)", tag: "Conversazione di prova", live: true });
-    chatState = { canale, engine: engine || (chatState && chatState.engine) || "locale", conv: c.id, log: [], agent: null, ai: null };
+    chatState = { canale, engine: "ai", conv: c.id, log: [], agent: null, ai: null };
     chatState.agent = LocalAgent.create(canale, { convId: c.id, onHandoff: why => { E.takeover(c.id, null); c.stato = "umano"; c.owner = "In attesa di una persona"; E.notify({ kind: "umano", title: "Serve una persona", text: `Cliente su ${D.canali[canale].nome}: ${why}. Rispondi dall'Inbox.`, actions: ["Apri chat"] }); E.emit({ type: "conv" }); clog("✋ Richiesta di una persona: la conversazione passa allo staff e Veronica riceve l'avviso.", "warn"); }, onFlag: why => { E.notify({ kind: "umano", title: "Domanda da valutare", text: why + ` (${D.canali[canale].nome}).` }); clog("⚕️ Domanda medica: nessun consiglio, proposta Consulenza Avanzata, avviso allo staff.", "warn"); } });
-    if (chatState.engine === "ai") startAI();
     return chatState;
   }
   function clog(t, cls) { if (!chatState) return; chatState.log.unshift({ t, cls, ts: E.now() }); chatSide(); }
@@ -123,7 +122,7 @@
       onConnect: () => { T("chat", "ai", "connesso"); clog("✓ Assistente AI connesso", "ok"); },
       onAgent: t => { typing(false); pushMsg("out", t); },
       onTool: (n, p, r) => clog(n === "bc_cerca_disponibilita" ? `🔎 L'AI legge l'agenda: ${esc(p.sede)} · ${esc(p.trattamento)} → ${r.disponibilita ? r.disponibilita.map(d => d.giorno + " " + d.orari.join(", ")).join(" | ") : "-"}` : (r.ok ? `🔒 L'AI ha bloccato ${r.giorno} ${r.ora} (${r.cabina})` : `⛔ Slot già preso: alternative ${(r.alternative || []).join(", ")}`), r.ok === false ? "warn" : "ok"),
-      onError: m => { T("chat", "ai", "errore"); typing(false); clog("⚠️ " + m, "warn"); pushMsg("sys", "Assistente AI non disponibile: passo al motore locale."); chatState.engine = "locale"; chatState.ai = null; renderChatEngine(); } });
+      onError: m => { T("chat", "ai", "errore"); typing(false); clog("⚠️ " + m, "warn"); pushMsg("sys", "Connessione con Giulia interrotta: scrivi di nuovo e mi ricollego."); chatState.ai = null; } });
   }
   function pushMsg(who, text, label) {
     const c = E.conv(chatState.conv); if (!c) return;
@@ -139,7 +138,7 @@
     const st = chatState; const c = E.conv(st.conv);
     if (c && c.stato === "umano") { clog("La conversazione è con lo staff: l'assistente non risponde finché non viene restituita."); return; }
     typing(true);
-    if (st.engine === "ai" && st.ai) { st.ai.send(text); return; }
+    if (!st.ai) startAI(); st.ai.send(text); return;
     const before = E.S.bookings.length;
     const out = await st.agent.reply(text);
     await new Promise(r => setTimeout(r, 450 + Math.random() * 400));
@@ -164,7 +163,7 @@
     const st = chatState, ch = st.canale;
     $("#v-chat").innerHTML = `
     <div class="head-row"><div><h2>Demo scritta</h2><div class="muted">Scrivi come una cliente. Cambia canale: l'assistente e l'agenda sono gli stessi.</div></div>
-      <div class="seg" id="engSeg"><button data-e="locale">Motore locale (offline)</button><button data-e="ai">Assistente AI · ElevenLabs</button></div></div>
+      <span class="pill ok">Giulia · agente ElevenLabs</span></div>
     <div class="chips" id="chChips">${CH_CHAT.map(k => `<button data-ch="${k}" class="${k === ch ? "on" : ""}">${chB(k)} ${D.canali[k].nome}</button>`).join("")}</div>
     <div class="chat-layout">
       <div class="phone th-${ch}"><div class="p-head"><img src="img/logo.jpg" alt=""><div class="t"><b>Beauty Clinic – Estetica Sartoriale</b><span>${HEAD[ch]}</span></div></div>
@@ -180,7 +179,7 @@
           <button class="ghost" id="simNudge">⏩ È passato 1 giorno e la cliente non ha risposto (follow-up gentile)</button>
           <button class="ghost" id="simDay">⏩ Vai al giorno dell'appuntamento (promemoria + "sono qui")</button>
           <button class="ghost" id="simNew">↺ Nuova conversazione su questo canale</button></div>
-          <p class="small muted">Il motore locale usa le stesse regole dell'assistente AI: solo prezzi del listino, niente durate o promozioni inventate, niente consigli medici. L'assistente AI è un <b>nuovo</b> agente ElevenLabs creato per questa demo (non è Giulia) e scrive nella stessa agenda.</p></div>
+          <p class="small muted">Risponde Giulia, l'agente ElevenLabs di questa demo (lo stesso della voce): solo prezzi del listino, niente durate o promozioni inventate, niente consigli medici. Scrive nella stessa agenda unica.</p></div>
       </div></div>`;
     const c = E.conv(st.conv), body = $("#pBody");
     body.innerHTML = c.msgs.length ? c.msgs.map(m => `<div class="msg ${m.who === "in" ? "in" : m.who === "sys" ? "sys" : /^📩/.test(m.text) ? "auto" : "out"}">${/^📩/.test(m.text) ? '<span class="lbl">Messaggio automatico</span>' : ""}${esc(m.text.replace(/^📩 /, ""))}<span class="tm">${clock(m.ts)}</span></div>`).join("") : `<div class="msg sys">Oggi</div><div class="msg out">Ciao! Sono Giulia di Beauty Clinic – Estetica Sartoriale. Dimmi pure, come posso aiutarti?<span class="tm">${clock(E.now())}</span></div>`;
@@ -189,7 +188,6 @@
     { const q = new URLSearchParams(location.hash.split("?")[1] || "").get("q"); if (q) { $("#pIn").value = q; $("#pIn").focus(); toast("Frase pronta: premi invio per mandarla"); history.replaceState(null, "", "#chat"); } }
     $("#pQuick").onclick = e => { if (e.target.tagName === "BUTTON") userSays(e.target.textContent); };
     $("#chChips").onclick = e => { const b = e.target.closest("button"); if (!b) return; newChat(b.dataset.ch); R.chat(); };
-    $("#engSeg").onclick = e => { const b = e.target.closest("button"); if (!b) return; newChat(st.canale, b.dataset.e); R.chat(); };
     $("#simNew").onclick = () => { newChat(st.canale); R.chat(); };
     $("#simSteal").onclick = async () => {
       const a = chatState.agent.st; if (!a.offered.length) { toast("Prima chiedi un appuntamento: l'assistente deve proporti degli orari"); return; }
@@ -227,82 +225,8 @@
     el.innerHTML = chatState.log.length ? chatState.log.map(l => `<div class="${l.cls || ""}"><span class="tiny muted">${clock(l.ts)}</span> ${l.t}</div>`).join("") : `<div class="muted">Scrivi un messaggio: qui vedi in tempo reale cosa legge e scrive l'assistente nell'agenda, quali follow-up programma e cosa arriva a Veronica.</div>`;
   }
 
-  /* ───────── DEMO VOCE ───────── */
-  let V = { engine: "browser", live: false, conv: null, t: [], log: [] };
-  function vAdd(k, t) { V.t.push({ k, t }); voiceSide(); }
-  function vLog(t, cls) { V.log.unshift({ t, cls, ts: E.now() }); voiceSide(); }
-  async function browserTurn(text) {
-    vAdd("u", text);
-    const out = await V.agent.reply(text);
-    for (const o of out) { const s = typeof o === "string" ? o : o.text; vAdd(typeof o === "string" ? "a" : "s", typeof o === "string" ? s : "📩 Conferma inviata su WhatsApp: " + s);
-      const a = V.agent.st; if (a.booking && typeof o !== "string") vLog(`🔒 Slot bloccato dalla voce: ${E.sedeOf(a.booking.sede).nome} ${E.dayLabel(a.booking.day)} ${E.hhmm(a.booking.start)} (${a.booking.cabina})`, "ok");
-      if (typeof o === "string" && AI.browserVoice.canSpeak && V.live) { $("#orb") && $("#orb").classList.add("speak"); await AI.browserVoice.speak(s); $("#orb") && $("#orb").classList.remove("speak"); } }
-    const a = V.agent.st; dayNote(a, vLog);
-    if (a.step === "pick") vLog(`🔎 Agenda letta: ${a.offered.map(o => E.hhmm(o.start)).join(", ")} a ${E.sedeOf(a.sede).nome}`);
-  }
-  async function browserLoop() {
-    while (V.live) {
-      $("#vStatus").textContent = "Ti ascolto… parla pure";
-      let heard = ""; try { heard = await AI.browserVoice.listen(); } catch (e) { T("voce", "browser", "errore-microfono", micCat(e)); $("#vStatus").textContent = "Microfono non disponibile (" + e + "): usa il campo di testo"; V.live = false; break; }
-      if (!V.live) break; if (!heard) continue; T("voce", "browser", "ha-parlato", window.bsEvCat ? window.bsEvCat(heard) : "");
-      $("#vStatus").textContent = "Giulia risponde…"; await browserTurn(heard);
-    }
-    voiceUI();
-  }
-  async function vStart() {
-    V.t = []; V.log = []; T("voce", "avvia-chiamata", V.engine === "el" ? "elevenlabs" : "browser");
-    if (V.engine === "browser") {
-      V.agent = LocalAgent.create("telefono"); V.live = true; voiceUI();
-      vAdd("a", "Ciao, sono Giulia di Beauty Clinic – Estetica Sartoriale. Dimmi pure, come posso aiutarti?");
-      if (AI.browserVoice.canSpeak) await AI.browserVoice.speak("Ciao, sono Giulia di Beauty Clinic, Estetica Sartoriale. Dimmi pure, come posso aiutarti?");
-      if (AI.browserVoice.canListen) browserLoop(); else { T("voce", "browser", "riconoscimento-non-supportato"); $("#vStatus").textContent = "Questo browser non ha il riconoscimento vocale: scrivi nel campo qui sotto, Giulia risponde a voce."; }
-      return;
-    }
-    V.live = true; voiceUI(); $("#vStatus").textContent = "Connessione all'agente ElevenLabs…";
-    try {
-      V.conv = await AI.voiceSession({
-        onStatus: (s, why) => { T("voce", "elevenlabs", s === "connesso" ? "connesso" : "chiusa"); $("#vStatus").textContent = s === "connesso" ? "In chiamata · parla pure" : "Chiamata chiusa" + (why ? " · " + why : ""); if (s !== "connesso") { V.live = false; voiceUI(); } },
-        onMode: m => { const o = $("#orb"); if (o) o.classList.toggle("speak", m === "speaking"); },
-        onMessage: (role, msg) => { if (role === "user") T("voce", "elevenlabs", "ha-parlato"); vAdd(role === "user" ? "u" : "a", msg); },
-        onTool: (n, p, r) => vLog(n === "bc_cerca_disponibilita" ? `🔎 Agenda letta: ${esc(p.sede)} · ${esc(p.trattamento)}` : (r.ok ? `🔒 Slot bloccato: ${r.giorno} ${r.ora} (${r.cabina})` : "⛔ Slot già preso: alternative " + (r.alternative || []).join(", ")), r.ok === false ? "warn" : "ok"),
-        onError: m => { T("voce", "elevenlabs", "errore"); vLog("⚠️ " + m, "warn"); }
-      });
-    } catch (e) { T("voce", "elevenlabs", /denied|permission|notallowed/i.test(String(e && (e.message || e.name || e))) ? "microfono-negato" : /not available|3000/i.test(String(e && (e.message || e.reason || e))) ? "agente-non-raggiungibile" : "connessione-fallita"); V.live = false; vLog("⚠️ " + (/not available|3000/i.test(String(e && (e.message || e.reason || e))) ? "Agente ElevenLabs non raggiungibile in questo momento. Usa la voce del browser (scheda «Voce del browser»)." : "Connessione non riuscita: " + (e && e.message || e)), "warn"); voiceUI(); $("#vStatus").textContent = "Non connesso"; }
-  }
-  function vStop() { T("voce", "fine-chiamata", V.engine === "el" ? "elevenlabs" : "browser"); V.live = false; AI.browserVoice.stop(); if (V.conv) { try { V.conv.endSession(); } catch (e) {} V.conv = null; } voiceUI(); $("#vStatus").textContent = "Chiamata terminata"; }
-  function voiceUI() { const o = $("#orb"); if (!o) return; o.classList.toggle("live", V.live); o.textContent = V.live ? "■" : "🎙️"; $("#vBtn").textContent = V.live ? "Termina chiamata" : "Avvia chiamata"; document.querySelectorAll("#vEng button").forEach(b => b.classList.toggle("on", b.dataset.e === V.engine)); }
-  function voiceSide() {
-    const t = $("#vT"); if (t) { t.innerHTML = V.t.map(x => `<div class="${x.k}">${esc(x.t)}</div>`).join("") || `<div class="s">La trascrizione della chiamata appare qui.</div>`; t.scrollTop = t.scrollHeight; }
-    const l = $("#vLog"); if (l) l.innerHTML = V.log.map(x => `<div class="${x.cls || ""}">${x.t}</div>`).join("") || `<div class="muted">Quando Giulia legge l'agenda o blocca un orario lo vedi qui, e l'appuntamento compare subito in Agenda e in Prenotazioni.</div>`;
-    const n = $("#vNew"); if (n) { const mine = E.S.bookings.filter(b => b.canale === "telefono" && !b.seed).slice(-4).reverse(); n.innerHTML = mine.length ? mine.map(b => `<div class="ok">${E.dayLabel(b.day)} ${E.hhmm(b.start)} · ${E.sedeOf(b.sede).nome} · ${esc(b.cliente)} · ${esc(E.svcName(E.servOf(b.servizio)))}</div>`).join("") : `<div class="muted">Nessuna prenotazione telefonica ancora.</div>`; }
-  }
-  R.voce = () => {
-    $("#v-voce").innerHTML = `
-    <div class="head-row"><div><h2>Demo voce</h2><div class="muted">La stessa assistente al telefono: risponde, dà i prezzi del listino e prenota nella stessa agenda.</div></div>
-      <div class="seg" id="vEng"><button data-e="browser">Voce del browser (funziona ora)</button><button data-e="el">Agente ElevenLabs (nuovo)</button></div></div>
-    <div class="voice">
-      <div class="card" style="text-align:center">
-        <div class="pill">📞 Chiamata a Beauty Clinic · Assistente vocale</div>
-        <button class="orb" id="orb" aria-label="Avvia chiamata">🎙️</button>
-        <div id="vStatus" class="muted" style="min-height:22px">Premi per chiamare. Il browser ti chiederà il permesso del microfono.</div>
-        <div style="margin:10px 0"><button id="vBtn">Avvia chiamata</button></div>
-        <form id="vForm" style="display:flex;gap:6px;margin-top:8px"><input id="vIn" style="flex:1" placeholder="Senza microfono? Scrivi cosa diresti…"><button class="ghost">Di'</button></form>
-        <div class="p-quick" id="vQuick" style="background:none;padding:8px 0;flex-wrap:wrap;justify-content:center">${["Che trattamenti fate?", "Quanto costa l'Oxygeneo?", "Vorrei prenotare un massaggio svedese a Olbia", "Quanto costa la dermopigmentazione delle sopracciglia?", "Il primo", "Anna Rossi", "3471234567", "Sì"].map(q => `<button>${q}</button>`).join("")}</div>
-        <div class="note" style="text-align:left;margin-top:10px">Voce italiana del browser (la migliore disponibile sul tuo dispositivo), con pause naturali tra le frasi. Non è qualità ElevenLabs; nessuna voce clonata.</div>
-      </div>
-      <div class="grid" style="gap:14px">
-        <div class="card"><h3>Trascrizione</h3><div class="vt" id="vT"></div></div>
-        <div class="card"><h3>📋 Catalogo: di' un trattamento</h3>${catalogHTML("catVoce")}</div>
-        <div class="card"><h3>Agenda in tempo reale</h3><div class="log" id="vLog"></div><h4 style="margin:12px 0 6px">Prenotazioni arrivate dal telefono</h4><div class="log" id="vNew"></div></div>
-      </div></div>`;
-    $("#vBtn").onclick = $("#orb").onclick = () => V.live ? vStop() : vStart();
-    $("#vEng").onclick = e => { const b = e.target.closest("button"); if (!b) return; if (V.live) vStop(); V.engine = b.dataset.e; voiceUI(); $("#vStatus").textContent = V.engine === "el" ? "Agente ElevenLabs agent_5201m8s0f8rmfy3a2919jk0cph74 (nuovo, non è Giulia)." : "Voce del browser + assistente locale."; };
-    const say = async t => { if (!t.trim()) return; if (V.engine === "el" && V.conv) { V.conv.sendUserMessage(t); vAdd("u", t); return; } if (!V.agent) { V.engine = "browser"; V.agent = LocalAgent.create("telefono"); } await browserTurn(t); };
-    $("#vForm").onsubmit = e => { e.preventDefault(); const t = $("#vIn").value; $("#vIn").value = ""; say(t); };
-    $("#vQuick").onclick = e => { if (e.target.tagName === "BUTTON") say(e.target.textContent); };
-    bindCatalog("catVoce", x => say(E.queryFor(x)));
-    voiceUI(); voiceSide();
-  };
+  /* ───────── DEMO VOCE: vedi commerciale.js (solo agente ElevenLabs, widget ufficiale) ───────── */
+  const V = {};
 
   /* ───────── INBOX ───────── */
   let ib = { sel: null, ch: "", sede: "", st: "" };
@@ -566,6 +490,7 @@
     $("#lq").oninput = e => { const q = E.norm(e.target.value); document.querySelectorAll(".lrow").forEach(r => r.style.display = !q || r.dataset.k.includes(q) ? "" : "none"); };
   };
 
-  badges(); go(location.hash.slice(1).split("?")[0] || "panoramica");
-  window.__BC = { E, go, userSays: t => userSays(t), newChat: (c, e) => { newChat(c, e); R.chat(); }, chatState: () => chatState, V, vSay: t => { if (!V.agent) V.agent = LocalAgent.create("telefono"); return browserTurn(t); }, ctl: (k, t) => { ctlMe[k].push({ me: true, t, ts: E.now() }); ctlMe[k].push({ t: cmd(t), ts: E.now() + 1 }); R.controllo(); } };
+  if (window.BCExtra) window.BCExtra(R, { E, D, $, esc, toast, clock, go: v => go(v) });
+  badges(); go(location.hash.slice(1).split("?")[0] || "commerciale");
+  window.__BC = { E, go, userSays: t => userSays(t), newChat: (c, e) => { newChat(c, e); R.chat(); }, chatState: () => chatState, V, ctl: (k, t) => { ctlMe[k].push({ me: true, t, ts: E.now() }); ctlMe[k].push({ t: cmd(t), ts: E.now() + 1 }); R.controllo(); } };
 })();

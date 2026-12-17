@@ -228,3 +228,22 @@ table.gt td{vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--li
 #simDbl.pulse{animation:pls 1.3s ease-in-out 4}@keyframes pls{0%,100%{box-shadow:0 0 0 0 rgba(217,83,79,.5)}50%{box-shadow:0 0 0 10px rgba(217,83,79,0)}}
 @media(max-width:760px){.g-two{grid-template-columns:1fr}.gstep{flex-direction:column;gap:8px}.g-hero{padding:20px 16px}}
 .receipt .rr span:last-child{white-space:nowrap;text-align:right}.pi{box-shadow:none}
+
+/* ── Reparto Commerciale / Cruscotto / Voce ElevenLabs (17/12) ── */
+.chero{background:linear-gradient(135deg,var(--mintbg),#fff);border:1px solid var(--line);border-radius:22px;padding:22px 24px}
+.chero h1{font-size:clamp(30px,4.5vw,48px);line-height:1.05;margin:4px 0 8px}
+.chero p{margin:0;max-width:720px}
+button.big{font-size:18px;padding:14px 26px;width:100%;max-width:360px;margin-top:6px;box-shadow:0 6px 18px rgba(45,107,85,.25)}
+.elcall .orb{margin:6px auto 12px;cursor:pointer}
+.scen h4{margin:4px 0 6px}.scen p{margin:4px 0}
+.el-hint{position:fixed;right:18px;bottom:96px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:50}
+.el-hint.on{opacity:1}
+.ckgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.ckf{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.ckf input{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;color:var(--ink);width:100%;box-sizing:border-box}
+.ckbar{display:grid;grid-template-columns:150px 1fr 34px;align-items:center;gap:8px;font-size:13px;margin:5px 0}
+.ckbar i{display:block;height:10px;border-radius:6px;background:var(--mint)}
+.ckbar b{text-align:right}
+.occ-t td,.occ-t th{text-align:center}.occ-t td:first-child{text-align:left}
+.occ-lo{background:#f2faf6}.occ-mid{background:#fff6e8}.occ-hi{background:#fde8e6;color:#b5332e;font-weight:600}
+@media (max-width:860px){.ckgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.ckbar{grid-template-columns:110px 1fr 30px}button.big{max-width:none}}

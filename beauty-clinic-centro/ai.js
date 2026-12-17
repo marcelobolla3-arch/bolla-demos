@@ -15,7 +15,7 @@
     };
   }
   const explain = reason => /not available/i.test(reason || "") ?
-    "L'agente ElevenLabs non è raggiungibile in questo momento. Usa il motore locale: funziona uguale sull'agenda." : (reason || "Connessione non riuscita");
+    "L'agente ElevenLabs non è raggiungibile in questo momento. Riprova tra qualche secondo." : (reason || "Connessione non riuscita");
 
   /* Chat testuale con l'agente AI (websocket pubblico, modalità solo testo) */
   function textSession(o) {
@@ -40,56 +40,5 @@
     return { send: t => open ? ws.send(JSON.stringify({ type: "user_message", text: t })) : queue.push(t), close: () => { try { ws.close(1000); } catch (e) {} } };
   }
 
-  /* Voce con l'agente AI (SDK ufficiale @elevenlabs/client, copiato in vendor/) */
-  async function voiceSession(o) {
-    const SDK = G.ElevenLabsClient; if (!SDK) throw new Error("SDK ElevenLabs non caricato");
-    return SDK.Conversation.startSession({
-      agentId: AGENT_ID, connectionType: "websocket",
-      clientTools: tools("telefono", o.onTool),
-      onConnect: () => o.onStatus && o.onStatus("connesso"),
-      onDisconnect: d => o.onStatus && o.onStatus("chiuso", d && (d.reason || d.closeReason || (d.context && d.context.reason))),
-      onError: (msg) => o.onError && o.onError(explain(String(msg))),
-      onModeChange: ({ mode }) => o.onMode && o.onMode(mode),
-      onMessage: (p) => o.onMessage && o.onMessage(p.role || (p.source === "ai" ? "agent" : "user"), p.message)
-    });
-  }
-
-  /* Voce LOCALE del browser (riconoscimento vocale + sintesi italiana) guidata dall'assistente locale */
-  const SR = G.SpeechRecognition || G.webkitSpeechRecognition;
-  const browserVoice = {
-    canListen: !!SR, canSpeak: !!G.speechSynthesis,
-    listen(lang = "it-IT") {
-      return new Promise((res, rej) => { const r = new SR(); r.lang = lang; r.interimResults = false; r.maxAlternatives = 1;
-        r.onresult = e => res(e.results[0][0].transcript); r.onerror = e => rej(e.error); r.onend = () => res(""); r.start(); browserVoice._r = r; });
-    },
-    stop() { try { browserVoice._r && browserVoice._r.abort(); } catch (e) {} try { speechSynthesis.cancel(); } catch (e) {} },
-    /* Prepara il testo per la sintesi: nessun simbolo letto male, sigle e nomi del listino pronunciati bene */
-    prep(text) {
-      return String(text).replace(/[•·]/g, ". ").replace(/\n+/g, ". ").replace(/€/g, " euro").replace(/(\d+),(\d{2}) *euro/g, "$1 euro e $2")
-        .replace(/\+(\d+)%/g, "più $1 per cento").replace(/(\d+)%/g, "$1 per cento").replace(/5\+1/g, "cinque più uno").replace(/\b0(\d):00/g, "$1").replace(/(\d{1,2}):00/g, "$1").replace(/\b0(\d):30/g, "$1:30").replace(/(\d{1,2}):30/g, "$1 e mezza").replace(/(\d{1,2}):(\d{2})/g, "$1 e $2")
-        .replace(/–|—/g, ", ").replace(/\bNMF\b/g, "enne emme effe").replace(/Oxygeneo/gi, "Ossigeneo").replace(/TriPollar/gi, "Tri Pollar").replace(/GENEO/g, "Geneo").replace(/\bSCS\b/g, "esse ci esse")
-        .replace(/[«»"]/g, "").replace(/\s+/g, " ").trim();
-    },
-    /* Sceglie la voce italiana più naturale disponibile (neurali/online/premium prima delle voci compatte) */
-    bestVoice() {
-      const vs = (G.speechSynthesis ? speechSynthesis.getVoices() : []).filter(v => /^it([-_]|$)/i.test(v.lang));
-      if (!vs.length) return null;
-      const score = v => { const n = v.name.toLowerCase(); let sc = 0;
-        if (/natural|neural|online/.test(n)) sc += 50; if (/premium|enhanced|migliorata|siri/.test(n)) sc += 40; if (/google/.test(n)) sc += 25;
-        if (/elsa|isabella|federica|paola|alice|silvia|giulia|chiara|female|donna/.test(n)) sc += 15; if (/luca|cosimo|diego|male|uomo/.test(n)) sc -= 10;
-        if (/compact/.test(n)) sc -= 20; if (!v.localService) sc += 5; return sc; };
-      return vs.sort((x, y) => score(y) - score(x))[0];
-    },
-    /* Parla a frasi, con piccole pause, ritmo calmo e naturale. Non è qualità ElevenLabs: è la voce italiana del browser. */
-    speak(text) {
-      return new Promise(res => { if (!G.speechSynthesis) return res();
-        const parts = browserVoice.prep(text).match(/[^.!?;]+[.!?;]?/g) || []; const chunks = parts.map(x => x.trim()).filter(Boolean);
-        const v = browserVoice.bestVoice(); let i = 0; const done = setTimeout(res, 60000);
-        const next = () => { if (i >= chunks.length) { clearTimeout(done); return res(); }
-          const u = new SpeechSynthesisUtterance(chunks[i++]); u.lang = "it-IT"; if (v) u.voice = v; u.rate = 0.97; u.pitch = 1.04; u.volume = 1;
-          u.onend = () => setTimeout(next, /[?]$/.test(u.text) ? 260 : 170); u.onerror = () => next(); speechSynthesis.speak(u); };
-        next(); });
-    }
-  };
-  G.AI = { AGENT_ID, textSession, voiceSession, browserVoice };
+  G.AI = { AGENT_ID, textSession };
 })(window);
