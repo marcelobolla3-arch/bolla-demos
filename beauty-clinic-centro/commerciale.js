@@ -89,12 +89,13 @@
       $("#v-assistenza").innerHTML = '' +
       '<div class="chero"><div><div class="g-eyebrow">01 / Assistenza clienti · dal brief di Veronica del 17/12</div><h1>Messaggi, commenti e lead</h1>' +
       '<p class="muted">Risposta in tempo reale su Instagram, Facebook e WhatsApp Business, lead delle campagne Meta acquisiti subito, e passaggio al team quando serve. La voce è Giulia, agente <b>ElevenLabs</b>.</p></div></div>' +
+      '<div style="margin-top:14px">' + (G.BCNotify ? G.BCNotify.box() : "") + '</div>' +
       '<div class="grid g2" style="margin-top:14px">' +
         '<div class="card hl elcall"><h3>🎙️ Parla con Giulia</h3>' +
           '<p class="small">Tocca il pulsante e consenti il microfono. Parla come una cliente: puoi interromperla quando vuoi.</p>' +
           '<button class="big" id="elOpen">📞 Parla con Giulia</button>' +
           '<p class="tiny muted" style="margin-top:8px">Funziona da iPhone, Android e computer. Se il pulsante non si apre, usa «Parla con Giulia» in basso a destra (dal widget puoi anche scriverle).</p>' +
-          '<div class="note small" style="margin-top:8px">Prezzi solo dal listino pubblicato; giorni, durate e promozioni non pubblicati non vengono inventati. Gli appuntamenti finiscono nell\'agenda <b>di prova</b> di questa pagina: nessuna prenotazione reale.</div></div>' +
+          '<div class="note small" style="margin-top:8px">Prezzi solo dal listino pubblicato; giorni, durate e promozioni non pubblicati non vengono inventati. Gli appuntamenti finiscono nell\'agenda <b>di prova</b> di questa pagina: nessuna prenotazione reale. Quando Giulia blocca l\'appuntamento, ai recapiti del box «Dati per la prova reale» arrivano Email, WhatsApp e SMS di prova.</div></div>' +
         '<div class="card"><h3>Cosa succede in agenda</h3><div class="log" id="elLog">' + logHTML() + '</div>' +
           '<p class="tiny muted" style="margin-top:8px">Apri «📅 Agenda» dopo la chiamata: lo slot bloccato da Giulia è lì e nessun altro canale può prenderlo.</p></div>' +
       '</div>' +
@@ -123,6 +124,7 @@
         A.leads.unshift({ ts: E.now(), dup: true, t: "🔁 Stesso telefono ed email ricevuti di nuovo (" + A.dedup + "): <b>nessuna nuova presa in carico</b>, la richiesta si unisce allo storico di «Martina (esempio)»." }); aLog(); };
       $("#aTake").onclick = () => { T("assistenza", "presa-in-carico"); $("#aTakeLog").innerHTML = '<div class="ok">✋ ' + clock(E.now()) + ' Eleonora ha preso in carico «Martina (esempio)»: risposte automatiche <b>sospese</b> su questo contatto. Esito, responsabile e prossimo passo vengono registrati.</div>'; };
       $("#elOpen").onclick = () => { T("assistenza", "parla-con-giulia"); openWidget(toast); };
+      G.BCNotify && G.BCNotify.bind();
     };
 
     /* ───────── 02 / ASSISTENTE COMMERCIALE ───────── */
@@ -140,7 +142,8 @@
       $("#v-commerciale").innerHTML = '' +
       '<div class="chero"><div><div class="g-eyebrow">02 / Assistente commerciale · per Claudia ed Eleonora</div><h1>Dalla vendita all\'agenda</h1>' +
       '<p class="muted">La venditrice inserisce o detta quanto concordato; l\'agente prepara la scheda, cerca le disponibilità, registra gli appuntamenti su conferma e invia il riepilogo su WhatsApp.</p></div></div>' +
-      '<div class="note small" style="margin:10px 0">Simulazione con dati fittizi. L\'integrazione con <b>Beauty Area</b> (leggere l\'agenda, scrivere le prenotazioni, ricevere l\'esito) è da verificare con il fornitore; qui si usa l\'agenda di prova di questa pagina. Nessun WhatsApp parte davvero.</div>' +
+      '<div class="note small" style="margin:10px 0">Simulazione con dati fittizi. L\'integrazione con <b>Beauty Area</b> (leggere l\'agenda, scrivere le prenotazioni, ricevere l\'esito) è da verificare con il fornitore; qui si usa l\'agenda di prova di questa pagina. Il WhatsApp alla cliente vera non parte: alla conferma, Email (documenti YouSign simulati), WhatsApp e SMS di prova arrivano solo ai recapiti del box qui sotto.</div>' +
+      (G.BCNotify ? G.BCNotify.box() : "") +
       '<div class="chips">' + steps.map((s, i) => '<button class="' + (C.step === i + 1 ? "on" : "") + '" data-step="' + (i + 1) + '">' + (i + 1) + '. ' + s + '</button>').join("") + '</div>' +
       '<div class="grid g2" style="margin-top:12px">' +
         '<div class="card"><h3>1. Scheda della vendita</h3><div class="ckgrid c2">' +
@@ -152,7 +155,7 @@
         '<div class="card"><h3>2. Disponibilità e appuntamenti</h3><div id="cSlots">' +
           (C.step < 2 ? '<div class="muted small">Conferma la scheda: l\'agente cerca gli slot in base a durata, operatrice, cabina e intervalli tra sedute.</div>' : "") + '</div>' +
           '<h3 style="margin-top:14px">3. Riepilogo WhatsApp alla cliente</h3><div id="cMsg"></div></div>' +
-      '</div>';
+      '</div><div id="cDocs"></div>';
       document.querySelectorAll("#v-commerciale [data-c]").forEach(x => x.onchange = () => { const k = x.dataset.c; f[k] = x.type === "number" ? Math.max(0, +x.value || 0) : x.value; });
       document.querySelectorAll("#v-commerciale [data-step]").forEach(b => b.onclick = () => { const s = +b.dataset.step; if (s > C.step) { toast("Completa prima il passo " + C.step); return; } C.step = s; R.commerciale(); });
       $("#cConf").onclick = () => { T("commerciale", "conferma-scheda"); C.slots = E.toolCerca({ sede: f.sede, trattamento: f.tratt, giorno: f.giorno }); C.booked = []; C.invio = null; C.step = 2; R.commerciale(); };
@@ -175,12 +178,17 @@
       if (C.step >= 3) {
         const st = C.invio;
         mm.innerHTML = '<div class="msg out" style="max-width:none;white-space:normal">' + esc(cTxt()) + '</div>' +
-          '<div class="sim" style="margin-top:8px"><button id="cSend">📲 Invia su WhatsApp (simulato)</button><button class="danger" id="cFail">⚠️ Simula invio fallito</button></div>' +
+          '<div class="sim" style="margin-top:8px"><button id="cSend">📲 Conferma e invia (Email + WhatsApp + SMS di prova)</button><button class="danger" id="cFail">⚠️ Simula invio fallito</button></div>' +
           '<div class="tl3" style="margin-top:8px"><span class="' + (st && st.sent ? "on" : "") + '">inviato</span><span class="' + (st && st.del ? "on" : "") + '">consegnato</span><span class="' + (st && st.read ? "on" : "") + '">letto</span></div>' +
           (st && st.fail ? '<div class="warn" style="margin-top:6px">⛔ Invio non riuscito → aperta una pratica per l\'<b>amministrazione</b> (motivo: messaggio non consegnato, assegnataria: segreteria, scadenza: oggi). Compare nel cruscotto del mattino.</div>' : "");
-        $("#cSend").onclick = () => { T("commerciale", "invia-riepilogo"); C.invio = { sent: true }; R.commerciale(); setTimeout(() => { C.invio.del = true; if (document.getElementById("cMsg")) R.commerciale(); }, 900); setTimeout(() => { C.invio.read = true; if (document.getElementById("cMsg")) R.commerciale(); }, 2200); };
+        $("#cSend").onclick = () => { T("commerciale", "invia-riepilogo"); C.invio = { sent: true };
+          try { const b0 = C.booked[0]; G.BCNotify && G.BCNotify.post({ kind: "vendita", source: "assistente-commerciale", name: f.cliente, treatment: f.tratt, sede: E.sedeOf(f.sede).nome,
+            date: b0 ? E.dayLabel(b0.day) : "", time: b0 ? E.hhmm(b0.start) : "", price: fmtE(f.totale), deposit: fmtE(f.acconto) + " (" + f.pagamento + ")", balance: fmtE(f.totale - f.acconto) + " · " + f.saldo,
+            sessions: String(f.sedute), payment: f.pagamento, cabina: b0 ? (b0.cabina || "") : "", summary: cTxt() }); } catch (e) {} R.commerciale(); setTimeout(() => { C.invio.del = true; if (document.getElementById("cMsg")) R.commerciale(); }, 900); setTimeout(() => { C.invio.read = true; if (document.getElementById("cMsg")) R.commerciale(); }, 2200); };
         $("#cFail").onclick = () => { T("commerciale", "invio-fallito"); C.invio = { fail: true }; R.commerciale(); };
       } else mm.innerHTML = '<div class="muted small">Dopo la conferma della venditrice e il riscontro dell\'agenda, qui compare il messaggio con cosa ha acquistato, come pagherà e le date confermate.</div>';
+      const dc = $("#cDocs"); if (dc && G.BCNotify) dc.innerHTML = G.BCNotify.docs(f, !!(C.invio && C.invio.sent));
+      G.BCNotify && G.BCNotify.bind();
     };
 
     /* ───────── VOCE (solo ElevenLabs) ───────── */
@@ -267,7 +275,23 @@
       '<div class="card" style="margin-top:14px"><h3>Costi e ritorno (ROAS) ' + SIM + '</h3><p class="small muted" style="margin-top:0">Dalla call: call center <b>4.000 €/mese</b> + traffico e campagne <b>10.000 €/mese</b> = 14.000 €; «sui 14.000 si generano 90–100+» (unità da confermare: qui 90.000 € come esempio). Modifica i numeri:</p>' +
         '<div class="ckgrid">' + pf("cc", "Call center €/mese") + pf("ads", "Campagne €/mese") + pf("fatt", "Fatturato generato €/mese (esempio)") + pf("chiamate", "Chiamate/giorno (100 o 180?)") + '</div>' +
         '<div class="grid g3" style="margin-top:10px"><div class="kpi"><b>' + fmtE(tot) + '</b><span>spesa totale del mese</span></div><div class="kpi"><b>' + roasAds.toFixed(1).replace(".", ",") + 'x</b><span>ROAS campagne</span></div><div class="kpi"><b>' + roasTot.toFixed(1).replace(".", ",") + 'x</b><span>ROAS con call center</span></div></div>' +
-        '<p class="tiny muted">Obiettivo detto da Veronica: collegare, automatizzare e misurare ogni azione per calcolare il ROAS del CRM e confrontarlo con il costo di una persona. Abbonamento voce stimato in call: ~1.000–1.500 €/anno, a parte.</p></div>';
+        '<p class="tiny muted">Obiettivo detto da Veronica: collegare, automatizzare e misurare ogni azione per calcolare il ROAS del CRM e confrontarlo con il costo di una persona. Abbonamento voce stimato in call: ~1.000–1.500 €/anno, a parte.</p></div>' +
+      '<div class="grid g2" style="margin-top:14px">' +
+        '<div class="card"><h3>🚨 Avvisi del mattino ' + SIM + '</h3><p class="small muted" style="margin-top:0">Dalla call del 17/12: segnalare subito cosa rischia di sfuggire, senza incrociare fogli a mano.</p><div class="log">' +
+          '<div class="warn">📅 <b>Rischio overbooking</b> tra 4 mesi: Cagliari, cabina laser 2, sabato 17/04 alle 10:00 ha 2 prenotazioni sovrapposte (le agende si caricano fino a 6 mesi prima) → assegnata al Booking.</div>' +
+          '<div class="warn">☎️ <b>Scostamento call center</b>: 7 lead di ieri non richiamati entro 5 minuti; 4 esiti «NR» ripetuti senza Recall programmato.</div>' +
+          '<div class="warn">📝 <b>Attività dimenticate</b>: 3 acconti da registrare e 2 riepiloghi WhatsApp non consegnati → Amministrazione, scadenza oggi.</div>' +
+          '<div class="warn">💬 <b>Reclami e ripensamenti su WhatsApp</b>: 1 cliente scontenta (laser, Cagliari) e 1 richiesta di annullare il pacchetto → presi in carico dal team, risposte automatiche sospese.</div>' +
+          '<div class="ok">🎯 <b>Priorità commerciale</b>: spingere viso e corpo, biostimolazione e medicina estetica a Cagliari, Oristano, Olbia e (presto) Sassari.</div>' +
+        '</div></div>' +
+        '<div class="card"><h3>🧭 Fasi successive (dalla call)</h3><table class="vs">' +
+          '<tr><td><b>Contratti in consulenza</b></td><td>Agente sul PC di Claudia (ed Eleonora/Veronica) che ascolta la consulenza, prepara contratto e consenso, li manda in firma su YouSign e invia il riepilogo alla cliente. Anteprima nel modulo 02.</td></tr>' +
+          '<tr><td><b>Canali</b></td><td>Chiamate, WhatsApp Business (Spoki), Instagram e Facebook (DM e commenti), SMS e Telegram, dal numero di Beauty Clinic; promemoria il giorno prima.</td></tr>' +
+          '<tr><td><b>E-commerce</b></td><td>Collegamento con l\'e-commerce del sito (fase successiva).</td></tr>' +
+          '<tr><td><b>Amministrazione</b></td><td>Secondo agente per fatturazione e amministrazione, da valutare dopo il reparto commerciale.</td></tr>' +
+          '<tr><td><b>Sicurezza dei dati</b></td><td>Accessi separati, backup e protezione dei dati delle clienti inclusi nel preventivo con supporto e manutenzione.</td></tr>' +
+        '</table></div>' +
+      '</div>';
       document.querySelectorAll("#v-cruscotto select[data-f]").forEach(s => s.onchange = () => { FL[s.dataset.f] = s.value; T("cruscotto", "filtro", s.dataset.f); R.cruscotto(); });
       document.querySelectorAll("#v-cruscotto input[data-k]").forEach(inp => inp.onchange = () => { P[inp.dataset.k] = Math.max(0, +inp.value || 0); try { localStorage.setItem(CK, JSON.stringify(P)); } catch (e) {} R.cruscotto(); });
     };

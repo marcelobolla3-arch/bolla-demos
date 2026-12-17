@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="img/logo.jpg">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <!--
   GoatCounter: page /beauty-clinic-centro (optional ?p=). ?internal=1 sets skipgc and loads no counter.
 -->
@@ -40,7 +40,7 @@
 </script>
 </head>
 <body>
-<div class="demo-banner">Demo interna di BOLLA STUDIO · clienti, conversazioni e appuntamenti sono <b>dati di esempio</b> · nessun messaggio, email o scontrino reale · voce: agente ElevenLabs · cruscotto con numeri di simulazione basati sulla call del 17/12</div>
+<div class="demo-banner">Demo interna di BOLLA STUDIO · clienti, conversazioni e appuntamenti sono <b>dati di esempio</b> · email, WhatsApp e SMS di prova arrivano solo ai recapiti inseriti nel box «Dati per la prova reale» · voce: agente ElevenLabs · cruscotto con numeri di simulazione basati sulla call del 17/12</div>
 <header class="top">
   <a class="brand" href="#panoramica"><img src="img/logo.jpg" alt="" class="logo"><div><div class="bname">Beauty Clinic</div><div class="bsub">Estetica Sartoriale · Centro di controllo</div></div></a>
   <nav class="tabs" id="tabs">
@@ -62,6 +62,15 @@
   </nav>
   <button id="resetBtn" class="ghost sm" title="Ripristina i dati di esempio">↺ Reset</button>
 </header>
+<section class="qguide" id="qguide">
+  <div class="qg-head"><div><div class="g-eyebrow">Guida rapida di prova · 3 minuti</div><h2>Come provare la demo (simulazione)</h2></div><button class="ghost sm" id="qgToggle">Nascondi</button></div>
+  <ol class="qg-steps" id="qgSteps">
+    <li><b>1 · I tuoi recapiti.</b> In <a href="#assistenza">01 · Assistenza clienti</a> scrivi la tua <b>email</b> e il tuo <b>cellulare</b> nel box «Dati per la prova reale» e premi Salva (una volta sola).</li>
+    <li><b>2 · Parla con Giulia.</b> Tocca «📞 Parla con Giulia», consenti il microfono e prova un trattamento (trucco permanente, laser, viso e corpo, biostimolazione, medicina estetica), un'obiezione sul prezzo o un reclamo.</li>
+    <li><b>3 · Chiudi la prenotazione.</b> Scegli sede, giorno e orario, dai nome e telefono e di' «sì» al riepilogo. Oppure, in <a href="#commerciale">02 · Assistente commerciale</a>, conferma la scheda, scegli un orario e premi «Conferma e invia».</li>
+    <li><b>4 · Controlla il telefono.</b> In pochi secondi ricevi <b>Email</b> (documenti e firme YouSign simulate), <b>WhatsApp</b> (riepilogo di acquisto e appuntamento) e <b>SMS</b> (conferma). Tutto è marcato come <b>simulazione</b>.</li>
+  </ol>
+</section>
 <main id="main">
   <section class="view" id="v-assistenza"></section>
   <section class="view" id="v-commerciale"></section>
@@ -84,12 +93,14 @@
 <script src="data.js"></script>
 <script src="seed.js"></script>
 <script src="engine.js"></script>
+<script src="notify.js?v=1"></script>
 <script src="agent.js"></script>
 <script src="bc.js"></script>
 <script src="guida.js"></script>
 <script src="ai.js?v=2"></script>
-<script src="commerciale.js?v=2"></script>
+<script src="commerciale.js?v=3"></script>
 <script src="app.js?v=2"></script>
 <script src="track.js?v=1"></script>
+<script>(function(){var k="bc_qg_hide",b=document.getElementById("qgToggle"),s=document.getElementById("qgSteps");function ap(h){s.style.display=h?"none":"";b.textContent=h?"Mostra la guida":"Nascondi";}var h=false;try{h=localStorage.getItem(k)==="1";}catch(e){}ap(h);b.onclick=function(){h=!h;try{localStorage.setItem(k,h?"1":"0");}catch(e){}ap(h);};})();</script>
 </body>
 </html>
