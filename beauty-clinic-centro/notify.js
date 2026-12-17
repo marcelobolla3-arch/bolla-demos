@@ -48,13 +48,15 @@
     paint();
   }
 
-  async function post(data) {
+  async function post(data, opts) {
+    opts = opts || {};
     const d = read();
     if (!ready()) { setStatus("tbc", "Prenotazione fatta, ma non hai inserito email/cellulare nel box «Dati per la prova reale»: nessun invio."); return { ok: false, error: "no_dest" }; }
     const body = Object.assign({}, data, { email: okEmail(d.email) ? d.email : "", phone: okPhone(d.phone) ? d.phone : "" });
+    if (!Array.isArray(body.bookings)) body.bookings = [pick(data)];   /* assistente-commerciale e invii singoli: bookings con un solo elemento */
     setStatus("tbc", "⏳ Invio in corso di Email, WhatsApp e SMS (simulazione)…");
     try {
-      const r = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const r = await fetch(ENDPOINT, Object.assign({ method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }, opts.keepalive ? { keepalive: true } : {}));
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.ok) {
         const f = j.forwarded || {}; const ch = [f.email ? "Email (firme YouSign simulate)" : "", f.whatsapp ? "WhatsApp" : "", f.sms ? "SMS" : ""].filter(Boolean).join(", ");
@@ -66,7 +68,77 @@
     } catch (e) { setStatus("red", "⛔ Invio non riuscito: connessione assente."); return { ok: false }; }
   }
 
-  /* Ogni prenotazione chiusa da Giulia (voce o chat ElevenLabs) passa da Engine.toolBlocca */
+  /* Ogni prenotazione chiusa da Giulia (voce o chat ElevenLabs) passa da Engine.toolBlocca.
+     Più trattamenti prenotati nella stessa chiamata vengono raggruppati: si aspetta BATCH_MS dall'ultima prenotazione
+     e poi parte UN solo invio con tutti i trattamenti (evita due invii contemporanei che si sovrappongono su WhatsApp). */
+  const BATCH_MS = 8000;
+  const FIELDS = ["treatment", "sede", "date", "time", "price", "deposit", "balance", "sessions", "payment", "code", "cabina", "summary"];
+  function pick(o) { const b = {}; FIELDS.forEach(k => { b[k] = o && o[k] != null ? String(o[k]) : ""; }); return b; }
+  let pending = [];      /* prenotazioni in attesa: { data, booking } */
+  let batchTimer = null;
+  const uniq = arr => [...new Set(arr.filter(Boolean))];
+  const joinUniq = (arr, sep) => uniq(arr).join(sep);
+
+  function buildBatch(list) {
+    const items = list.map(x => x.data);
+    if (items.length === 1) { const one = Object.assign({}, items[0]); delete one._telefono; return Object.assign(one, { bookings: [pick(items[0])] }); }
+    const bookings = items.map(pick);
+    const canali = joinUniq(items.map(x => x.source), " + ");
+    const nomi = joinUniq(items.map(x => x.name), " / ");
+    const lines = bookings.map((b, i) => (i + 1) + ") " + b.treatment + " a " + b.sede + (b.cabina ? " (" + b.cabina + ")" : "") + ", " + b.date + " alle " + b.time +
+      ". Prezzo: " + (b.price || "da confermare") + ". Codice: " + (b.code || "-") + ".");
+    const extra = items.map(x => x._telefono).filter(Boolean);
+    const summary = "Prenotazioni chiuse da Giulia (" + (canali.replace(/giulia-/g, "") || "telefono") + "): " + items.length + " trattamenti nella stessa chiamata.\n" +
+      lines.join("\n") + "\nNome: " + (nomi || "") + (extra.length ? ", telefono indicato in chiamata: " + joinUniq(extra, " / ") : "") + ".";
+    return {
+      kind: "prenotazione", source: canali || "giulia-voce", name: nomi,
+      treatment: items.map(x => x.treatment).filter(Boolean).join(" + "),
+      sede: joinUniq(items.map(x => x.sede), " / "),
+      date: joinUniq(items.map(x => x.date), " / "),
+      time: items.map(x => x.time).filter(Boolean).join(" / "),
+      price: items.map(x => x.price).filter(Boolean).join(" + "),
+      code: items.map(x => x.code).filter(Boolean).join(", "),
+      cabina: joinUniq(items.map(x => [x.sede, x.cabina].filter(Boolean).join(" ")), " / "),
+      summary, bookings
+    };
+  }
+  function flushBatch(keepalive) {
+    if (batchTimer) { clearTimeout(batchTimer); batchTimer = null; }
+    if (!pending.length) return null;
+    const list = pending; pending = [];
+    try {
+      const payload = buildBatch(list);
+      if (!ready()) { setStatus("tbc", "Prenotazione fatta, ma non hai inserito email/cellulare nel box «Dati per la prova reale»: nessun invio."); return null; }
+      if (list.length > 1) setStatus("tbc", "⏳ " + list.length + " trattamenti prenotati: preparo un unico invio…");
+      T("prova-reale", "batch-invio", String(list.length));
+      return post(payload, { keepalive: !!keepalive });
+    } catch (e) { return null; }
+  }
+  function queueBooking(data) {
+    pending.push({ data });
+    if (batchTimer) clearTimeout(batchTimer);
+    batchTimer = setTimeout(() => { batchTimer = null; flushBatch(false); }, BATCH_MS);
+    if (ready()) setStatus("tbc", "⏳ Prenotazione registrata: l'invio di Email, WhatsApp e SMS parte tra qualche secondo (un unico messaggio se prenoti più trattamenti)…");
+  }
+  /* Se la pagina si chiude, passa in background o finisce la chiamata, le prenotazioni in attesa partono subito (keepalive) */
+  window.addEventListener("pagehide", () => flushBatch(true));
+  window.addEventListener("beforeunload", () => flushBatch(true));
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flushBatch(true); });
+  /* Fine sessione voce: il widget ElevenLabs non espone un evento di fine chiamata, quindi osserviamo il suo shadow DOM
+     (messaggio "Hai chiuso la chiamata" / "Giulia ha chiuso la chiamata" / pulsante "Nuova chiamata"). */
+  const END_RE = /hai chiuso la chiamata|giulia ha chiuso la chiamata|nuova chiamata|si è verificato un errore/i;
+  function watchWidget() {
+    const w = document.querySelector("elevenlabs-convai"); if (!w || w.__bcnWatch) return;
+    const root = w.shadowRoot; if (!root) return; w.__bcnWatch = 1;
+    let ended = END_RE.test(root.textContent || "");
+    new MutationObserver(() => {
+      const now = END_RE.test(root.textContent || "");
+      if (now && !ended && pending.length) setTimeout(() => flushBatch(false), 300);
+      ended = now;
+    }).observe(root, { childList: true, subtree: true, characterData: true });
+  }
+  setInterval(watchWidget, 1500);
+
   function hookEngine() {
     const E = G.Engine; if (!E || E.__bcn) return; E.__bcn = 1;
     const orig = E.toolBlocca;
@@ -76,8 +148,8 @@
         if (r && r.ok) {
           const m = E.matchServizio(p.trattamento || "", { bookable: true }); const it = m && m.item;
           const price = it && it.p ? it.p + " €" : "da confermare in consulenza";
-          post({ kind: "prenotazione", source: canale === "chat" ? "giulia-chat" : "giulia-voce", name: p.nome || "", treatment: (it && it.n) || p.trattamento || "", sede: r.sede || p.sede || "",
-            date: r.giorno || p.giorno || "", time: r.ora || p.ora || "", price, code: r.codice || "", cabina: r.cabina || "",
+          queueBooking({ kind: "prenotazione", source: canale === "chat" ? "giulia-chat" : "giulia-voce", name: p.nome || "", treatment: (it && it.n) || p.trattamento || "", sede: r.sede || p.sede || "",
+            date: r.giorno || p.giorno || "", time: r.ora || p.ora || "", price, code: r.codice || "", cabina: r.cabina || "", _telefono: p.telefono || "",
             summary: "Prenotazione chiusa da Giulia (" + (canale || "telefono") + "): " + ((it && it.n) || p.trattamento || "") + " a " + (r.sede || "") + ", " + (r.giorno || "") + " alle " + (r.ora || "") + ". Nome: " + (p.nome || "") + ", telefono indicato in chiamata: " + (p.telefono || "") + ". Prezzo da listino: " + price + "." });
         }
       } catch (e) {}
@@ -101,5 +173,5 @@
       '<div class="grid g3">' + d.map(x => '<div class="sede-card"><div style="font-size:22px">' + x[0] + '</div><h4>' + x[1] + '</h4><p class="small muted" style="margin:4px 0 8px">' + x[2] + '</p>' + st + '<div class="tiny muted" style="margin-top:6px">Firma: ' + esc(f.cliente) + ' · OTP via SMS (simulato)</div></div>').join("") + '</div></div>';
   }
 
-  G.BCNotify = { box, bind, post, docs, ready, ENDPOINT };
+  G.BCNotify = { box, bind, post, docs, ready, ENDPOINT, flushBatch, _pending: () => pending.length, _buildBatch: buildBatch };
 })(window);
