@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="img/logo.jpg">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <!--
   GoatCounter: page /beauty-clinic-centro (optional ?p=). ?internal=1 sets skipgc and loads no counter.
 -->
@@ -44,8 +44,9 @@
 <header class="top">
   <a class="brand" href="#panoramica"><img src="img/logo.jpg" alt="" class="logo"><div><div class="bname">Beauty Clinic</div><div class="bsub">Estetica Sartoriale · Centro di controllo</div></div></a>
   <nav class="tabs" id="tabs">
-    <a data-view="commerciale">📞 Reparto Commerciale</a>
-    <a data-view="cruscotto">📊 Cruscotto</a>
+    <a data-view="assistenza">01 · Assistenza clienti</a>
+    <a data-view="commerciale">02 · Assistente commerciale</a>
+    <a data-view="cruscotto">03 · Cruscotto del mattino</a>
     <a data-view="panoramica">Panoramica</a>
     <a data-view="guida">📖 Guida</a>
     <a data-view="chat">💬 Demo scritta</a>
@@ -62,6 +63,7 @@
   <button id="resetBtn" class="ghost sm" title="Ripristina i dati di esempio">↺ Reset</button>
 </header>
 <main id="main">
+  <section class="view" id="v-assistenza"></section>
   <section class="view" id="v-commerciale"></section>
   <section class="view" id="v-cruscotto"></section>
   <section class="view" id="v-panoramica"></section>
@@ -86,7 +88,7 @@
 <script src="bc.js"></script>
 <script src="guida.js"></script>
 <script src="ai.js?v=2"></script>
-<script src="commerciale.js?v=1"></script>
+<script src="commerciale.js?v=2"></script>
 <script src="app.js?v=2"></script>
 <script src="track.js?v=1"></script>
 </body>

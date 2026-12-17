@@ -18,7 +18,7 @@
   let view = "panoramica";
   const R = {};
   function go(v) {
-    if (!R[v]) v = "commerciale"; view = v;
+    if (!R[v]) v = "assistenza"; view = v;
     document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
     document.querySelectorAll("#tabs a").forEach(a => a.classList.toggle("on", a.dataset.view === v));
     R[v](); window.scrollTo(0, 0);
@@ -27,7 +27,7 @@
   window.addEventListener("hashchange", () => go(location.hash.slice(1).split("?")[0]));
   $("#resetBtn").onclick = () => { const okr = confirm("Ripristinare i dati di esempio?"); T("reset", okr ? "confermato" : "annullato"); if (okr) { E.reset(); chatState = null; toast("Dati di esempio ripristinati"); go(view); } };
   let pend = 0;
-  E.on(ev => { badges(); if (view === "programma" || view === "guida") return; if (view === "chat") { chatSide(); return; } if (view === "voce" || view === "commerciale") return; clearTimeout(pend); pend = setTimeout(() => R[view] && R[view](), 80); });
+  E.on(ev => { badges(); if (view === "programma" || view === "guida") return; if (view === "chat") { chatSide(); return; } if (["voce", "commerciale", "assistenza", "cruscotto"].includes(view)) return; clearTimeout(pend); pend = setTimeout(() => R[view] && R[view](), 80); });
   function badges() {
     const u = E.S.convs.filter(c => c.stato !== "chiusa" && c.msgs.length && c.msgs[c.msgs.length - 1].who === "in").length;
     $("#bInbox").textContent = u || ""; const l = E.S.leads.filter(x => x.stato === "da_chiamare").length; $("#bLead").textContent = l || "";
@@ -81,7 +81,7 @@
         </table></div>
       <div class="card"><h3>Le sedi e i giorni</h3><p class="small muted" style="margin-top:0">5 sedi confermate: Cagliari, Olbia, Sassari, Oristano e Milano. I giorni <b>non sono inventati</b>: dove non li conosciamo c'è scritto «da indicare». Cabine e operatrici sono esempi. La fascia 9–19 è la scheda Google di <b>Cagliari</b> (da confermare), non un fatto per tutte le sedi.</p>
         <div class="grid g2">${D.sedi.map(s => `<div class="sede-card"><h4>${s.nome}</h4>${sedePill(s)}<div class="small" style="margin-top:4px">${esc(s.indirizzo)}</div><div class="small" style="margin-top:6px"><b>Giorni:</b> ${giorniPill(s)}</div><div class="tiny muted">${s.giorni.verificati.length ? esc(s.giorni.etichetta) + " (via Lazio 48, presso Villa Tina)" : "lun–ven sono mostrati solo come prova ESEMPIO: non sono i loro giorni"}</div><div class="tiny muted">${esc(s.fonte)} · ${s.cabine.length} cabine (esempio)</div></div>`).join("")}</div>
-        <div class="note" style="margin-top:12px">🎙️ La voce della demo è Giulia, agente vocale <b>ElevenLabs</b> (scheda «Reparto Commerciale» o pulsante «Parla con Giulia» in basso a destra).<br>🍕 La stessa architettura (canali → assistente → agenda → follow-up → chat di controllo) si può usare anche per il ristorante di Cagliari.</div>
+        <div class="note" style="margin-top:12px">🎙️ La voce della demo è Giulia, agente vocale <b>ElevenLabs</b> (scheda «01 · Assistenza clienti» o pulsante «Parla con Giulia» in basso a destra).<br>🍕 La stessa architettura (canali → assistente → agenda → follow-up → chat di controllo) si può usare anche per il ristorante di Cagliari.</div>
       </div>
     </div>`;
   };
@@ -491,6 +491,6 @@
   };
 
   if (window.BCExtra) window.BCExtra(R, { E, D, $, esc, toast, clock, go: v => go(v) });
-  badges(); go(location.hash.slice(1).split("?")[0] || "commerciale");
+  badges(); go(location.hash.slice(1).split("?")[0] || "assistenza");
   window.__BC = { E, go, userSays: t => userSays(t), newChat: (c, e) => { newChat(c, e); R.chat(); }, chatState: () => chatState, V, ctl: (k, t) => { ctlMe[k].push({ me: true, t, ts: E.now() }); ctlMe[k].push({ t: cmd(t), ts: E.now() + 1 }); R.controllo(); } };
 })();
