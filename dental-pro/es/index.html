@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Demo clínica dental · Presupuesto y recepción 24/7 · BOLLA STUDIO</title>
+<link rel="stylesheet" href="../assets/app.css">
+<!-- GoatCounter (BOLLA STUDIO): page /bolla-demo-dental-pro/es/?p=<tag>; events under /bolla-demo-dental-pro/es/...; ?internal=1 -> localStorage skipgc=t, nothing counted or loaded (?internal=0 resets) -->
+<script>
+(function(){
+ var BASE='/bolla-demo-dental-pro/es';
+ var m=(location.search+location.hash).match(/[?&#]internal=([01])/);
+ var mo=(location.search+location.hash).match(/[?&#]interno=([01])/);
+ var bollaOff=false;
+ function bollaCookie(on){try{var secure="";try{if(location.protocol==="https:")secure="; Secure";}catch(e){}document.cookie=on?"bolla_internal=1; Path=/; Max-Age=34560000; SameSite=Lax"+secure:"bolla_internal=; Path=/; Max-Age=0; SameSite=Lax";}catch(e){}}
+ function bollaStore(on){try{if(on)localStorage.setItem("skipgc","t");else localStorage.removeItem("skipgc");}catch(e){}bollaCookie(on);}
+ try{var qh=location.search+location.hash;var ia=m?qh.lastIndexOf("internal="):-1;var io=mo?qh.lastIndexOf("interno="):-1;if(ia>=0||io>=0){var bollaOn=(io>ia?mo[1]:m[1])==="1";bollaOff=!bollaOn;bollaStore(bollaOn);}}catch(e){}
+ var internal=false;try{internal=localStorage.getItem("skipgc")==="t";}catch(e){}
+ try{if(!internal&&/(?:^|; )bolla_internal=1(?:;|$)/.test(document.cookie||"")){internal=true;try{localStorage.setItem("skipgc","t");}catch(e){}}else if(internal)bollaCookie(true);}catch(e){}
+ var bollaAudit="";try{var bollaPm=location.search.match(/[?&]p=([^&#]*)/)||location.search.match(/[?&]link_id=([^&#]*)/);if(bollaPm)bollaAudit=decodeURIComponent(bollaPm[1]).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60);}catch(e){}if(bollaAudit.indexOf("bmaudit-")===0){internal=true;if(!bollaOff)bollaStore(true);}
+ var sm=location.search.match(/[?&]p=([^&#]*)/);
+ var tag=sm?decodeURIComponent(sm[1]).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60):"";
+ var q=[]; window.bsTrack=function(sub,title){ if(internal) return;
+   var ep=BASE+sub+(tag?'?p='+tag:'');if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:ep,title:title||sub,event:true}); else q.push([ep,title||sub]); };
+ if(internal) return;
+ window.goatcounter={no_onload:true};
+ var s=document.createElement("script"); s.async=true; s.src="https://gc.zgo.at/count.js";
+ s.setAttribute("data-goatcounter","https://bollastudio.goatcounter.com/count");
+ s.onload=function(){ try{ window.goatcounter.count({path:BASE+'/'+(tag?'?p='+tag:''),title:'dental-pro demo es'});
+   q.forEach(function(e){window.goatcounter.count({path:e[0],title:e[1],event:true});}); q=[]; }catch(e){} };
+ document.head.appendChild(s);
+})();
+</script>
+</head>
+<body>
+<div class="banner">Demo interactiva de Bolla Studio — adaptamos esta solución a tu empresa. <a href="https://bollastudio.com">bollastudio.com</a>. Datos ficticios de ejemplo.</div>
+<div class="wrap">
+  <nav class="nav"><div class="brand"><b>Clínica Dental Miramar</b><span>Valencia · clínica de ejemplo</span></div><div class="langs"><a href="../de/" data-keep-query >DE</a><a href="../it/" data-keep-query >IT</a><a href="../es/" data-keep-query aria-current="page">ES</a></div></nav>
+  <section class="hero">
+    <div class="copy">
+      <div class="kicker">Bolla Studio · Demo de ejemplo</div>
+      <h1>Presupuesto orientativo y cita en 30 segundos.</h1>
+      <p>Pulsa tratamientos, ve el rango y la cuota, luego elige un hueco. Todo indicativo hasta la exploración.</p>
+      <div class="cta-row"><a class="btn btn-teal" href="#calculator">Abrir presupuestador</a><a class="btn btn-line" href="#assist">Probar recepción</a></div>
+    </div>
+    <div class="photo"><img src="../assets/hero.webp" alt="" onerror="this.parentNode.style.background='#d7ece9'"></div>
+  </section>
+  <div class="quick"><div><b>1. Elige tratamiento</b>Implante, alineadores, carillas, blanqueamiento, higiene o dolor.</div><div><b>2. Ve la cuota</b>Rango de precio, visitas y 0% a 12–36 meses.</div><div><b>3. Prueba la agenda</b>Motivo, especialista y hueco. Confirmación WhatsApp solo simulada.</div></div>
+  <section class="section" id="calculator">
+    <h2>Presupuestador orientativo</h2><p class="lead">Puedes elegir varios. Las carillas se calculan por diente.</p>
+    <div class="treats" id="treats"></div>
+    <div class="calc" style="margin-top:16px">
+      <div class="panel">
+        <label>Número de dientes (carillas)</label><input id="teeth" type="number" min="1" max="12" value="2">
+        <label>Financiación</label>
+        <select id="months"><option value="0">Pago único</option><option value="12">12</option><option value="24" selected>24</option><option value="36">36</option></select>
+        <label>Extras</label>
+        <div id="dentalExtras"></div>
+        <p class="note">Indicativo, pendiente de exploración. No es un diagnóstico.</p>
+      </div>
+      <div class="panel">
+        <h3>Rango en vivo</h3>
+        <div class="quote-line"><span>Rango indicativo</span><b id="q-range"></b></div>
+        <div class="quote-line"><span>Visitas estimadas</span><b id="q-visits"></b></div>
+        <div class="quote-line"><span>Financiación</span><b id="q-plan"></b></div>
+        <div class="quote-line"><span>Ventaja combinada</span><b id="q-bundle"></b></div>
+        <div class="total"><span>Cuota mensual</span><b id="q-month"></b></div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="booking">
+    <h2>Triaje y cita</h2>
+    <div class="book">
+      <div class="panel">
+        <label>Motivo</label><select id="reason"></select>
+        <label>Especialista</label><select id="spec"></select>
+        <div class="slots" id="days" style="margin-top:10px"></div>
+        <div class="slots" id="slots"></div>
+        <button class="btn btn-teal" id="book" type="button" style="width:100%;margin-top:12px">Simular cita</button>
+        <div class="okbox" id="bookOk"></div>
+      </div>
+      <div class="panel">
+        <img src="../assets/clinic.webp" alt="" onerror="this.style.display='none'" style="border-radius:14px;margin-bottom:10px">
+        <img src="../assets/smile.webp" alt="" onerror="this.style.display='none'" style="border-radius:14px">
+      </div>
+    </div>
+  </section>
+  <section class="section" id="assist">
+    <h2>Recepción 24/7</h2><p class="lead">Pulsa una pregunta típica. Ejemplo escrito.</p>
+    <div class="assist">
+      <div class="panel"><div class="chat" id="chat"></div><div class="chips" id="chips"></div></div>
+      <div class="panel"><h3>Lead</h3><div class="leadcard" id="lead">Aún no hay consulta.</div></div>
+    </div>
+  </section>
+  <footer>Clínica Dental Miramar es una clínica ficticia de ejemplo. Demo de Bolla Studio.<br><a href="https://bollastudio.com">bollastudio.com</a></footer>
+</div>
+<script type="application/json" id="pack">{"currency":"EUR","locale":"es-ES","treatments":[{"id":"implant","name":"Implante + corona","material":"implante de titanio + corona de zirconio","min":1600,"max":2500,"visits":3,"perTooth":false},{"id":"align","name":"Ortodoncia invisible","material":"alineadores transparentes, 2 arcadas","min":2900,"max":4500,"visits":8,"perTooth":false},{"id":"veneer","name":"Carillas","material":"cerámica de disilicato de litio","min":380,"max":650,"visits":2,"perTooth":true},{"id":"white","name":"Blanqueamiento láser","material":"blanqueamiento clínico LED","min":250,"max":390,"visits":1,"perTooth":false},{"id":"hygiene","name":"Higiene + revisión","material":"ultrasonidos, airflow y revisión","min":70,"max":120,"visits":1,"perTooth":false},{"id":"urgent","name":"Triaje de dolor urgente","material":"urgencia, sin diagnóstico en la demo","min":60,"max":120,"visits":1,"perTooth":false}],"dentalExtras":[{"id":"cbct","name":"Escáner 3D CBCT","min":90,"max":160,"visits":1},{"id":"sedation","name":"Sedación consciente","min":120,"max":220,"visits":0},{"id":"hygienePack","name":"Pack higiene 2 revisiones","min":110,"max":170,"visits":2}],"reasons":[{"id":"new","name":"Paciente nuevo"},{"id":"aes","name":"Consulta estética"},{"id":"imp","name":"Presupuesto de implante"},{"id":"pain","name":"Dolor urgente"}],"specs":[{"id":"gen","name":"Odontología general"},{"id":"imp","name":"Implantología"},{"id":"ort","name":"Ortodoncia"}],"days":["Hoy","Martes","Jueves"],"slots":["09:30","12:10","17:40","18:20"],"t":{"tooth":"diente","visits":"visitas","months":"meses","payOnce":"Pago único","bundleOn":"ventaja 6% activa","bundleOff":"desde 2 tratamientos 6%","hello":"Hola, recepción de ejemplo de Clínica Dental Miramar.","pickSlot":"Elige día y hora.","bookOk":"Confirmación demo: {reason} con {spec} · {day} · {slot}. WhatsApp y recordatorio 24h solo simulados. Nada reservado.","htmlLang":"es","brand":"Clínica Dental Miramar","place":"Valencia · clínica de ejemplo","title":"Demo clínica dental · Presupuesto y recepción 24/7 · BOLLA STUDIO","h1":"Presupuesto orientativo y cita en 30 segundos.","intro":"Pulsa tratamientos, ve el rango y la cuota, luego elige un hueco. Todo indicativo hasta la exploración.","ctaCalc":"Abrir presupuestador","ctaChat":"Probar recepción","q1t":"1. Elige tratamiento","q1":"Implante, alineadores, carillas, blanqueamiento, higiene o dolor.","q2t":"2. Ve la cuota","q2":"Rango de precio, visitas y 0% a 12–36 meses.","q3t":"3. Prueba la agenda","q3":"Motivo, especialista y hueco. Confirmación WhatsApp solo simulada.","treats":"Tratamientos","treatsLead":"Puedes elegir varios. Las carillas se calculan por diente.","calc":"Presupuestador orientativo","teeth":"Número de dientes (carillas)","plan":"Financiación","live":"Rango en vivo","range":"Rango indicativo","visitsLabel":"Visitas estimadas","month":"Cuota mensual","book":"Triaje y cita","reason":"Motivo","spec":"Especialista","bookCta":"Simular cita","assist":"Recepción 24/7","assistLead":"Pulsa una pregunta típica. Ejemplo escrito.","foot":"Clínica Dental Miramar es una clínica ficticia de ejemplo. Demo de Bolla Studio.","note":"Indicativo, pendiente de exploración. No es un diagnóstico."},"prompts":[{"id":"pain","q":"Tengo un dolor de muelas fuerte hoy.","a":"Lo siento. Marco la consulta como urgente. En la demo hoy a las 17:40 queda un hueco de dolor. Fuera de horario indico el servicio de urgencias. No hago diagnósticos.","lead":"Lead: dolor hoy · urgente · hueco 17:40"},{"id":"align","q":"¿Cuánto cuestan los alineadores y hay financiación?","a":"El rango de ejemplo es 2 900–4 500 €, según el caso. En la demo el 0% a 12, 24 o 36 meses es posible. El plan real llega tras escáner y exploración.","lead":"Lead: alineadores · precio + financiación"},{"id":"evening","q":"¿Tenéis primera visita después de las 18:00?","a":"Sí. Martes y jueves en la demo hay hueco a las 18:20. Para la primera visita reservo 30 minutos con revisión breve.","lead":"Lead: paciente nuevo · después de las 18:00"},{"id":"kk","q":"¿La mutua cubre el implante?","a":"Depende de la póliza. Puedo preparar un presupuesto para la mutua. La cobertura la confirma la aseguradora, no la clínica.","lead":"Lead: pregunta mutua · implante"}]}</script>
+<script src="../assets/app.js"></script>
+<script>
+document.querySelectorAll("[data-keep-query]").forEach(function(a){
+  try{var u=new URL(a.getAttribute("href"),location.href);a.href=u.pathname+location.search+location.hash;}catch(e){}
+});
+</script>
+</body></html>

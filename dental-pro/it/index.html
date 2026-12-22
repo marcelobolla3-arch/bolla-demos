@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Demo studio dentistico · Preventivo e reception 24/7 · BOLLA STUDIO</title>
+<link rel="stylesheet" href="../assets/app.css">
+<!-- GoatCounter (BOLLA STUDIO): page /bolla-demo-dental-pro/it/?p=<tag>; events under /bolla-demo-dental-pro/it/...; ?internal=1 -> localStorage skipgc=t, nothing counted or loaded (?internal=0 resets) -->
+<script>
+(function(){
+ var BASE='/bolla-demo-dental-pro/it';
+ var m=(location.search+location.hash).match(/[?&#]internal=([01])/);
+ var mo=(location.search+location.hash).match(/[?&#]interno=([01])/);
+ var bollaOff=false;
+ function bollaCookie(on){try{var secure="";try{if(location.protocol==="https:")secure="; Secure";}catch(e){}document.cookie=on?"bolla_internal=1; Path=/; Max-Age=34560000; SameSite=Lax"+secure:"bolla_internal=; Path=/; Max-Age=0; SameSite=Lax";}catch(e){}}
+ function bollaStore(on){try{if(on)localStorage.setItem("skipgc","t");else localStorage.removeItem("skipgc");}catch(e){}bollaCookie(on);}
+ try{var qh=location.search+location.hash;var ia=m?qh.lastIndexOf("internal="):-1;var io=mo?qh.lastIndexOf("interno="):-1;if(ia>=0||io>=0){var bollaOn=(io>ia?mo[1]:m[1])==="1";bollaOff=!bollaOn;bollaStore(bollaOn);}}catch(e){}
+ var internal=false;try{internal=localStorage.getItem("skipgc")==="t";}catch(e){}
+ try{if(!internal&&/(?:^|; )bolla_internal=1(?:;|$)/.test(document.cookie||"")){internal=true;try{localStorage.setItem("skipgc","t");}catch(e){}}else if(internal)bollaCookie(true);}catch(e){}
+ var bollaAudit="";try{var bollaPm=location.search.match(/[?&]p=([^&#]*)/)||location.search.match(/[?&]link_id=([^&#]*)/);if(bollaPm)bollaAudit=decodeURIComponent(bollaPm[1]).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60);}catch(e){}if(bollaAudit.indexOf("bmaudit-")===0){internal=true;if(!bollaOff)bollaStore(true);}
+ var sm=location.search.match(/[?&]p=([^&#]*)/);
+ var tag=sm?decodeURIComponent(sm[1]).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60):"";
+ var q=[]; window.bsTrack=function(sub,title){ if(internal) return;
+   var ep=BASE+sub+(tag?'?p='+tag:'');if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:ep,title:title||sub,event:true}); else q.push([ep,title||sub]); };
+ if(internal) return;
+ window.goatcounter={no_onload:true};
+ var s=document.createElement("script"); s.async=true; s.src="https://gc.zgo.at/count.js";
+ s.setAttribute("data-goatcounter","https://bollastudio.goatcounter.com/count");
+ s.onload=function(){ try{ window.goatcounter.count({path:BASE+'/'+(tag?'?p='+tag:''),title:'dental-pro demo it'});
+   q.forEach(function(e){window.goatcounter.count({path:e[0],title:e[1],event:true});}); q=[]; }catch(e){} };
+ document.head.appendChild(s);
+})();
+</script>
+</head>
+<body>
+<div class="banner">Demo interattiva di <a href="https://bollastudio.com">Bolla Studio</a> — adattiamo questa soluzione alla tua azienda. Dati di esempio fittizi.</div>
+<div class="wrap">
+  <nav class="nav"><div class="brand"><b>Studio Dentistico Aurelia</b><span>Milano · studio di esempio</span></div><div class="langs"><a href="../de/" data-keep-query >DE</a><a href="../it/" data-keep-query aria-current="page">IT</a><a href="../es/" data-keep-query >ES</a></div></nav>
+  <section class="hero">
+    <div class="copy">
+      <div class="kicker">Bolla Studio · Demo di esempio</div>
+      <h1>Preventivo orientativo e richiesta appuntamento in 30 secondi.</h1>
+      <p>Tocca i trattamenti, vedi fascia e rata, poi scegli uno slot. Tutto indicativo fino alla visita.</p>
+      <div class="cta-row"><a class="btn btn-teal" href="#calculator">Apri il preventivo</a><a class="btn btn-line" href="#assist">Prova la reception</a></div>
+    </div>
+    <div class="photo"><img src="../assets/hero.webp" alt="" onerror="this.parentNode.style.background='#d7ece9'"></div>
+  </section>
+  <div class="quick"><div><b>1. Scegli il trattamento</b>Impianto, allineatori, faccette, sbiancamento, igiene o dolore.</div><div><b>2. Vedi la rata</b>Fascia di prezzo, visite e 0% in 12–36 mesi.</div><div><b>3. Prova l’agenda</b>Motivo, specialista e slot. Conferma WhatsApp solo simulata.</div></div>
+  <section class="section" id="calculator">
+    <h2>Preventivo orientativo</h2><p class="lead">Selezione multipla. Le faccette si calcolano per dente.</p>
+    <div class="treats" id="treats"></div>
+    <div class="calc" style="margin-top:16px">
+      <div class="panel">
+        <label>Numero denti (faccette)</label><input id="teeth" type="number" min="1" max="12" value="2">
+        <label>Rate</label>
+        <select id="months"><option value="0">Pagamento unico</option><option value="12">12</option><option value="24" selected>24</option><option value="36">36</option></select>
+        <label>Extra</label>
+        <div id="dentalExtras"></div>
+        <p class="note">Indicativo, dipende dalla visita. Nessuna diagnosi.</p>
+      </div>
+      <div class="panel">
+        <h3>Fascia live</h3>
+        <div class="quote-line"><span>Fascia indicativa</span><b id="q-range"></b></div>
+        <div class="quote-line"><span>Visite stimate</span><b id="q-visits"></b></div>
+        <div class="quote-line"><span>Rate</span><b id="q-plan"></b></div>
+        <div class="quote-line"><span>Vantaggio combinato</span><b id="q-bundle"></b></div>
+        <div class="total"><span>Rata mensile</span><b id="q-month"></b></div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="booking">
+    <h2>Triage e appuntamento</h2>
+    <div class="book">
+      <div class="panel">
+        <label>Motivo</label><select id="reason"></select>
+        <label>Specialista</label><select id="spec"></select>
+        <div class="slots" id="days" style="margin-top:10px"></div>
+        <div class="slots" id="slots"></div>
+        <button class="btn btn-teal" id="book" type="button" style="width:100%;margin-top:12px">Simula appuntamento</button>
+        <div class="okbox" id="bookOk"></div>
+      </div>
+      <div class="panel">
+        <img src="../assets/clinic.webp" alt="" onerror="this.style.display='none'" style="border-radius:14px;margin-bottom:10px">
+        <img src="../assets/smile.webp" alt="" onerror="this.style.display='none'" style="border-radius:14px">
+      </div>
+    </div>
+  </section>
+  <section class="section" id="assist">
+    <h2>Reception 24/7</h2><p class="lead">Tocca una domanda tipica. Esempio scritto.</p>
+    <div class="assist">
+      <div class="panel"><div class="chat" id="chat"></div><div class="chips" id="chips"></div></div>
+      <div class="panel"><h3>Lead</h3><div class="leadcard" id="lead">Nessuna richiesta.</div></div>
+    </div>
+  </section>
+  <footer>Studio Dentistico Aurelia è uno studio fittizio di esempio. Demo di Bolla Studio.<br><a href="https://bollastudio.com">bollastudio.com</a></footer>
+</div>
+<script type="application/json" id="pack">{"currency":"EUR","locale":"it-IT","treatments":[{"id":"implant","name":"Impianto + corona","material":"impianto in titanio + corona in zirconia","min":1800,"max":2800,"visits":3,"perTooth":false},{"id":"align","name":"Allineatori invisibili","material":"mascherine trasparenti, 2 arcate","min":3200,"max":4900,"visits":8,"perTooth":false},{"id":"veneer","name":"Faccette","material":"ceramica in disilicato di litio","min":450,"max":750,"visits":2,"perTooth":true},{"id":"white","name":"Sbiancamento laser","material":"sbiancamento professionale LED","min":290,"max":450,"visits":1,"perTooth":false},{"id":"hygiene","name":"Igiene + controllo","material":"ultrasuoni, airflow, controllo","min":90,"max":140,"visits":1,"perTooth":false},{"id":"urgent","name":"Triage dolore urgente","material":"visita urgente, nessuna diagnosi in demo","min":80,"max":150,"visits":1,"perTooth":false}],"dentalExtras":[{"id":"cbct","name":"Scansione 3D CBCT","min":120,"max":190,"visits":1},{"id":"sedation","name":"Sedazione cosciente","min":150,"max":260,"visits":0},{"id":"hygienePack","name":"Pacchetto igiene 2 richiami","min":140,"max":200,"visits":2}],"reasons":[{"id":"new","name":"Nuovo paziente"},{"id":"aes","name":"Consulenza estetica"},{"id":"imp","name":"Preventivo impianto"},{"id":"pain","name":"Dolore urgente"}],"specs":[{"id":"gen","name":"Odontoiatria generale"},{"id":"imp","name":"Implantologia"},{"id":"ort","name":"Ortodonzia"}],"days":["Oggi","Martedì","Giovedì"],"slots":["09:30","12:10","17:40","18:20"],"t":{"tooth":"dente","visits":"visite","months":"mesi","payOnce":"Pagamento unico","bundleOn":"vantaggio 6% attivo","bundleOff":"dal 2° trattamento 6%","hello":"Buongiorno, reception di esempio dello Studio Dentistico Aurelia.","pickSlot":"Scegli giorno e orario.","bookOk":"Conferma demo: {reason} con {spec} · {day} · {slot}. WhatsApp e promemoria 24h solo simulati. Nulla è prenotato.","htmlLang":"it","brand":"Studio Dentistico Aurelia","place":"Milano · studio di esempio","title":"Demo studio dentistico · Preventivo e reception 24/7 · BOLLA STUDIO","h1":"Preventivo orientativo e richiesta appuntamento in 30 secondi.","intro":"Tocca i trattamenti, vedi fascia e rata, poi scegli uno slot. Tutto indicativo fino alla visita.","ctaCalc":"Apri il preventivo","ctaChat":"Prova la reception","q1t":"1. Scegli il trattamento","q1":"Impianto, allineatori, faccette, sbiancamento, igiene o dolore.","q2t":"2. Vedi la rata","q2":"Fascia di prezzo, visite e 0% in 12–36 mesi.","q3t":"3. Prova l’agenda","q3":"Motivo, specialista e slot. Conferma WhatsApp solo simulata.","treats":"Trattamenti","treatsLead":"Selezione multipla. Le faccette si calcolano per dente.","calc":"Preventivo orientativo","teeth":"Numero denti (faccette)","plan":"Rate","live":"Fascia live","range":"Fascia indicativa","visitsLabel":"Visite stimate","month":"Rata mensile","book":"Triage e appuntamento","reason":"Motivo","spec":"Specialista","bookCta":"Simula appuntamento","assist":"Reception 24/7","assistLead":"Tocca una domanda tipica. Esempio scritto.","foot":"Studio Dentistico Aurelia è uno studio fittizio di esempio. Demo di Bolla Studio.","note":"Indicativo, dipende dalla visita. Nessuna diagnosi."},"prompts":[{"id":"pain","q":"Ho un forte mal di denti oggi.","a":"Mi dispiace. Segno la richiesta come urgente. In demo oggi alle 17:40 c’è ancora uno slot dolore. Fuori orario indico il servizio di emergenza. Non faccio diagnosi.","lead":"Lead: dolore oggi · urgente · slot 17:40"},{"id":"align","q":"Quanto costano gli allineatori e si può rateizzare?","a":"La fascia di esempio è 3 200–4 900 €, secondo il caso. In demo lo 0% a 12, 24 o 36 mesi è possibile. Il piano vero arriva dopo scansione e visita.","lead":"Lead: allineatori · prezzo + rate"},{"id":"evening","q":"Avete un primo appuntamento dopo le 18:00?","a":"Sì. Martedì e giovedì in demo c’è lo slot 18:20. Per la prima visita prevedo 30 minuti con controllo breve.","lead":"Lead: nuovo paziente · dopo le 18:00"},{"id":"kk","q":"Il fondo o l’assicurazione copre l’impianto?","a":"Dipende dal piano. Posso preparare un preventivo da inviare al fondo. La conferma resta all’assicurazione, non allo studio.","lead":"Lead: domanda fondo/assicurazione · impianto"}]}</script>
+<script src="../assets/app.js"></script>
+<script>
+document.querySelectorAll("[data-keep-query]").forEach(function(a){
+  try{var u=new URL(a.getAttribute("href"),location.href);a.href=u.pathname+location.search+location.hash;}catch(e){}
+});
+</script>
+</body></html>
