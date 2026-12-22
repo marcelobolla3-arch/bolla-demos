@@ -122,7 +122,10 @@ test("German pages are the primary static demos and English is only a second vie
   assert.match(charter, /Nicht das Bordhandbuch einer Lagoon 42/);
   assert.doesNotMatch(charter, /voz\/lagoon42|agent_PENDIENTE|12 V|Gasflaschen/);
   assert.match(read("nautica/index.html"), /LANGS=\["it","en","es","fr"\]/);
-  assert.match(read("voz/lagoon42/index.html"), /agent_PENDIENTE/);
+  const lagoon = read("voz/lagoon42/index.html");
+  assert.match(lagoon, /Demo no disponible/);
+  assert.match(lagoon, /Esta demo ya no está disponible/);
+  assert.doesNotMatch(lagoon, /agent_PENDIENTE|elevenlabs|goatcounter/i);
 });
 
 test("old Swiss routes still say KI and the new Berlin script does not inherit that claim", () => {
