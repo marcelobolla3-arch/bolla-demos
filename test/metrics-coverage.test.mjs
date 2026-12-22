@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
+import { isRetired } from "../scripts/medicion-inventory.mjs";
 
 const root = new URL("..", import.meta.url);
 
@@ -60,6 +61,10 @@ test("every demo page counts one visit and can record use, and redirects do not 
       assert.doesNotMatch(html, /gc\.zgo\.at\/count\.js/, path);
       continue;
     }
+    if (isRetired(html)) {
+      assert.doesNotMatch(html, /gc\.zgo\.at\/count\.js/, path);
+      continue;
+    }
     if (!html.includes("bollastudio.goatcounter.com/count") || !html.includes("skipgc")) missing.push(path);
     if (html.includes("window.bsTrack=function") && !html.includes("event:true") && !html.includes("event: true")) missing.push(path + " event");
     if (html.includes("'Chat '+q") || html.includes("function play(k){box.innerHTML='';S[k].forEach(add);bsTrack")) missing.push(path + " open-or-title");
@@ -86,9 +91,8 @@ test("campaign usage is attached to the event and the question text is not the t
   assert.match(legacy, /Ein KI-Agent für WhatsApp/);
   assert.match(legacy, /var ep=BASE\+sub\+\(tag\?'\?p='\+tag:''\)/);
   const lagoon = read(new URL("voz/lagoon42/index.html", root));
-  assert.match(lagoon, /agent-id="agent_PENDIENTE"/);
-  assert.match(lagoon, /skipgc/);
-  assert.match(lagoon, /if\(internal\) return/);
+  assert.match(lagoon, /Demo no disponible/);
+  assert.doesNotMatch(lagoon, /agent-id="agent_PENDIENTE"|skipgc|goatcounter/);
   const ambarraVoice = read(new URL("voz/ambarra/index.html", root));
   assert.match(ambarraVoice, /var BASE=['"]\/ambarra\/voice['"]/);
   assert.match(ambarraVoice, /\?p=/);

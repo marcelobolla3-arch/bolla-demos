@@ -204,6 +204,13 @@ export function isRedirect(html) {
   return /location\.replace\(/.test(html) && !html.includes("bollastudio.goatcounter.com/count");
 }
 
+/** Public URLs kept after a demo was taken down. They show an unavailable notice and do not count. */
+export function isRetired(html) {
+  return /<title>Demo (?:non disponibile|no disponible)<\/title>/.test(html)
+    && /(?:non è più accessibile|ya no está disponible)/.test(html)
+    && !html.includes("bollastudio.goatcounter.com/count");
+}
+
 /**
  * Demos whose usage lives in a sibling app.js (`<script src="app.js">`) with a local
  * `track('<id>')` helper that calls `window.bsTrack(BASE + '/' + id, id)`.
@@ -240,6 +247,9 @@ export function inventory(root) {
     if (isRedirect(html)) {
       return { route, rel, kind: "redireccion", visit: "", events: [] };
     }
+    if (isRetired(html)) {
+      return { route, rel, kind: "retirada", visit: "", events: [] };
+    }
     const visit = visitOf(html, rel);
     const events = eventsOf(html, visit);
     for (const row of appJsEvents(file, html, visit)) if (!events.includes(row)) events.push(row);
@@ -255,6 +265,7 @@ export function renderDoc(root) {
   const rows = inventory(root);
   const demos = rows.filter((row) => row.kind === "demo");
   const redirects = rows.filter((row) => row.kind === "redireccion");
+  const retired = rows.filter((row) => row.kind === "retirada");
   const withUse = demos.filter((row) => row.events.length);
   const visitOnly = demos.filter((row) => !row.events.length);
   const missingVisit = demos.filter((row) => !row.visit);
@@ -267,6 +278,7 @@ export function renderDoc(root) {
     ...demos.map((row) => `| ${cell(row.route)} | ${cell(row.visit)} | ${cell(row.events.length ? row.events.join("; ") : "solo visita")} |`),
   ].join("\n");
   const redirectList = redirects.map((row) => `\`${row.route}\``).join(", ");
+  const retiredList = retired.map((row) => `\`${row.route}\``).join(", ");
   return `# Medición
 
 Cada visita a una demo queda en una de tres clases:
@@ -329,6 +341,8 @@ ${table}
 La portada \`/\` es el letrero del servidor.
 
 Redirecciones (${redirects.length}), conservan la búsqueda y el hash, y no cargan el contador: ${redirectList}.
+
+Retiradas (${retired.length}), la URL sigue publicada con un aviso de no disponible y no carga el contador: ${retiredList}.
 `;
 }
 
