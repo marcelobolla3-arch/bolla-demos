@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
 <title>Beauty Clinic · Centro di controllo (demo interna)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
@@ -12,32 +12,7 @@
 <!--
   GoatCounter: page /beauty-clinic-centro (optional ?p=). ?internal=1 sets skipgc and loads no counter.
 -->
-<script>
-(function(){
- var BASE='/beauty-clinic-centro';
- var m=(location.search+location.hash).match(/[?&#]internal=([01])/);
- var mo=(location.search+location.hash).match(/[?&#]interno=([01])/);
- var bollaOff=false;
- function bollaCookie(on){try{var secure="";try{if(location.protocol==="https:")secure="; Secure";}catch(e){}document.cookie=on?"bolla_internal=1; Path=/; Max-Age=34560000; SameSite=Lax"+secure:"bolla_internal=; Path=/; Max-Age=0; SameSite=Lax";}catch(e){}}
- function bollaStore(on){try{if(on)localStorage.setItem("skipgc","t");else localStorage.removeItem("skipgc");}catch(e){}bollaCookie(on);}
- try{var qh=location.search+location.hash;var ia=m?qh.lastIndexOf("internal="):-1;var io=mo?qh.lastIndexOf("interno="):-1;if(ia>=0||io>=0){var bollaOn=(io>ia?mo[1]:m[1])==="1";bollaOff=!bollaOn;bollaStore(bollaOn);}}catch(e){}
- var internal=false;try{internal=localStorage.getItem("skipgc")==="t";}catch(e){}
- try{if(!internal&&/(?:^|; )bolla_internal=1(?:;|$)/.test(document.cookie||"")){internal=true;try{localStorage.setItem("skipgc","t");}catch(e){}}else if(internal)bollaCookie(true);}catch(e){}
- var bollaAudit="";try{var bollaPm=location.search.match(/[?&]p=([^&#]*)/)||location.search.match(/[?&]link_id=([^&#]*)/);if(bollaPm)bollaAudit=decodeURIComponent(bollaPm[1]).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60);}catch(e){}if(bollaAudit.indexOf("bmaudit-")===0){internal=true;if(!bollaOff)bollaStore(true);}
- var sm=location.search.match(/[?&]p=([^&#]*)/);
- var tag=sm?decodeURIComponent(sm[1]).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60):"";
- var q=[]; window.bsTrack=function(sub,title){ if(internal) return;
-   var ep=sub+(tag && sub.indexOf("?p=")<0 ? "?p="+tag : "");
-   if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:ep,title:title||sub,event:true}); else q.push([ep,title||sub]); };
- if(internal) return;
- window.goatcounter={no_onload:true};
- var s=document.createElement("script"); s.async=true; s.src="https://gc.zgo.at/count.js";
- s.setAttribute("data-goatcounter","https://bollastudio.goatcounter.com/count");
- s.onload=function(){ try{ window.goatcounter.count({path:BASE+'/'+(tag?'?p='+tag:''),title:'Beauty Clinic Centro demo (v2)'});
-   q.forEach(function(e){window.goatcounter.count({path:e[0],title:e[1],event:true});}); q=[]; }catch(e){} };
- document.head.appendChild(s);
-})();
-</script>
+<script>!function(){var BASE='/beauty-clinic-centro',t=(location.search+location.hash).match(/[?&#]internal=([01])/),o=(location.search+location.hash).match(/[?&#]interno=([01])/),a=false;function bollaCookie(t){try{var o="";try{"https:"===location.protocol&&(o="; Secure")}catch(t){}document.cookie=t?"bolla_internal=1; Path=/; Max-Age=34560000; SameSite=Lax"+o:"bolla_internal=; Path=/; Max-Age=0; SameSite=Lax"}catch(t){}}function bollaStore(t){try{t?localStorage.setItem("skipgc","t"):localStorage.removeItem("skipgc")}catch(t){}bollaCookie(t)}try{var e=location.search+location.hash,c=t?e.lastIndexOf("internal="):-1,n=o?e.lastIndexOf("interno="):-1;if(c>=0||n>=0){var r="1"===(n>c?o[1]:t[1]);a=!r,bollaStore(r)}}catch(t){}var i=false;try{i="t"===localStorage.getItem("skipgc")}catch(t){}try{if(!i&&/(?:^|; )bolla_internal=1(?:;|$)/.test(document.cookie||"")){i=true;try{localStorage.setItem("skipgc","t")}catch(t){}}else i&&bollaCookie(true)}catch(t){}var l="";try{var u=location.search.match(/[?&]p=([^&#]*)/)||location.search.match(/[?&]link_id=([^&#]*)/);u&&(l=decodeURIComponent(u[1]).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60))}catch(t){}0===l.indexOf("bmaudit-")&&(i=true,a||bollaStore(true));var h=location.search.match(/[?&]p=([^&#]*)/),s=h?decodeURIComponent(h[1]).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60):"",d=[];if(window.bsTrack=function(t,o){if(!i){var a=t+(s&&t.indexOf("?p=")<0?"?p="+s:"");window.goatcounter&&window.goatcounter.count?window.goatcounter.count({path:a,title:o||t,event:true}):d.push([a,o||t])}},!i){window.goatcounter={no_onload:true};var p=document.createElement("script");p.async=true,p.src="https://gc.zgo.at/count.js",p.setAttribute("data-goatcounter","https://bollastudio.goatcounter.com/count"),p.onload=function(){try{window.goatcounter.count({path:BASE+'/'+(s?'?p='+s:''),title:'Beauty Clinic Centro demo (v2)'}),d.forEach(function(t){window.goatcounter.count({path:t[0],title:t[1],event:true})}),d=[]}catch(t){}},document.head.appendChild(p)}}();</script>
 </head>
 <body>
 <div class="demo-banner">Demo interna di BOLLA STUDIO · clienti, conversazioni e appuntamenti sono <b>dati di esempio</b> · email, WhatsApp e SMS di prova arrivano solo ai recapiti inseriti nel box «Dati per la prova reale» · voce: agente ElevenLabs · cruscotto con numeri di simulazione basati sulla call del 17/12</div>
@@ -101,6 +76,6 @@
 <script src="commerciale.js?v=3"></script>
 <script src="app.js?v=2"></script>
 <script src="track.js?v=1"></script>
-<script>(function(){var k="bc_qg_hide",b=document.getElementById("qgToggle"),s=document.getElementById("qgSteps");function ap(h){s.style.display=h?"none":"";b.textContent=h?"Mostra la guida":"Nascondi";}var h=false;try{h=localStorage.getItem(k)==="1";}catch(e){}ap(h);b.onclick=function(){h=!h;try{localStorage.setItem(k,h?"1":"0");}catch(e){}ap(h);};})();</script>
+<script>!function(){var t="bc_qg_hide",e=document.getElementById("qgToggle"),a=document.getElementById("qgSteps");function ap(t){a.style.display=t?"none":"",e.textContent=t?"Mostra la guida":"Nascondi"}var n=false;try{n="1"===localStorage.getItem(t)}catch(t){}ap(n),e.onclick=function(){n=!n;try{localStorage.setItem(t,n?"1":"0")}catch(t){}ap(n)}}();</script>
 </body>
 </html>

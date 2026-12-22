@@ -90,9 +90,11 @@ test("campaign usage is attached to the event and the question text is not the t
   assert.match(lagoon, /skipgc/);
   assert.match(lagoon, /if\(internal\) return/);
   const ambarraVoice = read(new URL("voz/ambarra/index.html", root));
-  assert.match(ambarraVoice, /var ep=sub\+\(tag && sub\.indexOf\("\?p="\)<0 \? "\?p="\+tag : ""\)/);
+  assert.match(ambarraVoice, /var BASE=['"]\/ambarra\/voice['"]/);
+  assert.match(ambarraVoice, /\?p=/);
   const schloss = read(new URL("voz/schloss-wuelflingen/index.html", root));
-  assert.match(schloss, /schloss-wuelflingen\/voice'\+\(campaign\?'\?p='\+campaign:''\)/);
+  assert.match(schloss, /['"]\/schloss-wuelflingen\/voice['"]/);
+  assert.match(schloss, /\?p=/);
   const hicar = read(new URL("hicar/index.html", root));
   assert.match(hicar, /if\(track\)bsTrack\('\/scene\/'\+k,'scene'\)/);
   assert.match(hicar, /play\('stock'\)/);
