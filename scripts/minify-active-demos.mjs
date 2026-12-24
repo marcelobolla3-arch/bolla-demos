@@ -26,6 +26,7 @@ const HTML_FILES = [
   "voz/ambara-creacion/index.html",
   "voz/schloss-wuelflingen/index.html",
   "zahnarzt-frank/index.html",
+  "zahnarzt-frank/anleitung.html",
   "zahnarzt-frank/guida.html",
 ];
 

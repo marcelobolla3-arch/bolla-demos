@@ -109,3 +109,7 @@ select,input,textarea{width:100%;border:1px solid var(--line);border-radius:10px
   .top{padding:8px 8px}
   .qguide{margin:10px 8px 0}
 }
+
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t td{padding:6px 0;border-bottom:1px solid var(--line)}
+.gbtn, a.gbtn{display:inline-block}
