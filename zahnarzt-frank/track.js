@@ -1,0 +1,1 @@
+!function(r){var BASE="/zahnarzt-frank";function slug(r){return String(r||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"x"}r.bsEv=function(e,n){try{if("function"!=typeof r.bsTrack)return false;var a=BASE+"/ev/"+slug(e)+(n?"/"+slug(n):"");return r.bsTrack(a,"Frank ev "+slug(e)),true}catch(r){return false}}}(window);

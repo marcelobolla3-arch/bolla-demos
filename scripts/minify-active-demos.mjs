@@ -25,9 +25,11 @@ const HTML_FILES = [
   "voz/ambarra/index.html",
   "voz/ambara-creacion/index.html",
   "voz/schloss-wuelflingen/index.html",
+  "zahnarzt-frank/index.html",
+  "zahnarzt-frank/guida.html",
 ];
 
-const JS_DIRS = ["beauty-clinic-centro"];
+const JS_DIRS = ["beauty-clinic-centro", "zahnarzt-frank"];
 
 const RESERVED = [
   "BASE",
