@@ -49,7 +49,7 @@ Náutica, náutica-cat, `/es/` y concesionarios siguen metiendo `p` como tramo d
 
 ## Inventario
 
-608 demos cuentan. 384 tienen al menos un uso. 224 solo tienen la visita. 47 redirecciones no cargan el contador. La portada tampoco.
+630 demos cuentan. 405 tienen al menos un uso. 225 solo tienen la visita. 47 redirecciones no cargan el contador. La portada tampoco.
 
 En la columna Visita, `{p}` es la etiqueta saneada y solo se añade cuando existe. `|` separa la ruta sin etiqueta y la ruta con etiqueta cuando `p` es un tramo, no una búsqueda.
 
@@ -62,13 +62,15 @@ En la columna Visita, `{p}` es la etiqueta saneada y solo se añade cuando exist
 | /aesthetik-ch/de/ | /bolla-demo-aesthetik-ch/de/?p={p} | /bolla-demo-aesthetik-ch/de/chat/{button}?p={p} · script-option; /bolla-demo-aesthetik-ch/de/request/confirm?p={p} · Demo-Anfrage |
 | /aesthetik-ch/fr/ | /bolla-demo-aesthetik-ch/fr/?p={p} | /bolla-demo-aesthetik-ch/fr/chat/{button}?p={p} · script-option; /bolla-demo-aesthetik-ch/fr/request/confirm?p={p} · Demo-Anfrage |
 | /agliuledda-ovilo/ | /agliuledda-ovilo/?p={p} | /agliuledda-ovilo/gallery-open?p={p} · gallery-open; "/agliuledda-ovilo/lang-"+b.dataset.l?p={p} · Lang {…}; /agliuledda-ovilo/bolla-tel?p={p} · bolla-tel; /agliuledda-ovilo/bolla-web?p={p} · bolla-web; /agliuledda-ovilo/cta-book?p={p} · cta-book; /agliuledda-ovilo/cta-gallery?p={p} · cta-gallery; /agliuledda-ovilo/room-camera?p={p} · room-camera; /agliuledda-ovilo/room-suite?p={p} · room-suite; /agliuledda-ovilo/panel-reset?p={p} · panel-reset; /agliuledda-ovilo/map-open?p={p} · map-open; /agliuledda-ovilo/cta-book-fab?p={p} · cta-book-fab; /agliuledda-ovilo/calendar-pick?p={p} · calendar-pick; /agliuledda-ovilo/room-type?p={p} · room-type; /agliuledda-ovilo/book-attempt?p={p} · book-attempt; /agliuledda-ovilo/book-request?p={p} · Richiesta prenotazione ("+r.type+"); /agliuledda-ovilo/panel-approve?p={p} · panel-approve; /agliuledda-ovilo/panel-decline?p={p} · panel-decline; /agliuledda-ovilo/hero-3d-look?p={p} · hero-3d-look; /agliuledda-ovilo/hero-chapter?p={p} · hero-chapter; /agliuledda-ovilo/hero-pause?p={p} · hero-pause; "/agliuledda-ovilo/hero-"+m?p={p} · Hero {…}; /agliuledda-ovilo/video-play?p={p} · video-play |
+| /airone-coldrerio/ | /airone-coldrerio/?p={p} | evn?p={p} · ti; "/chat-"+k?p={p} · Chat: {…}; /airone-coldrerio/chat-scritto?p={p} · Chat: domanda scritta; /airone-coldrerio/voce-start?p={p} · Voce avviata |
 | /ajisai-restaurant-py/ | /ajisai-restaurant-py/?p={p} | solo visita |
 | /al-lido-lugano/ | /al-lido-lugano/?p={p} | /al-lido-lugano/tab/{id}?p={p} · Tab {…} |
 | /al-maha-regency/ | /bolla-demo-al-maha-regency/?p={p} | /bolla-demo-al-maha-regency/tab/{id}?p={p} · Tab {…} |
+| /albanova-massagno/ | /albanova-massagno/?p={p} | evn?p={p} · ti; "/chat-"+k?p={p} · Chat: {…}; /albanova-massagno/chat-scritto?p={p} · Chat: domanda scritta; /albanova-massagno/voce-start?p={p} · Voce avviata |
 | /alchimia-chiasso/ | /alchimia-chiasso/?p={p} | /alchimia-chiasso/tab/{id}?p={p} · Tab {…} |
 | /alma-auto-castellanza/ | /bolla-alma-auto-castellanza/?p={p} | /bolla-alma-auto-castellanza/step/{id}?p={p} · {button}; /bolla-alma-auto-castellanza/completata?p={p} · Demo completata; /bolla-alma-auto-castellanza/tab/{id}?p={p} · Tab {…}; /bolla-alma-auto-castellanza/restart?p={p} · Restart |
 | /alpe-adria-udine/ | /bolla-alpe-adria-udine/?p={p} | /bolla-alpe-adria-udine/step/{id}?p={p} · {button}; /bolla-alpe-adria-udine/completata?p={p} · Demo completata; /bolla-alpe-adria-udine/tab/{id}?p={p} · Tab {…}; /bolla-alpe-adria-udine/restart?p={p} · Restart |
-| /ambarra/ | /ambarra/?p={p} | /ambarra/lang-auto/{id}?p={p} · Auto lang {…}; /ambarra/ask/{lang}/{id}?p={p} · Ask {…}; /ambarra/scenario/{lang}/{n}?p={p} · Scenario {…}; /ambarra/tab/{id}?p={p} · Tab {…}; /ambarra/lang/{id}?p={p} · Lang {…}; /ambarra/request/demo?p={p} · Demo table request |
+| /ambarra/ | /ambarra/?p={p} | /lang-auto/{id}?p={p} · Auto lang {…}; /ask/{lang}/{id}?p={p} · Ask {…}; /scenario/{lang}/{n}?p={p} · Scenario {…}; /tab/{id}?p={p} · Tab {…}; /lang/{id}?p={p} · Lang {…}; /request/demo?p={p} · Demo table request |
 | /ananda-hair-spa-bardonecchia/ | /bolla-demo-ananda-hair-spa-bardonecchia/?p={p} | solo visita |
 | /anew-you-charleston/ | /bolla-demo-anew-you-charleston/?p={p} | /bolla-demo-anew-you-charleston/chat/{button}?p={p} · script-option; /bolla-demo-anew-you-charleston/booking/confirm?p={p} · Demo booking |
 | /angie-peluqueria-y-spa-py/ | /angie-peluqueria-y-spa-py/?p={p} | solo visita |
@@ -107,12 +109,15 @@ En la columna Visita, `{p}` es la etiqueta saneada y solo se añade cuando exist
 | /barber/et/ | /bolla-demo-barber/et/?p={p} | /bolla-demo-barber/et/chat/{id}?p={p} · example; /bolla-demo-barber/et/request/confirm?p={p} · example |
 | /barceloneta-tattoo-studio/ | /bolla-demo-barceloneta-tattoo-studio/?p={p} | solo visita |
 | /bb-il-bolentino-varenna/ | /bolla-bb-il-bolentino-varenna/?p={p} | /bolla-bb-il-bolentino-varenna/opt?p={p} · Opzione; /bolla-bb-il-bolentino-varenna/slot?p={p} · Orario scelto; /bolla-bb-il-bolentino-varenna/confirm?p={p} · Conferma demo; /bolla-bb-il-bolentino-varenna/chat?p={p} · Rivedi chat |
-| /beauty-clinic-cagliari/ | /beauty-clinic-cagliari/?p={p} | "/beauty-clinic-cagliari/chat/"+i?p={p} · example; "/beauty-clinic-cagliari/lang-"+b.dataset.l?p={p} · Lang {…}; /beauty-clinic-cagliari/chat-response?p={p} · chat-response; /beauty-clinic-cagliari/request?p={p} · Richiesta registrata; /beauty-clinic-cagliari/chat-start?p={p} · Chat avviata; /beauty-clinic-cagliari/bolla-tel?p={p} · bolla-tel; /beauty-clinic-cagliari/bolla-web?p={p} · bolla-web; /beauty-clinic-cagliari/cta-whatsapp?p={p} · cta-whatsapp; /beauty-clinic-cagliari/cta-voice?p={p} · cta-voice; /beauty-clinic-cagliari/voice-click?p={p} · voice-click; /beauty-clinic-cagliari/map-open?p={p} · map-open; /beauty-clinic-cagliari/voice-start?p={p} · Chiamata vocale avviata ("+lang+") |
+| /beauty-clinic-cagliari/ | /beauty-clinic-cagliari/?p={p} | "/beauty-clinic-cagliari/chat/"+i?p={p} · example; "/beauty-clinic-cagliari/lang-"+b.dataset.l?p={p} · Lang {…}; /beauty-clinic-cagliari/chat-response?p={p} · chat-response; /beauty-clinic-cagliari/request?p={p} · Richiesta registrata; /beauty-clinic-cagliari/chat-start?p={p} · Chat avviata; /beauty-clinic-cagliari/bolla-tel?p={p} · bolla-tel; /beauty-clinic-cagliari/bolla-web?p={p} · bolla-web; /beauty-clinic-cagliari/cta-whatsapp?p={p} · cta-whatsapp; /beauty-clinic-cagliari/cta-voice?p={p} · cta-voice; /beauty-clinic-cagliari/voice-click?p={p} · voice-click; /beauty-clinic-cagliari/map-open?p={p} · map-open; /beauty-clinic-cagliari/voice-start?p={p} · Chiamata vocale avviata ("+lang+"); path?p={p} · BC ev {…} |
+| /beauty-clinic-centro/ | /beauty-clinic-centro/?p={p} | solo visita |
 | /beauty-spa-body-line-py/ | /beauty-spa-body-line-py/?p={p} | solo visita |
 | /belvedere-locarno/ | /belvedere-locarno/?p={p} | /belvedere-locarno/tab/{id}?p={p} · Tab {…} |
 | /bergbahn-ch/de/ | /bolla-demo-bergbahn-ch/de/?p={p} | /bolla-demo-bergbahn-ch/de/chat/{button}?p={p} · script-option; /bolla-demo-bergbahn-ch/de/request/confirm?p={p} · Demo-Anfrage |
 | /bergbahn-ch/fr/ | /bolla-demo-bergbahn-ch/fr/?p={p} | /bolla-demo-bergbahn-ch/fr/chat/{button}?p={p} · script-option; /bolla-demo-bergbahn-ch/fr/request/confirm?p={p} · Demo-Anfrage |
 | /bicicletas-guachin/ | /bolla-demo-bicicletas-guachin/?p={p} | solo visita |
+| /boat-tours-intl/en/ | /bolla-demo-boat-tours-intl/en/?p={p} | /bolla-demo-boat-tours-intl/en/chat/{id}?p={p} · example; /bolla-demo-boat-tours-intl/en/request/confirm?p={p} · example |
+| /boat-tours-intl/it/ | /bolla-demo-boat-tours-intl/it/?p={p} | /bolla-demo-boat-tours-intl/it/chat/{id}?p={p} · example; /bolla-demo-boat-tours-intl/it/request/confirm?p={p} · example |
 | /boatcenter-lugano-noleggio/ | /boatcenter-lugano-noleggio/?p={p} | /boatcenter-lugano-noleggio/tab/{id}?p={p} · Tab {…} |
 | /bontempi-moto-brescia/ | /bolla-bontempi-moto-brescia/?p={p} | /bolla-bontempi-moto-brescia/step/{id}?p={p} · {button}; /bolla-bontempi-moto-brescia/completata?p={p} · Demo completata; /bolla-bontempi-moto-brescia/tab/{id}?p={p} · Tab {…}; /bolla-bontempi-moto-brescia/restart?p={p} · Restart |
 | /buca19-ascona/ | /buca19-ascona/?p={p} | /buca19-ascona/tab/{id}?p={p} · Tab {…} |
@@ -139,9 +144,11 @@ En la columna Visita, `{p}` es la etiqueta saneada y solo se añade cuando exist
 | /charly-bar-sant-andreu/ | /bolla-demo-charly-bar-sant-andreu/?p={p} | solo visita |
 | /charter-de/de/ | /bolla-demo-charter-de/de/?p={p} | /bolla-demo-charter-de/de/chat/{id}?p={p} · example; /bolla-demo-charter-de/de/request/confirm?p={p} · example |
 | /charter-de/en/ | /bolla-demo-charter-de/en/?p={p} | /bolla-demo-charter-de/en/chat/{id}?p={p} · example; /bolla-demo-charter-de/en/request/confirm?p={p} · example |
+| /charter-intl/de/ | /bolla-demo-charter-intl/de/?p={p} | /bolla-demo-charter-intl/de/chat/{id}?p={p} · example; /bolla-demo-charter-intl/de/request/confirm?p={p} · example |
 | /charter-intl/en/ | /bolla-demo-charter-intl/en/?p={p} | /bolla-demo-charter-intl/en/chat/{id}?p={p} · example; /bolla-demo-charter-intl/en/request/confirm?p={p} · example |
 | /charter-intl/es/ | /bolla-demo-charter-intl/es/?p={p} | /bolla-demo-charter-intl/es/chat/{id}?p={p} · example; /bolla-demo-charter-intl/es/request/confirm?p={p} · example |
 | /charter-intl/fr/ | /bolla-demo-charter-intl/fr/?p={p} | /bolla-demo-charter-intl/fr/chat/{id}?p={p} · example; /bolla-demo-charter-intl/fr/request/confirm?p={p} · example |
+| /charter-intl/it/ | /bolla-demo-charter-intl/it/?p={p} | /bolla-demo-charter-intl/it/chat/{id}?p={p} · example; /bolla-demo-charter-intl/it/request/confirm?p={p} · example |
 | /charter/en/ | /bolla-demo-charter/en/?p={p} | /bolla-demo-charter/en/chat/{id}?p={p} · example; /bolla-demo-charter/en/request/confirm?p={p} · example |
 | /charter/et/ | /bolla-demo-charter/et/?p={p} | /bolla-demo-charter/et/chat/{id}?p={p} · example; /bolla-demo-charter/et/request/confirm?p={p} · example |
 | /chic-woman-py/ | /chic-woman-py/?p={p} | solo visita |
@@ -176,7 +183,6 @@ En la columna Visita, `{p}` es la etiqueta saneada y solo se añade cuando exist
 | /cucina-del-cuore-py/ | /cucina-del-cuore-py/?p={p} | solo visita |
 | /cv-auto/ | /bolla-demo-cv-auto/?p={p} | /bolla-demo-cv-auto/scene/{id}?p={p} · scene; /bolla-demo-cv-auto/tab/{id}?p={p} · Tab {…} |
 | /da-larissa-locarno/ | /da-larissa-locarno/?p={p} | /da-larissa-locarno/tab/{id}?p={p} · Tab {…} |
-| /da-serafino-food-cost/ | /da-serafino-food-cost/?p={p} | /da-serafino-food-cost/bolla-tel?p={p} · bolla-tel; /da-serafino-food-cost/lang-{lang}?p={p} · lang-{lang}; /da-serafino-food-cost/cerca?p={p} · cerca; /da-serafino-food-cost/ricetta/modifica?p={p} · ricetta/modifica; /da-serafino-food-cost/impostazioni?p={p} · impostazioni; /da-serafino-food-cost/ricetta/impasto?p={p} · ricetta/impasto; /da-serafino-food-cost/scrocchiarella/gusti?p={p} · scrocchiarella/gusti; /da-serafino-food-cost/ricetta/reset?p={p} · ricetta/reset; /da-serafino-food-cost/piatto/{slug}?p={p} · piatto/{slug}; /da-serafino-food-cost/magazzino/prezzo?p={p} · magazzino/prezzo; /da-serafino-food-cost/magazzino/ripristina?p={p} · magazzino/ripristina; /da-serafino-food-cost/tab/magazzino?p={p} · tab/magazzino; /da-serafino-food-cost/magazzino/cerca?p={p} · magazzino/cerca; /da-serafino-food-cost/magazzino/nuovo?p={p} · magazzino/nuovo; /da-serafino-food-cost/tab/impasti?p={p} · tab/impasti; /da-serafino-food-cost/impasto/modifica?p={p} · impasto/modifica; /da-serafino-food-cost/impasto/reset?p={p} · impasto/reset; /da-serafino-food-cost/impasto/{k}?p={p} · impasto/{k}; /da-serafino-food-cost/tab/altro?p={p} · tab/altro; /da-serafino-food-cost/reset-tutto?p={p} · reset-tutto; /da-serafino-food-cost/csv/{name}?p={p} · csv/{name}; /da-serafino-food-cost/magazzino/fonte?p={p} · magazzino/fonte; /da-serafino-food-cost/bolla-web?p={p} · bolla-web |
 | /dclot-vermuteria/ | /bolla-demo-dclot-vermuteria/?p={p} | solo visita |
 | /de-tano-el-italiano-py/ | /de-tano-el-italiano-py/?p={p} | solo visita |
 | /delicias-japonesas-py/ | /delicias-japonesas-py/?p={p} | solo visita |
@@ -200,6 +206,7 @@ En la columna Visita, `{p}` es la etiqueta saneada y solo se añade cuando exist
 | /dentista-paradiso-lugano/ | /bolla-dentista-paradiso-lugano/?p={p} | /bolla-dentista-paradiso-lugano/opt?p={p} · Opzione; /bolla-dentista-paradiso-lugano/slot?p={p} · Orario scelto; /bolla-dentista-paradiso-lugano/confirm?p={p} · Conferma demo; /bolla-dentista-paradiso-lugano/chat?p={p} · Rivedi chat |
 | /dentista-zamburlini-como/ | /bolla-dentista-zamburlini-como/?p={p} | /bolla-dentista-zamburlini-como/opt?p={p} · Opzione; /bolla-dentista-zamburlini-como/slot?p={p} · Orario scelto; /bolla-dentista-zamburlini-como/confirm?p={p} · Conferma demo; /bolla-dentista-zamburlini-como/chat?p={p} · Rivedi chat |
 | /dielle-auto-borgaro/ | /bolla-dielle-auto-borgaro/?p={p} | /bolla-dielle-auto-borgaro/step/{id}?p={p} · {button}; /bolla-dielle-auto-borgaro/completata?p={p} · Demo completata; /bolla-dielle-auto-borgaro/tab/{id}?p={p} · Tab {…}; /bolla-dielle-auto-borgaro/restart?p={p} · Restart |
+| /doc4pet-agno/ | /doc4pet-agno/?p={p} | evn?p={p} · ti; "/chat-"+k?p={p} · Chat: {…}; /doc4pet-agno/chat-scritto?p={p} · Chat: domanda scritta; /doc4pet-agno/voce-start?p={p} · Voce avviata |
 | /dog-show-veterinaria-py/ | /dog-show-veterinaria-py/?p={p} | solo visita |
 | /doggy-s-hut-py/ | /doggy-s-hut-py/?p={p} | solo visita |
 | /dolphin-hotel-apartments/ | /bolla-demo-dolphin-hotel-apartments/?p={p} | /bolla-demo-dolphin-hotel-apartments/tab/{id}?p={p} · Tab {…} |
@@ -280,7 +287,6 @@ En la columna Visita, `{p}` es la etiqueta saneada y solo se añade cuando exist
 | /garage-ch/fr/ | /bolla-demo-garage-ch/fr/?p={p} | /bolla-demo-garage-ch/fr/chat/{button}?p={p} · script-option; /bolla-demo-garage-ch/fr/request/confirm?p={p} · Demo-Anfrage |
 | /garage-crotta-lugano/chat/ | /bolla-garage-crotta-lugano/chat/?p={p} | /bolla-garage-crotta-lugano/chat/response/{lang}?p={p} · chat-response; /bolla-garage-crotta-lugano/chat/error/{lang}?p={p} · chat-error |
 | /garage-crotta-lugano/ | /bolla-garage-crotta-lugano/?p={p} | /bolla-garage-crotta-lugano/step/{id}?p={p} · {button}; /bolla-garage-crotta-lugano/completata?p={p} · Demo completata; /bolla-garage-crotta-lugano/tab/{id}?p={p} · Tab {…}; /bolla-garage-crotta-lugano/restart?p={p} · Restart |
-| /garage-crotta-lugano/voce/ | /bolla-garage-crotta-lugano/voce/?p={p} | /bolla-garage-crotta-lugano/voce/connected/{lang}?p={p} · voice-connected; /bolla-garage-crotta-lugano/voce/ended/{lang}?p={p} · voice-ended; /bolla-garage-crotta-lugano/voce/error/{lang}?p={p} · voice-error |
 | /garage-margarini-locarno/ | /bolla-garage-margarini-locarno/?p={p} | /bolla-garage-margarini-locarno/step/{id}?p={p} · {button}; /bolla-garage-margarini-locarno/completata?p={p} · Demo completata; /bolla-garage-margarini-locarno/tab/{id}?p={p} · Tab {…}; /bolla-garage-margarini-locarno/restart?p={p} · Restart |
 | /garage-sport-lugano/ | /bolla-garage-sport-lugano/?p={p} | /bolla-garage-sport-lugano/step/{id}?p={p} · {button}; /bolla-garage-sport-lugano/completata?p={p} · Demo completata; /bolla-garage-sport-lugano/tab/{id}?p={p} · Tab {…}; /bolla-garage-sport-lugano/restart?p={p} · Restart |
 | /garage/en/ | /bolla-demo-garage/en/?p={p} | /bolla-demo-garage/en/chat/{id}?p={p} · example; /bolla-demo-garage/en/request/confirm?p={p} · example |
@@ -292,6 +298,10 @@ En la columna Visita, `{p}` es la etiqueta saneada y solo se añade cuando exist
 | /gelateria-di-michele/ | /bolla-demo-gelateria-di-michele/?p={p} | solo visita |
 | /german-yanez-quiromasaje/ | /bolla-demo-german-yanez-quiromasaje/?p={p} | solo visita |
 | /gimnasio-apf-pfi-py/ | /gimnasio-apf-pfi-py/?p={p} | solo visita |
+| /giteinbarca/ | /giteinbarca/?p={p} | ev?p={p} · ti |
+| /giteinbarca/manuale/ | /giteinbarca/manuale/?p={p} | ev?p={p} · ti |
+| /giteinbarca/voce/ | /giteinbarca/voce/?p={p} | ev?p={p} · ti; /giteinbarca/voce/voce-start?p={p} · Voce avviata |
+| /giteinbarca/whatsapp/ | /giteinbarca/whatsapp/?p={p} | ev?p={p} · ti; "/ui-"+k?p={p} · UI {…}; /giteinbarca/whatsapp/staff-view?p={p} · Staff view; /giteinbarca/whatsapp/staff-confirm?p={p} · Staff confirm; "/chat/"+k?p={p} · Chat {…}; "/lang-"+res.lang?p={p} · Msg lang {…}; /giteinbarca/whatsapp/richiesta?p={p} · Richiesta inviata; /giteinbarca/whatsapp/staff-take?p={p} · Staff take |
 | /glow-bcn-unas/ | /bolla-demo-glow-bcn-unas/?p={p} | solo visita |
 | /golden-hands-bcn/ | /bolla-demo-golden-hands-bcn/?p={p} | solo visita |
 | /goodlift-milano/ | /bolla-goodlift-milano/?p={p} | /bolla-goodlift-milano/opt?p={p} · Opzione; /bolla-goodlift-milano/slot?p={p} · Orario scelto; /bolla-goodlift-milano/confirm?p={p} · Conferma demo; /bolla-goodlift-milano/chat?p={p} · Rivedi chat |
@@ -315,6 +325,7 @@ En la columna Visita, `{p}` es la etiqueta saneada y solo se añade cuando exist
 | /hotel-chiara-sirmione/ | /bolla-hotel-chiara-sirmione/?p={p} | /bolla-hotel-chiara-sirmione/opt?p={p} · Opzione; /bolla-hotel-chiara-sirmione/slot?p={p} · Orario scelto; /bolla-hotel-chiara-sirmione/confirm?p={p} · Conferma demo; /bolla-hotel-chiara-sirmione/chat?p={p} · Rivedi chat |
 | /hotel-ciudad-nueva-py/ | /hotel-ciudad-nueva-py/?p={p} | solo visita |
 | /hotel-de/de/ | /bolla-demo-hotel-de/de/?p={p} | /bolla-demo-hotel-de/de/chat/{button}?p={p} · script-option; /bolla-demo-hotel-de/de/request/confirm?p={p} · Demo-Anfrage |
+| /hotel-intl/en/ | /hotel-intl/en/?p={p} | /hotel-intl/en/chat/{id}?p={p} · example; /hotel-intl/en/request/confirm?p={p} · example |
 | /hotel-lago-di-garda-malcesine/ | /bolla-hotel-lago-di-garda-malcesine/?p={p} | /bolla-hotel-lago-di-garda-malcesine/opt?p={p} · Opzione; /bolla-hotel-lago-di-garda-malcesine/slot?p={p} · Orario scelto; /bolla-hotel-lago-di-garda-malcesine/confirm?p={p} · Conferma demo; /bolla-hotel-lago-di-garda-malcesine/chat?p={p} · Rivedi chat |
 | /hotel-mabel-py/ | /hotel-mabel-py/?p={p} | solo visita |
 | /hotel-mistral-saas-fee/ | /bolla-demo-hotel-mistral-saas-fee/?p={p} | /bolla-demo-hotel-mistral-saas-fee/chat/{lang}/{button}?p={p} · script-option; /bolla-demo-hotel-mistral-saas-fee/lang/{id}?p={p} · Sprache {…}; /bolla-demo-hotel-mistral-saas-fee/booking/confirm?p={p} · Demo-Anfrage |
@@ -360,7 +371,7 @@ En la columna Visita, `{p}` es la etiqueta saneada y solo se añade cuando exist
 | /la-cala-barceloneta/ | /bolla-demo-la-cala-barceloneta/?p={p} | solo visita |
 | /la-patrona-py/ | /la-patrona-py/?p={p} | solo visita |
 | /la-tassa-granja/ | /bolla-demo-la-tassa-granja/?p={p} | solo visita |
-| /la-tavernetta-porto-taverna/ | /la-tavernetta-porto-taverna/?p={p} | "/la-tavernetta-porto-taverna/chat/"+i?p={p} · example; "/la-tavernetta-porto-taverna/lang-"+b.dataset.l?p={p} · Lang {…}; /la-tavernetta-porto-taverna/chat-response?p={p} · chat-response; /la-tavernetta-porto-taverna/request?p={p} · Richiesta annotata; /la-tavernetta-porto-taverna/chat-start?p={p} · Chat avviata; /la-tavernetta-porto-taverna/bolla-tel?p={p} · bolla-tel; /la-tavernetta-porto-taverna/bolla-web?p={p} · bolla-web; /la-tavernetta-porto-taverna/cta-whatsapp?p={p} · cta-whatsapp; /la-tavernetta-porto-taverna/cta-voice?p={p} · cta-voice; /la-tavernetta-porto-taverna/voice-click?p={p} · voice-click; /la-tavernetta-porto-taverna/tel-restaurant?p={p} · tel-restaurant; /la-tavernetta-porto-taverna/voice-start?p={p} · Chiamata vocale avviata |
+| /la-trinita-cadempino/ | /la-trinita-cadempino/?p={p} | evn?p={p} · ti; "/chat-"+k?p={p} · Chat: {…}; /la-trinita-cadempino/chat-scritto?p={p} · Chat: domanda scritta; /la-trinita-cadempino/voce-start?p={p} · Voce avviata |
 | /latam-acrecer/ | /latam-acrecer-demo/?p={p} | /latam-acrecer-demo/chat?p={p} · Chat replay; /latam-acrecer-demo/book?p={p} · Demo reserva |
 | /latam-bon-amour/ | /latam-bon-amour-demo/?p={p} | /latam-bon-amour-demo/chat?p={p} · Chat replay; /latam-bon-amour-demo/book?p={p} · Demo reserva |
 | /latam-byc-dental/ | /latam-byc-dental-demo/?p={p} | /latam-byc-dental-demo/chat?p={p} · Chat replay; /latam-byc-dental-demo/book?p={p} · Demo reserva |
@@ -468,7 +479,7 @@ En la columna Visita, `{p}` es la etiqueta saneada y solo se añade cuando exist
 | /paragliding-ch/de/ | /bolla-demo-paragliding-ch/de/?p={p} | /bolla-demo-paragliding-ch/de/chat/{button}?p={p} · script-option; /bolla-demo-paragliding-ch/de/request/confirm?p={p} · Demo-Anfrage |
 | /paragliding-ch/fr/ | /bolla-demo-paragliding-ch/fr/?p={p} | /bolla-demo-paragliding-ch/fr/chat/{button}?p={p} · script-option; /bolla-demo-paragliding-ch/fr/request/confirm?p={p} · Demo-Anfrage |
 | /paraguay-children-s-cirugia-pediatrica-py/ | /paraguay-children-s-cirugia-pediatrica-py/?p={p} | solo visita |
-| /peccadille/ | /bolla-demo-peccadille/?p={p} | /bolla-demo-peccadille/chat?p={p} · chat; /bolla-demo-peccadille/voice?p={p} · voice |
+| /peccadille/ | /bolla-demo-peccadille/?p={p} | /bolla-demo-peccadille/chat?p={p} · chat |
 | /peinados-taia-py/ | /peinados-taia-py/?p={p} | solo visita |
 | /peluqueria-clara/ | /bolla-demo-peluqueria-clara/?p={p} | solo visita |
 | /perbacco-locarno/ | /perbacco-locarno/?p={p} | /perbacco-locarno/tab/{id}?p={p} · Tab {…} |
@@ -487,6 +498,13 @@ En la columna Visita, `{p}` es la etiqueta saneada y solo se añade cuando exist
 | /podere-lupinati-chianti/ | /bolla-podere-lupinati-chianti/?p={p} | /bolla-podere-lupinati-chianti/opt?p={p} · Opzione; /bolla-podere-lupinati-chianti/slot?p={p} · Orario scelto; /bolla-podere-lupinati-chianti/confirm?p={p} · Conferma demo; /bolla-podere-lupinati-chianti/chat?p={p} · Rivedi chat |
 | /podologica-horta/ | /bolla-demo-podologica-horta/?p={p} | solo visita |
 | /ponchio-dentista-locarno/ | /ponchio-dentista-locarno/?p={p} | /ponchio-dentista-locarno/tab/{id}?p={p} · Tab {…} |
+| /portfolio/ai-video-pipeline/ | /portfolio/ai-video-pipeline/?p={p} | sub?p={p} · title |
+| /portfolio/automotive-assistant/ | /portfolio/automotive-assistant/?p={p} | sub?p={p} · title |
+| /portfolio/delivery-whatsapp-flow/ | /portfolio/delivery-whatsapp-flow/?p={p} | sub?p={p} · title |
+| /portfolio/dental-assistant/ | /portfolio/dental-assistant/?p={p} | sub?p={p} · title |
+| /portfolio/ | /portfolio/?p={p} | sub?p={p} · title |
+| /portfolio/maritime-support/ | /portfolio/maritime-support/?p={p} | sub?p={p} · title |
+| /preluna-comano/ | /preluna-comano/?p={p} | evn?p={p} · ti; "/chat-"+k?p={p} · Chat: {…}; /preluna-comano/chat-scritto?p={p} · Chat: domanda scritta; /preluna-comano/voce-start?p={p} · Voce avviata |
 | /pro8-real-estate/ | /bolla-demo-pro8-real-estate/?p={p} | /bolla-demo-pro8-real-estate/chat/{button}?p={p} · script-option; /bolla-demo-pro8-real-estate/booking/confirm?p={p} · Demo booking |
 | /project-one-motors/ | /bolla-demo-project-one-motors/?p={p} | /bolla-demo-project-one-motors/scene/{id}?p={p} · scene; /bolla-demo-project-one-motors/tab/{id}?p={p} · Tab {…} |
 | /psicologo-jose-florentin-py/ | /psicologo-jose-florentin-py/?p={p} | solo visita |
@@ -557,6 +575,7 @@ En la columna Visita, `{p}` es la etiqueta saneada y solo se añade cuando exist
 | /restaurant-de/de/ | /bolla-demo-restaurant-de/de/?p={p} | /bolla-demo-restaurant-de/de/chat/{button}?p={p} · script-option; /bolla-demo-restaurant-de/de/request/confirm?p={p} · Demo-Anfrage |
 | /restaurant-santander-106/ | /bolla-demo-restaurant-santander-106/?p={p} | solo visita |
 | /restaurant/en/ | /bolla-demo-restaurant/en/?p={p} | /bolla-demo-restaurant/en/chat/{id}?p={p} · example; /bolla-demo-restaurant/en/request/confirm?p={p} · example |
+| /restaurant/es/ | /bolla-demo-restaurant/es/?p={p} | /bolla-demo-restaurant/es/chat/{id}?p={p} · example; /bolla-demo-restaurant/es/request/confirm?p={p} · example |
 | /restaurant/et/ | /bolla-demo-restaurant/et/?p={p} | /bolla-demo-restaurant/et/chat/{id}?p={p} · example; /bolla-demo-restaurant/et/request/confirm?p={p} · example |
 | /restaurant/ru/ | /bolla-demo-restaurant/ru/?p={p} | /bolla-demo-restaurant/ru/chat/{id}?p={p} · example; /bolla-demo-restaurant/ru/request/confirm?p={p} · example |
 | /riviera-melide/ | /riviera-melide/?p={p} | /riviera-melide/tab/{id}?p={p} · Tab {…} |
@@ -605,6 +624,7 @@ En la columna Visita, `{p}` es la etiqueta saneada y solo se añade cuando exist
 | /tango-lugano/ | /tango-lugano/?p={p} | /tango-lugano/tab/{id}?p={p} · Tab {…} |
 | /tapiceria-hilario/ | /bolla-demo-tapiceria-hilario/?p={p} | solo visita |
 | /taxi-encarnacion-py/ | /taxi-encarnacion-py/?p={p} | solo visita |
+| /ticino-animal-hospital/ | /ticino-animal-hospital/?p={p} | evn?p={p} · ti; "/chat-"+k?p={p} · Chat: {…}; /ticino-animal-hospital/chat-scritto?p={p} · Chat: domanda scritta; /ticino-animal-hospital/voce-start?p={p} · Voce avviata |
 | /tierarzt-ch/de/ | /bolla-demo-tierarzt-ch/de/?p={p} | /bolla-demo-tierarzt-ch/de/chat/{button}?p={p} · script-option; /bolla-demo-tierarzt-ch/de/request/confirm?p={p} · Demo-Anfrage |
 | /tierarzt-ch/en/ | /bolla-demo-tierarzt-ch/en/?p={p} | /bolla-demo-tierarzt-ch/en/chat/{id}?p={p} · example; /bolla-demo-tierarzt-ch/en/request/confirm?p={p} · example |
 | /tierarzt-ch/fr/ | /bolla-demo-tierarzt-ch/fr/?p={p} | /bolla-demo-tierarzt-ch/fr/chat/{button}?p={p} · script-option; /bolla-demo-tierarzt-ch/fr/request/confirm?p={p} · Demo-Anfrage |
@@ -612,6 +632,7 @@ En la columna Visita, `{p}` es la etiqueta saneada y solo se añade cuando exist
 | /tina-estilo-y-belleza-py/ | /tina-estilo-y-belleza-py/?p={p} | solo visita |
 | /tinkermoon/ | /bolla-demo-tinkermoon/?p={p} | /bolla-demo-tinkermoon/chat/{button}?p={p} · script-option; /bolla-demo-tinkermoon/booking/confirm?p={p} · Demo booking |
 | /tinoleggio-muralto/ | /tinoleggio-muralto/?p={p} | /tinoleggio-muralto/tab/{id}?p={p} · Tab {…} |
+| /tivet-grono/ | /tivet-grono/?p={p} | evn?p={p} · ti; "/chat-"+k?p={p} · Chat: {…}; /tivet-grono/chat-scritto?p={p} · Chat: domanda scritta; /tivet-grono/voce-start?p={p} · Voce avviata |
 | /tobler-ascona/ | /tobler-ascona/?p={p} | /tobler-ascona/tab/{id}?p={p} · Tab {…} |
 | /tonel-pizza-casera-py/ | /tonel-pizza-casera-py/?p={p} | solo visita |
 | /torretta-house-locarno/ | /bolla-torretta-house-locarno/?p={p} | /bolla-torretta-house-locarno/opt?p={p} · Opzione; /bolla-torretta-house-locarno/slot?p={p} · Orario scelto; /bolla-torretta-house-locarno/confirm?p={p} · Conferma demo; /bolla-torretta-house-locarno/chat?p={p} · Rivedi chat |
@@ -646,8 +667,8 @@ En la columna Visita, `{p}` es la etiqueta saneada y solo se añade cuando exist
 | /video/comunidad-argentina/it/ | /bolla-video-comunidad-argentina/it/?p={p} | /bolla-video-comunidad-argentina/it/play?p={p} · video-play |
 | /vila-motos/ | /bolla-demo-vila-motos/?p={p} | solo visita |
 | /viticcio-greve/ | /bolla-viticcio-greve/?p={p} | /bolla-viticcio-greve/opt?p={p} · Opzione; /bolla-viticcio-greve/slot?p={p} · Orario scelto; /bolla-viticcio-greve/confirm?p={p} · Conferma demo; /bolla-viticcio-greve/chat?p={p} · Rivedi chat |
+| /voz/ambara-creacion/ | /ambara-creacion/voice/?p={p} | "/ambara-creacion/voice-lang-"+e.getAttribute("data-l")?p={p} · Voice lang {…}; /ambara-creacion/voice-start?p={p} · Conversazione vocale avviata; '/ambara-creacion/voice-lang-'+a.dataset.l?p={p} · Voice lang {…} |
 | /voz/ambarra/ | /ambarra/voice/?p={p} | /ambarra/voice-lang-{lang}?p={p} · Voice lang {…}; /ambarra/voice-start?p={p} · Conversazione vocale avviata |
-| /voz/lagoon42/ | /PROSPECTO/voice?p={p} | /PROSPECTO/voice-start?p={p} · Conversación iniciada |
 | /voz/schloss-wuelflingen/ | /schloss-wuelflingen/voice?p={p} | /schloss-wuelflingen/voice-start?p={p} · Gespräch gestartet |
 | /walter-au-lac-lugano/ | /walter-au-lac-lugano/?p={p} | /walter-au-lac-lugano/tab/{id}?p={p} · Tab {…} |
 | /wunderli-py/ | /wunderli-py/?p={p} | solo visita |
@@ -663,9 +684,12 @@ En la columna Visita, `{p}` es la etiqueta saneada y solo se añade cuando exist
 | /zapateria-galaxia/ | /bolla-demo-zapateria-galaxia/?p={p} | solo visita |
 | /zenk-barberia-py/ | /zenk-barberia-py/?p={p} | solo visita |
 | /zenon-dental/ | /bolla-demo-zenon-dental/?p={p} | /bolla-demo-zenon-dental/tab/{id}?p={p} · Tab {…} |
+| /zuerich/ | /zuerich/?p={p} | ev?p={p} · ti |
 
 ## Páginas que no cuentan
 
 La portada `/` es el letrero del servidor.
 
 Redirecciones (47), conservan la búsqueda y el hash, y no cargan el contador: `/aesthetik-ch/`, `/ausfluege-ch/`, `/barber/`, `/bergbahn-ch/`, `/canyoning-ch/`, `/charter-de/`, `/charter-intl/`, `/charter/`, `/coiffeur-ch/`, `/concesionarios/`, `/dentist-intl/`, `/dentist/`, `/fahrschule-ch/`, `/ferienwohnung-ch/`, `/fitness-ch/`, `/garage-ch/`, `/garage/`, `/gastro-gruppe/`, `/hair-salon/`, `/hotel-ch/`, `/hotel-de/`, `/hotel/`, `/immobilien-ch/`, `/industrie-de/`, `/marina-pirita/`, `/movers/`, `/musikschule-ch/`, `/optician/`, `/optiker-ch/`, `/paragliding-ch/`, `/physio-ch/`, `/physio/`, `/real-estate/`, `/restaurant-ch/`, `/restaurant-de/`, `/restaurant/`, `/schifffahrt-ch/`, `/skischule-ch/`, `/skiverleih-ch/`, `/tierarzt-ch/`, `/tourismus-berlin/`, `/umzug-ch/`, `/velomiete-ch/`, `/velowerkstatt-ch/`, `/vet/`, `/video/comunidad-argentina/`, `/zahnarzt-ch/`.
+
+Retiradas (4), la URL sigue publicada con un aviso de no disponible y no carga el contador: `/da-serafino-food-cost/`, `/garage-crotta-lugano/voce/`, `/la-tavernetta-porto-taverna/`, `/voz/lagoon42/`.

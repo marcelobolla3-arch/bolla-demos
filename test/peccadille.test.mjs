@@ -8,7 +8,6 @@ import vm from "node:vm";
 const root = new URL("..", import.meta.url);
 const html = readFileSync(new URL("peccadille/index.html", root), "utf8");
 const CHAT = "https://demo.bollastudio.com/restaurant-ch/de/?p=de-ber-32-peccadille";
-const VOICE = "https://elevenlabs.io/app/talk-to?agent_id=agent_9701m72qec37f23r4wryyfqn0vpr";
 
 function source(id) {
   const match = html.match(new RegExp(`<script id="${id}">([\\s\\S]*?)<\\/script>`));
@@ -37,8 +36,8 @@ function boot(href, store = new Map()) {
       attrs: { "data-track": "/chat", "data-title": "chat" },
     },
     "voice-link": {
-      href: VOICE,
-      attrs: { "data-track": "/voice", "data-title": "voice" },
+      href: "",
+      attrs: {},
     },
   };
   const listeners = [];
@@ -61,7 +60,7 @@ function boot(href, store = new Map()) {
     getElementById(id) { return records[id] ? wrap(id) : null; },
     querySelectorAll(selector) {
       assert.equal(selector, "[data-track]");
-      return ["chat-link", "voice-link"].map(wrap);
+      return ["chat-link"].map(wrap);
     },
   };
   const location = { search: url.search, hash: url.hash };
@@ -110,8 +109,11 @@ test("the landing says these are working BOLLA demos, in German, with Du", () =>
 
 test("the two buttons use the exact destinations and do not track by pixel", () => {
   assert.match(html, new RegExp(`id="chat-link"[^>]*href="${CHAT.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`));
-  assert.match(html, new RegExp(`id="voice-link"[^>]*href="${VOICE.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`));
-  assert.equal((html.match(/agent_9701m72qec37f23r4wryyfqn0vpr/g) || []).length, 1);
+  assert.match(html, /id="voice-link"[^>]*aria-disabled="true"/);
+  assert.match(html, /Sprachdemo nicht verfügbar/);
+  assert.doesNotMatch(html, /id="voice-link"[^>]*href=/);
+  assert.equal((html.match(/agent_9701m72qec37f23r4wryyfqn0vpr/g) || []).length, 0);
+  assert.doesNotMatch(html, /elevenlabs\.io\/app\/talk-to/);
   assert.doesNotMatch(html, /width=["']1["']|height=["']1["']|tracking pixel|email-pixel/i);
   assert.doesNotMatch(html, /<img\b/i);
   assert.match(html, /bollastudio\.goatcounter\.com\/count/);
@@ -131,16 +133,14 @@ test("one visit and separate chat and voice events keep p, and internal=1 sends 
   assert.equal(tagged.element.src, "https://gc.zgo.at/count.js");
   assert.equal(tagged.document.documentElement["data-peccadille-metrics"], "on");
   assert.equal(tagged.records["chat-link"].href, CHAT);
-  assert.equal(tagged.records["voice-link"].href, VOICE);
+  assert.equal(tagged.records["voice-link"].href, "");
   const hits = [];
   tagged.window.goatcounter.count = (row) => hits.push(row);
   tagged.element.onload();
   fire(tagged, "chat-link");
-  fire(tagged, "voice-link");
   assert.deepEqual(hits.map((hit) => ({ path: hit.path, title: hit.title, event: hit.event })), [
     { path: "/bolla-demo-peccadille/?p=de-ber-32-peccadille", title: "peccadille", event: undefined },
     { path: "/bolla-demo-peccadille/chat?p=de-ber-32-peccadille", title: "chat", event: true },
-    { path: "/bolla-demo-peccadille/voice?p=de-ber-32-peccadille", title: "voice", event: true },
   ]);
   const queued = boot("http://127.0.0.1/peccadille/?p=de-ber-32-peccadille");
   fire(queued, "chat-link");
@@ -161,7 +161,7 @@ test("one visit and separate chat and voice events keep p, and internal=1 sends 
   dirty.element.onload();
   assert.equal(dirtyHits[0].path, "/bolla-demo-peccadille/?p=de-ber32peccadilleextra");
   assert.equal(dirty.records["chat-link"].href, "https://demo.bollastudio.com/restaurant-ch/de/?p=de-ber32peccadilleextra");
-  assert.equal(dirty.records["voice-link"].href, VOICE);
+  assert.equal(dirty.records["voice-link"].href, "");
 
   const longTag = "a".repeat(80);
   const longPage = boot(`http://127.0.0.1/peccadille/?p=${longTag}`);
@@ -176,16 +176,15 @@ test("one visit and separate chat and voice events keep p, and internal=1 sends 
   assert.equal(blocked.document.documentElement["data-peccadille-metrics"], "off");
   assert.equal(blocked.store.get("skipgc"), "t");
   assert.equal(blocked.records["chat-link"].href, `${CHAT}&internal=1`);
-  assert.equal(blocked.records["voice-link"].href, VOICE);
+  assert.equal(blocked.records["voice-link"].href, "");
   blocked.window.goatcounter = { count() { throw new Error("counted while internal"); } };
   fire(blocked, "chat-link");
-  fire(blocked, "voice-link");
   assert.equal(blocked.created.length, 0);
 
   const hashed = boot("http://127.0.0.1/peccadille/?p=de-ber-32-peccadille#internal=1");
   assert.equal(hashed.created.length, 0);
   assert.equal(hashed.records["chat-link"].href, `${CHAT}&internal=1`);
-  assert.equal(hashed.records["voice-link"].href, VOICE);
+  assert.equal(hashed.records["voice-link"].href, "");
 
   const store = new Map();
   boot("http://127.0.0.1/peccadille/?internal=1", store);
@@ -196,7 +195,7 @@ test("one visit and separate chat and voice events keep p, and internal=1 sends 
   assert.equal(cleared.created.length, 1);
   assert.equal(store.has("skipgc"), false);
   assert.equal(cleared.records["chat-link"].href, "https://demo.bollastudio.com/restaurant-ch/de/?p=camp-2");
-  assert.equal(cleared.records["voice-link"].href, VOICE);
+  assert.equal(cleared.records["voice-link"].href, "");
 
   const plain = boot("http://127.0.0.1/peccadille/");
   assert.equal(plain.records["chat-link"].href, CHAT);
@@ -295,7 +294,8 @@ test("playwright renders 375 and desktop with internal=1 and never reaches GoatC
         scrollWidth: document.documentElement.scrollWidth,
         bodyWidth: document.body.scrollWidth,
         chat: document.getElementById("chat-link").href,
-        voice: document.getElementById("voice-link").href,
+        voiceDisabled: document.getElementById("voice-link").getAttribute("aria-disabled"),
+        voiceHref: document.getElementById("voice-link").getAttribute("href"),
         text: document.body.innerText,
       }));
       assert.equal(state.lang, "de");
@@ -305,7 +305,8 @@ test("playwright renders 375 and desktop with internal=1 and never reaches GoatC
       assert.ok(state.scrollWidth <= state.clientWidth, JSON.stringify(state));
       assert.ok(state.bodyWidth <= state.clientWidth, JSON.stringify(state));
       assert.equal(state.chat, `${CHAT}&internal=1`);
-      assert.equal(state.voice, VOICE);
+      assert.equal(state.voiceDisabled, "true");
+      assert.equal(state.voiceHref, null);
       assert.match(state.text, /funktionsfähige Demos/);
       assert.match(state.text, /kannst du/);
       assert.deepEqual(external, []);
@@ -318,7 +319,7 @@ test("playwright renders 375 and desktop with internal=1 and never reaches GoatC
         await page.locator(id).click({ trial: true });
       }
       await page.screenshot({ path: `${shots}/${viewport.name}.png`, fullPage: true });
-      checks.push({ viewport: viewport.name, chat: state.chat, voice: state.voice, overflow: false });
+      checks.push({ viewport: viewport.name, chat: state.chat, voiceDisabled: state.voiceDisabled, overflow: false });
       if (viewport.width === 375) {
         const chatPopupPromise = page.waitForEvent("popup");
         await page.locator("#chat-link").click();
@@ -334,28 +335,20 @@ test("playwright renders 375 and desktop with internal=1 and never reaches GoatC
         assert.equal(chatState.skip, "t");
         assert.equal(chatState.scripts, 0);
         await chatPopup.close();
-        const voicePopupPromise = page.waitForEvent("popup");
-        await page.locator("#voice-link").click();
-        const voicePopup = await voicePopupPromise;
-        await voicePopup.waitForLoadState("domcontentloaded");
-        assert.equal(voicePopup.url().split("#")[0], VOICE);
-        assert.match(await voicePopup.locator("body").innerText(), /intercepted before any session/);
-        await voicePopup.close();
+        await page.locator("#voice-link").click({ trial: true });
+        assert.equal(page.url().startsWith(landing.split("?")[0]), true);
       }
       await page.close();
     }
-    const voiceLive = await fetch(VOICE, { redirect: "follow" });
-    assert.equal(voiceLive.status, 200);
     assert.deepEqual(blocked, []);
-    assert.ok(voiceRequests.includes(VOICE));
+    assert.deepEqual(voiceRequests, []);
     assert.ok(chatResponses.some((item) => item.status === 200 && item.url.includes("internal=1") && item.url.includes("p=de-ber-32-peccadille")));
     const report = {
       ok: true,
       landing,
       viewports: checks,
       chatLoaded: chatResponses,
-      voiceLiveStatus: voiceLive.status,
-      voiceBrowser: "intercepted; no session",
+      voiceBrowser: "disabled; no ElevenLabs request",
       goatcounterRequests: blocked,
       conteo: "conteo no demostrado",
     };
