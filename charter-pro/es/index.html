@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Demo charter de barcos · Presupuestador y asistente 24/7 · BOLLA STUDIO</title>
+<link rel="stylesheet" href="../assets/app.css">
+<!-- GoatCounter (BOLLA STUDIO): page /bolla-demo-charter-pro/es/?p=<tag>; events under /bolla-demo-charter-pro/es/...; ?internal=1 -> localStorage skipgc=t, nothing counted or loaded (?internal=0 resets) -->
+<script>
+(function(){
+ var BASE='/bolla-demo-charter-pro/es';
+ var m=(location.search+location.hash).match(/[?&#]internal=([01])/);
+ var mo=(location.search+location.hash).match(/[?&#]interno=([01])/);
+ var bollaOff=false;
+ function bollaCookie(on){try{var secure="";try{if(location.protocol==="https:")secure="; Secure";}catch(e){}document.cookie=on?"bolla_internal=1; Path=/; Max-Age=34560000; SameSite=Lax"+secure:"bolla_internal=; Path=/; Max-Age=0; SameSite=Lax";}catch(e){}}
+ function bollaStore(on){try{if(on)localStorage.setItem("skipgc","t");else localStorage.removeItem("skipgc");}catch(e){}bollaCookie(on);}
+ try{var qh=location.search+location.hash;var ia=m?qh.lastIndexOf("internal="):-1;var io=mo?qh.lastIndexOf("interno="):-1;if(ia>=0||io>=0){var bollaOn=(io>ia?mo[1]:m[1])==="1";bollaOff=!bollaOn;bollaStore(bollaOn);}}catch(e){}
+ var internal=false;try{internal=localStorage.getItem("skipgc")==="t";}catch(e){}
+ try{if(!internal&&/(?:^|; )bolla_internal=1(?:;|$)/.test(document.cookie||"")){internal=true;try{localStorage.setItem("skipgc","t");}catch(e){}}else if(internal)bollaCookie(true);}catch(e){}
+ var bollaAudit="";try{var bollaPm=location.search.match(/[?&]p=([^&#]*)/)||location.search.match(/[?&]link_id=([^&#]*)/);if(bollaPm)bollaAudit=decodeURIComponent(bollaPm[1]).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60);}catch(e){}if(bollaAudit.indexOf("bmaudit-")===0){internal=true;if(!bollaOff)bollaStore(true);}
+ var sm=location.search.match(/[?&]p=([^&#]*)/);
+ var tag=sm?decodeURIComponent(sm[1]).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60):"";
+ var q=[]; window.bsTrack=function(sub,title){ if(internal) return;
+   var ep=BASE+sub+(tag?'?p='+tag:'');if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:ep,title:title||sub,event:true}); else q.push([ep,title||sub]); };
+ if(internal) return;
+ window.goatcounter={no_onload:true};
+ var s=document.createElement("script"); s.async=true; s.src="https://gc.zgo.at/count.js";
+ s.setAttribute("data-goatcounter","https://bollastudio.goatcounter.com/count");
+ s.onload=function(){ try{ window.goatcounter.count({path:BASE+'/'+(tag?'?p='+tag:''),title:'charter-pro demo es'});
+   q.forEach(function(e){window.goatcounter.count({path:e[0],title:e[1],event:true});}); q=[]; }catch(e){} };
+ document.head.appendChild(s);
+})();
+</script>
+</head>
+<body>
+<div class="banner">Demo interactiva de Bolla Studio — adaptamos esta solución a tu empresa. <a href="https://bollastudio.com">bollastudio.com</a>. Datos ficticios de ejemplo.</div>
+<div class="wrap">
+  <nav class="nav"><div class="brand"><b>Mare Nostrum Charter</b><span>Formentera · Mallorca · Costa Brava</span></div><div class="langs"><a href="../de/" data-keep-query >DE</a><a href="../it/" data-keep-query >IT</a><a href="../es/" data-keep-query aria-current="page">ES</a></div></nav>
+  <section class="hero">
+    <img src="../assets/hero.webp" alt="" onerror="this.remove()">
+    <div class="copy">
+      <div class="kicker">Bolla Studio · Demo de ejemplo</div>
+      <h1>Un presupuesto de charter en 30 segundos. Aunque nadie coja el teléfono.</h1>
+      <p>Flota ficticia, flujo real: elige barco, temporada y huéspedes, suma extras. El presupuestador muestra charter, patrón, fuel/APA y señal del 30%. El asistente responde al momento.</p>
+      <div class="cta-row"><a class="btn btn-gold" href="#calculator">Abrir presupuestador</a><a class="btn btn-ghost" href="#assist">Probar el asistente</a></div>
+    </div>
+  </section>
+  <div class="quick"><div><b>1. Elige barco</b>Ocho yates de ejemplo, filtro por tipo, eslora y patrón.</div><div><b>2. Ve el presupuesto</b>Media jornada, día, varios días o semana, con fuel y señal.</div><div><b>3. Prueba el chat</b>Pulsa una pregunta lista. Sin login y sin formularios largos.</div></div>
+  <section class="section" id="fleet-sec">
+    <h2>Flota de ejemplo</h2><p class="lead">Barcos y precios ilustrativos. Para tu empresa ponemos la flota real.</p>
+    <div class="filters">
+      <button class="on" data-filter="all" type="button">Todas</button>
+      <button data-filter="day" type="button">Day Cruiser</button>
+      <button data-filter="cat" type="button">Catamarán</button>
+      <button data-filter="motor" type="button">Yate a motor</button>
+      <button data-filter="sail" type="button">Velero</button>
+    </div>
+    <div class="fleet" id="fleet"></div>
+  </section>
+  <section class="section" id="calculator">
+    <h2>Presupuestador</h2>
+    <div class="calc">
+      <div class="panel">
+        <div class="grid2">
+          <div><label>Barco</label><select id="boat"></select></div>
+          <div><label>Charter</label><select id="ctype"><option value="half">Media jornada</option><option value="full" selected>Día completo</option><option value="multi">3 días</option><option value="week">Semana</option></select></div>
+          <div><label>Temporada</label><select id="season"><option value="low">Baja</option><option value="mid" selected>Media</option><option value="high">Alta</option></select></div>
+          <div><label>Huéspedes</label><input id="guests" type="number" min="1" max="16" value="6"></div>
+        </div>
+        <label>Extras</label>
+        <div class="extras" id="extras"></div>
+        <div class="warn" id="warn"></div>
+      </div>
+      <div class="panel">
+        <h3>Presupuesto en vivo</h3>
+        <p class="note" id="q-boat"></p>
+        <div class="quote-line"><span>Base charter</span><b id="q-base"></b></div>
+        <div class="quote-line"><span>Patrón</span><b id="q-skipper"></b></div>
+        <div class="quote-line"><span>Extras</span><b id="q-extras"></b></div>
+        <div class="quote-line"><span>Fuel / APA estimado</span><b id="q-fuel"></b></div>
+        <div class="quote-line"><span>Señal 30%</span><b id="q-deposit"></b></div>
+        <div class="total"><span>Total</span><b id="q-total"></b></div>
+        <p class="note">Simulación: no se envía nada y no se reserva nada.</p>
+        <button class="btn btn-gold" id="make-quote" type="button" style="width:100%;margin-top:12px">Generar resumen WhatsApp / email</button>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <h3>Presupuesto de otro barco o evento</h3>
+      <div class="grid2">
+        <div><label>Tipo</label><select id="customKind"><option value="day">Day Cruiser</option><option value="cat">Catamarán</option><option value="motor">Yate a motor</option><option value="sail">Velero</option><option value="event">Evento privado / corporate</option></select></div>
+        <div><label>Huéspedes</label><input id="customGuests" type="number" min="2" max="40" value="12"></div>
+        <div><label>Ocasión</label><select id="customEvent"><option>Privado</option><option>Corporate</option><option>Boda</option></select></div>
+      </div>
+      <button class="btn btn-navy" id="custom-quote" type="button" style="margin-top:12px">Calcular estimación</button>
+      <p class="note" id="customOut"></p>
+    </div>
+  </section>
+  <section class="section" id="assist">
+    <h2>Asistente charter 24/7</h2><p class="lead">Pulsa una consulta típica. La respuesta es un ejemplo escrito, no un modelo en vivo.</p>
+    <div class="assist">
+      <div class="panel"><div class="chat" id="chat"></div><div class="chips" id="chips"></div></div>
+      <div class="panel"><h3>Lead</h3><div class="leadcard" id="lead">Aún no hay consulta. Pulsa una pregunta.</div></div>
+    </div>
+  </section>
+  <footer>Mare Nostrum Charter es un negocio ficticio de ejemplo. Demo de Bolla Studio.<br><a href="https://bollastudio.com">bollastudio.com</a></footer>
+</div>
+<div class="modal" id="modal"><div class="box"><pre id="modal-text"></pre><div class="cta-row"><button class="btn btn-navy" id="copy-quote" type="button">Copiar texto</button><button class="btn btn-line" id="close-modal" type="button">Cerrar</button></div></div></div>
+<script type="application/json" id="pack">{"brand":"Mare Nostrum Charter","currency":"EUR","locale":"es-ES","boats":[{"id":"axopar37","name":"Axopar 37 XC Cross Cabin","type":"day","pax":10,"lengthM":11.5,"lengthFt":37.7,"cabins":1,"engines":"2x Mercury Verado 300 hp","cruise":"32 kn","fuelLh":78,"skipper":"optional","skipperFee":280,"half":690,"full":980,"week":5400,"fuel":180,"img":"../assets/bow.webp","fullChf":980},{"id":"pardo43","name":"Pardo 43","type":"day","pax":12,"lengthM":13.15,"lengthFt":43.1,"cabins":2,"engines":"2x Volvo IPS 600 / 435 hp","cruise":"28 kn","fuelLh":95,"skipper":"optional","skipperFee":320,"half":1100,"full":1650,"week":8900,"fuel":260,"img":"../assets/aerial.webp","fullChf":1650},{"id":"oceanis461","name":"Beneteau Oceanis 46.1","type":"sail","pax":10,"lengthM":14.6,"lengthFt":47.9,"cabins":4,"engines":"Yanmar 80 hp sail-drive","cruise":"8 kn","fuelLh":7,"skipper":"optional","skipperFee":260,"half":720,"full":1100,"week":6200,"fuel":90,"img":"../assets/sail.webp","fullChf":1100},{"id":"lagoon46","name":"Lagoon 46","type":"cat","pax":12,"lengthM":13.99,"lengthFt":45.9,"cabins":4,"engines":"2x Yanmar 57 hp","cruise":"8 kn","fuelLh":12,"skipper":"included","skipperFee":0,"half":1600,"full":2400,"week":14500,"fuel":220,"img":"../assets/hero.webp","fullChf":2400},{"id":"riva52","name":"Riva Rivale 52","type":"motor","pax":12,"lengthM":15.9,"lengthFt":52.2,"cabins":2,"engines":"2x MAN V8 1000 hp","cruise":"32 kn","fuelLh":175,"skipper":"required","skipperFee":380,"half":2100,"full":3200,"week":18900,"fuel":420,"img":"../assets/riva.webp","fullChf":3200},{"id":"azimut55","name":"Azimut 55 Flybridge","type":"motor","pax":12,"lengthM":16.78,"lengthFt":55.1,"cabins":3,"engines":"2x Volvo D11 725 hp","cruise":"25 kn","fuelLh":155,"skipper":"required","skipperFee":400,"half":2300,"full":3500,"week":21000,"fuel":480,"img":"../assets/azimut.webp","fullChf":3500},{"id":"princess50","name":"Princess V50","type":"motor","pax":12,"lengthM":15.49,"lengthFt":50.8,"cabins":2,"engines":"2x Volvo IPS 600 / 435 hp","cruise":"26 kn","fuelLh":120,"skipper":"required","skipperFee":360,"half":1900,"full":2900,"week":17200,"fuel":390,"img":"../assets/riva.webp","fullChf":2900},{"id":"isla40","name":"Fountaine Pajot Isla 40","type":"cat","pax":10,"lengthM":11.93,"lengthFt":39.1,"cabins":4,"engines":"2x Volvo 40 hp","cruise":"7.5 kn","fuelLh":9,"skipper":"optional","skipperFee":300,"half":1300,"full":1950,"week":11800,"fuel":160,"img":"../assets/hero.webp","fullChf":1950}],"fuelPrice":1.78,"extras":[{"id":"skipper","price":0},{"id":"hostess","price":270,"perDay":true},{"id":"seabob","price":180,"perDay":true},{"id":"efoil","price":230,"perDay":true},{"id":"paddle","price":40,"perDay":true},{"id":"catering","price":89,"perGuest":true},{"id":"aperitivo","price":45,"perGuest":true},{"id":"transfer","price":130,"perDay":false},{"id":"mooring","price":110,"perDay":true}],"t":{"types":{"day":"Day Cruiser","cat":"Catamarán","motor":"Yate a motor","sail":"Velero"},"typesDur":{"half":"Media jornada","full":"Día completo","multi":"3 días","week":"Semana"},"seasons":{"low":"Baja","mid":"Media","high":"Alta"},"skipperMap":{"included":"Patrón incluido","optional":"Patrón opcional","required":"Patrón obligatorio"},"extras":{"skipper":"Patrón","hostess":"Azafata / chef","seabob":"Seabob","efoil":"eFoil / moto de agua","paddle":"Paddleboard","catering":"Catering","aperitivo":"Aperitivo al atardecer","transfer":"Transfer VIP al puerto","mooring":"Amarre nocturno"},"guests":"huéspedes","cabins":"camarotes","from":"desde","fullDay":"día","quoteThis":"Presupuestar este barco","customKinds":{"day":"Day Cruiser","cat":"Catamarán","motor":"Yate a motor","sail":"Velero","event":"Evento privado / corporate"},"customOut":"Consulta a medida: {kind} · {event} · {guests} huéspedes. Estimación {total} / día. Simulación, nada enviado.","included":"incluido","overCap":"Este barco admite como máximo {n} huéspedes. Reduce el número o elige otro barco.","hello":"Hola, soy el asistente de ejemplo de Mare Nostrum. Pulsa una pregunta.","simQuote":"Presupuesto simulado","charterType":"Charter","season":"Temporada","guestsLabel":"Huéspedes","base":"Base charter","extrasLabel":"Extras","fuel":"Fuel / APA estimado","total":"Total","deposit":"Señal 30%","simNote":"Simulación: no se envía nada y no se reserva nada.","htmlLang":"es","brand":"Mare Nostrum Charter","place":"Formentera · Mallorca · Costa Brava","title":"Demo charter de barcos · Presupuestador y asistente 24/7 · BOLLA STUDIO","h1":"Un presupuesto de charter en 30 segundos. Aunque nadie coja el teléfono.","intro":"Flota ficticia, flujo real: elige barco, temporada y huéspedes, suma extras. El presupuestador muestra charter, patrón, fuel/APA y señal del 30%. El asistente responde al momento.","ctaCalc":"Abrir presupuestador","ctaChat":"Probar el asistente","q1t":"1. Elige barco","q1":"Ocho yates de ejemplo, filtro por tipo, eslora y patrón.","q2t":"2. Ve el presupuesto","q2":"Media jornada, día, varios días o semana, con fuel y señal.","q3t":"3. Prueba el chat","q3":"Pulsa una pregunta lista. Sin login y sin formularios largos.","fleet":"Flota de ejemplo","fleetLead":"Barcos y precios ilustrativos. Para tu empresa ponemos la flota real.","all":"Todas","calc":"Presupuestador","boat":"Barco","type":"Charter","extrasTitle":"Extras","live":"Presupuesto en vivo","skipper":"Patrón","extrasLine":"Extras","make":"Generar resumen WhatsApp / email","assist":"Asistente charter 24/7","assistLead":"Pulsa una consulta típica. La respuesta es un ejemplo escrito, no un modelo en vivo.","close":"Cerrar","copy":"Copiar texto","foot":"Mare Nostrum Charter es un negocio ficticio de ejemplo. Demo de Bolla Studio."},"prompts":[{"id":"avail-8","q":"¿Tenéis sitio este sábado para 8 personas?","a":"Sí. Para 8 huéspedes encajan Axopar 37, Pardo 43, Oceanis 46.1 y los dos catamaranes. En la demo este sábado quedan libres un Lagoon 46 y un Pardo 43. ¿Calculo presupuesto con patrón?","lead":"Lead: 8 huéspedes · sábado · interés Lagoon 46 / Pardo 43 · presupuesto abierto"},{"id":"fuel-formentera","q":"¿Cuánto cuestan patrón y fuel hasta Formentera?","a":"En el Pardo 43 el patrón es opcional: 320 € al día. Fuel/APA de una jornada completa ronda 260 €. Para una ruta a Formentera uso la misma base y sumo transfer si hace falta.","lead":"Lead: ruta Formentera · pregunta patrón + fuel"},{"id":"cancel","q":"¿Qué pasa si cancelo o hay mal tiempo?","a":"Regla de ejemplo: hasta 14 días antes se devuelve la señal completa, después el 50%. Si cierran puerto o hay temporal, se cambia fecha sin cargo o se reembolsa. La política real sale de vuestras condiciones.","lead":"Lead: pregunta cancelación/tiempo · sin reserva"},{"id":"handoff","q":"Envíame el presupuesto del Lagoon 46.","a":"Claro. Tomo barco, huéspedes y extras del presupuestador y dejo el resumen listo. En la demo no se envía nada. En producción el lead llega por WhatsApp o email de tu equipo.","lead":"Lead: Lagoon 46 · presupuesto pedido · listo para entregar"},{"id":"event","q":"Necesitamos un barco para un evento de empresa con azafata y aperitivo.","a":"Para 12-20 huéspedes en la demo recomiendo Lagoon 46 o Azimut 55. Azafata/chef y aperitivo se suman en el presupuestador. Para otro barco usad la consulta a medida.","lead":"Lead: evento corporate · azafata + aperitivo"}]}</script>
+<script src="../assets/app.js"></script>
+<script>
+document.querySelectorAll("[data-keep-query]").forEach(function(a){
+  try{var u=new URL(a.getAttribute("href"),location.href);a.href=u.pathname+location.search+location.hash;}catch(e){}
+});
+</script>
+</body></html>

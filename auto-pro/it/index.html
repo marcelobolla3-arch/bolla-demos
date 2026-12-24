@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Demo concessionaria · Finanziamento, permuta e assistente · BOLLA STUDIO</title>
+<link rel="stylesheet" href="../assets/app.css">
+<!-- GoatCounter (BOLLA STUDIO): page /bolla-demo-auto-pro/it/?p=<tag>; events under /bolla-demo-auto-pro/it/...; ?internal=1 -> localStorage skipgc=t, nothing counted or loaded (?internal=0 resets) -->
+<script>
+(function(){
+ var BASE='/bolla-demo-auto-pro/it';
+ var m=(location.search+location.hash).match(/[?&#]internal=([01])/);
+ var mo=(location.search+location.hash).match(/[?&#]interno=([01])/);
+ var bollaOff=false;
+ function bollaCookie(on){try{var secure="";try{if(location.protocol==="https:")secure="; Secure";}catch(e){}document.cookie=on?"bolla_internal=1; Path=/; Max-Age=34560000; SameSite=Lax"+secure:"bolla_internal=; Path=/; Max-Age=0; SameSite=Lax";}catch(e){}}
+ function bollaStore(on){try{if(on)localStorage.setItem("skipgc","t");else localStorage.removeItem("skipgc");}catch(e){}bollaCookie(on);}
+ try{var qh=location.search+location.hash;var ia=m?qh.lastIndexOf("internal="):-1;var io=mo?qh.lastIndexOf("interno="):-1;if(ia>=0||io>=0){var bollaOn=(io>ia?mo[1]:m[1])==="1";bollaOff=!bollaOn;bollaStore(bollaOn);}}catch(e){}
+ var internal=false;try{internal=localStorage.getItem("skipgc")==="t";}catch(e){}
+ try{if(!internal&&/(?:^|; )bolla_internal=1(?:;|$)/.test(document.cookie||"")){internal=true;try{localStorage.setItem("skipgc","t");}catch(e){}}else if(internal)bollaCookie(true);}catch(e){}
+ var bollaAudit="";try{var bollaPm=location.search.match(/[?&]p=([^&#]*)/)||location.search.match(/[?&]link_id=([^&#]*)/);if(bollaPm)bollaAudit=decodeURIComponent(bollaPm[1]).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60);}catch(e){}if(bollaAudit.indexOf("bmaudit-")===0){internal=true;if(!bollaOff)bollaStore(true);}
+ var sm=location.search.match(/[?&]p=([^&#]*)/);
+ var tag=sm?decodeURIComponent(sm[1]).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60):"";
+ var q=[]; window.bsTrack=function(sub,title){ if(internal) return;
+   var ep=BASE+sub+(tag?'?p='+tag:'');if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:ep,title:title||sub,event:true}); else q.push([ep,title||sub]); };
+ if(internal) return;
+ window.goatcounter={no_onload:true};
+ var s=document.createElement("script"); s.async=true; s.src="https://gc.zgo.at/count.js";
+ s.setAttribute("data-goatcounter","https://bollastudio.goatcounter.com/count");
+ s.onload=function(){ try{ window.goatcounter.count({path:BASE+'/'+(tag?'?p='+tag:''),title:'auto-pro demo it'});
+   q.forEach(function(e){window.goatcounter.count({path:e[0],title:e[1],event:true});}); q=[]; }catch(e){} };
+ document.head.appendChild(s);
+})();
+</script>
+</head>
+<body>
+<div class="banner">Demo interattiva di <a href="https://bollastudio.com">Bolla Studio</a> — adattiamo questa soluzione alla tua azienda. Dati di esempio fittizi.</div>
+<div class="wrap">
+  <nav class="nav"><div class="brand"><b>Autocentro Bellavista</b><span>Milano · Verona · salone di esempio</span></div><div class="langs"><a href="../de/" data-keep-query >DE</a><a href="../it/" data-keep-query aria-current="page">IT</a><a href="../es/" data-keep-query >ES</a></div></nav>
+  <section class="hero">
+    <img src="../assets/hero.webp" alt="" onerror="this.remove()">
+    <div class="copy">
+      <div class="kicker">Bolla Studio · Demo di esempio</div>
+      <h1>Rata, permuta e prova su strada in 30 secondi.</h1>
+      <p>Stock fittizio, flusso reale: scegli l’auto, imposta anticipo e durata, scala la permuta. Poi simula prova su strada o tagliando.</p>
+      <div class="cta-row"><a class="btn btn-gold" href="#calculator">Calcola la rata</a><a class="btn btn-ghost" href="#assist">Prova l’assistente</a></div>
+    </div>
+  </section>
+  <div class="quick"><div><b>1. Scegli l’auto</b>Otto vetture di esempio, filtro SUV, berlina, sport e ibrida/EV.</div><div><b>2. Vedi la rata</b>Anticipo, 24–72 mesi, tasso, garanzia, tagliandi e permuta.</div><div><b>3. Prova l’agenda</b>Scegli prova su strada o slot officina. Non si prenota nulla.</div></div>
+  <section class="section">
+    <h2>Stock di esempio</h2><p class="lead">Vetture e prezzi illustrativi. Le foto sono immagini di atmosfera.</p>
+    <div class="filters">
+      <button class="on" data-filter="all" type="button">Tutte</button>
+      <button data-filter="new" type="button">Nuovo / demo</button>
+      <button data-filter="used" type="button">Usato</button>
+      <button data-filter="suv" type="button">SUV</button>
+      <button data-filter="sedan" type="button">Berlina</button>
+      <button data-filter="sport" type="button">Sport</button>
+      <button data-filter="hybrid" type="button">Hybrid / EV</button>
+    </div>
+    <div class="stock" id="stock"></div>
+  </section>
+  <section class="section" id="calculator">
+    <h2>Preventivo, finanziamento, permuta</h2>
+    <div class="calc">
+      <div class="panel">
+        <div class="mode-tabs">
+          <button class="on" data-mode="stock" type="button">Stock</button>
+          <button data-mode="custom" type="button">Preventivo altro usato</button>
+        </div>
+        <div id="stockMode">
+          <div class="grid2">
+            <div><label>Vettura</label><select id="car"></select></div>
+            <div><label>Prezzo</label><input id="price" type="number" min="1000" step="100"></div>
+          </div>
+        </div>
+        <div id="customMode" style="display:none">
+          <div class="grid2">
+            <div><label>Marca</label><select id="customBrand"></select></div>
+            <div><label>Modello</label><input id="customModel" type="text" value="X5 xDrive40d"></div>
+            <div><label>Anno</label><input id="customYear" type="number" value="2022" min="2012" max="2026"></div>
+            <div><label>Chilometri</label><input id="customKm" type="number" value="45000" min="0" step="1000"></div>
+            <div><label>Budget</label><input id="customBudget" type="number" value="62000" min="3000" step="500"></div>
+            <div><label>Prezzo stimato</label><div class="price" id="customPrice"></div></div>
+          </div>
+        </div>
+        <div class="grid2">
+          <div><label>Anticipo <span id="downLabel">20%</span></label><input id="down" type="range" min="0" max="60" value="20"></div>
+          <div><label>Durata</label><select id="term"><option>24</option><option>36</option><option selected>48</option><option>60</option><option>72</option></select></div>
+          <div><label>Tasso <span id="rateLabel">4.9%</span></label><input id="rate" type="range" min="1.9" max="9.9" step="0.1" value="4.9"></div>
+          <div><label>Garanzia estesa</label><select id="warranty"><option value="0">Nessuna</option><option value="12">12</option><option value="24">24</option><option value="36">36</option></select></div>
+        </div>
+        <label class="check"><input id="maintain" type="checkbox"> Pacchetto manutenzione</label>
+        <label class="check"><input id="winter" type="checkbox"> Ruote invernali</label>
+        <label class="check"><input id="papers" type="checkbox"> Revisione / immatricolazione</label>
+        <label class="check"><input id="delivery" type="checkbox"> Consegna a domicilio</label>
+        <label class="check"><input id="insurance" type="checkbox"> Stima assicurazione</label>
+        <label class="check"><input id="trade" type="checkbox"> Permuta usato</label>
+        <div id="tradeBox" style="display:none">
+          <div class="grid2">
+            <div><label>Marca</label><select id="tradeBrand"></select></div>
+            <div><label>Modello</label><input id="tradeModel" type="text" value="Golf"></div>
+            <div><label>Anno</label><input id="tradeYear" type="number" value="2018" min="2008" max="2025"></div>
+            <div><label>Chilometri</label><input id="tradeKm" type="number" value="80000" min="0" step="1000"></div>
+            <div><label>Stato</label><select id="tradeCond"><option value="excellent">Ottimo</option><option value="good" selected>Buono</option><option value="fair">Discreto</option><option value="poor">Da rivedere</option></select></div>
+            <div><label>Valore stimato</label><div class="price" id="tradeValue">—</div></div>
+          </div>
+        </div>
+        <h3 style="margin-top:18px">Prova su strada o officina</h3>
+        <div class="slots" id="days"></div>
+        <div class="slots" id="slots"></div>
+        <button class="btn btn-gold" id="book" type="button" style="width:100%;margin-top:12px">Simula appuntamento</button>
+        <div class="okbox" id="bookOk"></div>
+      </div>
+      <div class="panel">
+        <h3>Rata live</h3>
+        <p class="note" id="q-name"></p>
+        <div class="quote-line"><span>Prezzo</span><b id="q-price"></b></div>
+        <div class="quote-line"><span>Servizi extra</span><b id="q-ups"></b></div>
+        <div class="quote-line"><span>Permuta / valutazione usato</span><b id="q-trade"></b></div>
+        <div class="quote-line"><span>Netto</span><b id="q-net"></b></div>
+        <div class="quote-line"><span>Anticipo</span><b id="q-down"></b></div>
+        <div class="quote-line"><span>Importo finanziato</span><b id="q-fin"></b></div>
+        <div class="quote-line"><span>Totale con anticipo</span><b id="q-total"></b></div>
+        <div class="total"><span>Rata mensile</span><b id="q-month"></b></div>
+        <p class="note">Calcolo di esempio, non un’offerta.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="assist">
+    <h2>Assistente vendite e officina 24/7</h2><p class="lead">Tocca una richiesta tipica. Esempio scritto, non un modello live.</p>
+    <div class="assist">
+      <div class="panel"><div class="chat" id="chat"></div><div class="chips" id="chips"></div></div>
+      <div class="panel"><h3>Lead</h3><div class="leadcard" id="lead">Nessuna richiesta.</div></div>
+    </div>
+  </section>
+  <footer>Autocentro Bellavista è un’attività fittizia di esempio. Demo di Bolla Studio.<br><a href="https://bollastudio.com">bollastudio.com</a></footer>
+</div>
+<script type="application/json" id="pack">{"currency":"EUR","locale":"it-IT","cars":[{"id":"macan","name":"Porsche Macan S 2.9","stock":"used","cat":"suv","fuel":"petrol","year":2023,"km":18400,"engine":"2.9 V6 biturbo","power":"380 PS","gear":"PDK 7","price":78900,"img":"../assets/porsche.webp"},{"id":"x3","name":"BMW X3 xDrive30e","stock":"used","cat":"suv","fuel":"hybrid","year":2022,"km":31200,"engine":"2.0 + eDrive 12 kWh","power":"292 PS","gear":"8-Steptronic","price":54900,"img":"../assets/bmw.webp"},{"id":"glc","name":"Mercedes-Benz GLC 300 d 4MATIC","stock":"new","cat":"suv","fuel":"diesel","year":2025,"km":850,"engine":"2.0 OM654 MHEV","power":"269 PS","gear":"9G-TRONIC","price":71800,"img":"../assets/mercedes.webp"},{"id":"q5","name":"Audi Q5 40 TDI quattro S line","stock":"used","cat":"suv","fuel":"diesel","year":2022,"km":27600,"engine":"2.0 TDI","power":"204 PS","gear":"S tronic 7","price":58900,"img":"../assets/audi.webp"},{"id":"golf","name":"Volkswagen Golf GTI 2.0 TSI","stock":"used","cat":"sport","fuel":"petrol","year":2021,"km":34800,"engine":"2.0 TSI EA888","power":"245 PS","gear":"DSG 7","price":32900,"img":"../assets/hyundai.webp"},{"id":"tesla","name":"Tesla Model Y Long Range AWD","stock":"used","cat":"suv","fuel":"ev","year":2023,"km":19800,"engine":"Dual Motor AWD","power":"378 kW","gear":"1-Gang","price":46900,"img":"../assets/tesla.webp"},{"id":"bmw330","name":"BMW 330e xDrive","stock":"new","cat":"sedan","fuel":"hybrid","year":2025,"km":1200,"engine":"2.0 + eDrive 19.5 kWh","power":"292 PS","gear":"8-Steptronic","price":58900,"img":"../assets/bmw-blue.webp"},{"id":"p911","name":"Porsche 911 Carrera 992","stock":"used","cat":"sport","fuel":"petrol","year":2021,"km":16200,"engine":"3.0 biturbo","power":"385 PS","gear":"PDK 8","price":119000,"img":"../assets/porsche.webp"}],"defaultRate":4.9,"upsellIds":["maintain","winter","papers","delivery","insurance"],"upsells":{"warranty":{"12":720,"24":1240,"36":1650},"maintain":920,"winter":1290,"papers":190,"delivery":290,"insurance":860},"tradeBrands":[{"id":"vw","name":"Volkswagen"},{"id":"bmw","name":"BMW"},{"id":"mercedes","name":"Mercedes"},{"id":"audi","name":"Audi"},{"id":"porsche","name":"Porsche"},{"id":"tesla","name":"Tesla"},{"id":"toyota","name":"Toyota"},{"id":"other","name":"Altra"}],"days":["Sabato","Domenica","Martedì"],"slots":["10:00","11:00","15:30","17:00"],"t":{"cats":{"suv":"SUV","sedan":"Berlina","sport":"Sport"},"fuels":{"petrol":"Benzina","diesel":"Diesel","hybrid":"Ibrida","ev":"Elettrica"},"quoteThis":"Preventiva questa auto","stockKind":{"new":"Nuovo / demo","used":"Usato"},"hello":"Buongiorno, sono l’assistente di esempio di Autocentro Bellavista.","pickSlot":"Scegli giorno e orario.","bookOk":"Appuntamento demo: {car} · {day} · {slot}. Netto {net}, rata circa {month}. Nulla è prenotato.","htmlLang":"it","brand":"Autocentro Bellavista","place":"Milano · Verona · salone di esempio","title":"Demo concessionaria · Finanziamento, permuta e assistente · BOLLA STUDIO","h1":"Rata, permuta e prova su strada in 30 secondi.","intro":"Stock fittizio, flusso reale: scegli l’auto, imposta anticipo e durata, scala la permuta. Poi simula prova su strada o tagliando.","ctaCalc":"Calcola la rata","ctaChat":"Prova l’assistente","q1t":"1. Scegli l’auto","q1":"Otto vetture di esempio, filtro SUV, berlina, sport e ibrida/EV.","q2t":"2. Vedi la rata","q2":"Anticipo, 24–72 mesi, tasso, garanzia, tagliandi e permuta.","q3t":"3. Prova l’agenda","q3":"Scegli prova su strada o slot officina. Non si prenota nulla.","stock":"Stock di esempio","stockLead":"Vetture e prezzi illustrativi. Le foto sono immagini di atmosfera.","all":"Tutte","calc":"Preventivo, finanziamento, permuta","car":"Vettura","price":"Prezzo","down":"Anticipo","term":"Durata","rate":"Tasso","warranty":"Garanzia estesa","maintain":"Pacchetto manutenzione","trade":"Permuta / valutazione usato","brandT":"Marca","year":"Anno","km":"Chilometri","live":"Rata live","month":"Rata mensile","financed":"Importo finanziato","total":"Totale con anticipo","book":"Prova su strada o officina","bookCta":"Simula appuntamento","assist":"Assistente vendite e officina 24/7","assistLead":"Tocca una richiesta tipica. Esempio scritto, non un modello live.","foot":"Autocentro Bellavista è un’attività fittizia di esempio. Demo di Bolla Studio."},"prompts":[{"id":"testdrive","q":"Posso provare la Macan questo weekend?","a":"Sì. In demo sono liberi sabato 10:00 e 15:30 e domenica 11:00. Tengo lo slot 20 minuti. L’agenda vera arriva dal vostro calendario.","lead":"Lead: prova Macan S · weekend · slot aperto"},{"id":"trade","q":"Quanto vale la mia VW del 2018 con 80 000 km?","a":"Stima demo: circa 9 000–11 000 €, secondo lo stato. Il valore vero arriva dopo il controllo. Il calcolatore scala già la permuta dal finanziato.","lead":"Lead: permuta VW 2018 · 80 000 km"},{"id":"finance","q":"Quanto viene al mese la X3 con il 20% di anticipo?","a":"Con 48 mesi e 4,9% la rata di esempio della X3 xDrive30e è circa 980 €. Posso aggiungere garanzia e tagliandi. Il calcolatore mostra il numero live.","lead":"Lead: finanziamento X3 · anticipo 20% · 48 mesi"},{"id":"mfk","q":"Devo prenotare il tagliando.","a":"Per il tagliando in demo ho martedì 08:30 e giovedì 14:00. Mi dica modello e targa, e la richiesta arriva all’officina.","lead":"Lead: tagliando · slot officina richiesto"},{"id":"upsell","q":"Posso aggiungere garanzia 24 mesi, gomme invernali e consegna?","a":"Sì. In demo la garanzia 24 mesi costa 1 240 €, le ruote invernali 1 290 € e la consegna 290 €. Il calcolatore li somma al netto e alla rata. L’offerta vera la fa il venditore.","lead":"Lead: extra garanzia 24 · invernali · consegna"}]}</script>
+<script src="../assets/app.js"></script>
+<script>
+document.querySelectorAll("[data-keep-query]").forEach(function(a){
+  try{var u=new URL(a.getAttribute("href"),location.href);a.href=u.pathname+location.search+location.hash;}catch(e){}
+});
+</script>
+</body></html>

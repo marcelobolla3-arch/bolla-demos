@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Garage Demo · Finanzierung, Eintausch und Assistent · BOLLA STUDIO</title>
+<link rel="stylesheet" href="../assets/app.css">
+<!-- GoatCounter (BOLLA STUDIO): page /bolla-demo-auto-pro/de/?p=<tag>; events under /bolla-demo-auto-pro/de/...; ?internal=1 -> localStorage skipgc=t, nothing counted or loaded (?internal=0 resets) -->
+<script>
+(function(){
+ var BASE='/bolla-demo-auto-pro/de';
+ var m=(location.search+location.hash).match(/[?&#]internal=([01])/);
+ var mo=(location.search+location.hash).match(/[?&#]interno=([01])/);
+ var bollaOff=false;
+ function bollaCookie(on){try{var secure="";try{if(location.protocol==="https:")secure="; Secure";}catch(e){}document.cookie=on?"bolla_internal=1; Path=/; Max-Age=34560000; SameSite=Lax"+secure:"bolla_internal=; Path=/; Max-Age=0; SameSite=Lax";}catch(e){}}
+ function bollaStore(on){try{if(on)localStorage.setItem("skipgc","t");else localStorage.removeItem("skipgc");}catch(e){}bollaCookie(on);}
+ try{var qh=location.search+location.hash;var ia=m?qh.lastIndexOf("internal="):-1;var io=mo?qh.lastIndexOf("interno="):-1;if(ia>=0||io>=0){var bollaOn=(io>ia?mo[1]:m[1])==="1";bollaOff=!bollaOn;bollaStore(bollaOn);}}catch(e){}
+ var internal=false;try{internal=localStorage.getItem("skipgc")==="t";}catch(e){}
+ try{if(!internal&&/(?:^|; )bolla_internal=1(?:;|$)/.test(document.cookie||"")){internal=true;try{localStorage.setItem("skipgc","t");}catch(e){}}else if(internal)bollaCookie(true);}catch(e){}
+ var bollaAudit="";try{var bollaPm=location.search.match(/[?&]p=([^&#]*)/)||location.search.match(/[?&]link_id=([^&#]*)/);if(bollaPm)bollaAudit=decodeURIComponent(bollaPm[1]).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60);}catch(e){}if(bollaAudit.indexOf("bmaudit-")===0){internal=true;if(!bollaOff)bollaStore(true);}
+ var sm=location.search.match(/[?&]p=([^&#]*)/);
+ var tag=sm?decodeURIComponent(sm[1]).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60):"";
+ var q=[]; window.bsTrack=function(sub,title){ if(internal) return;
+   var ep=BASE+sub+(tag?'?p='+tag:'');if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:ep,title:title||sub,event:true}); else q.push([ep,title||sub]); };
+ if(internal) return;
+ window.goatcounter={no_onload:true};
+ var s=document.createElement("script"); s.async=true; s.src="https://gc.zgo.at/count.js";
+ s.setAttribute("data-goatcounter","https://bollastudio.goatcounter.com/count");
+ s.onload=function(){ try{ window.goatcounter.count({path:BASE+'/'+(tag?'?p='+tag:''),title:'auto-pro demo de'});
+   q.forEach(function(e){window.goatcounter.count({path:e[0],title:e[1],event:true});}); q=[]; }catch(e){} };
+ document.head.appendChild(s);
+})();
+</script>
+</head>
+<body>
+<div class="banner">Interaktive Demo von <a href="https://bollastudio.com">Bolla Studio</a> — wir passen diese Lösung an Ihr Unternehmen an. Fiktive Beispieldaten.</div>
+<div class="wrap">
+  <nav class="nav"><div class="brand"><b>Helvetia Motors</b><span>Zürich · Lugano · Beispiel-Garage</span></div><div class="langs"><a href="../de/" data-keep-query aria-current="page">DE</a><a href="../it/" data-keep-query >IT</a><a href="../es/" data-keep-query >ES</a></div></nav>
+  <section class="hero">
+    <img src="../assets/hero.webp" alt="" onerror="this.remove()">
+    <div class="copy">
+      <div class="kicker">Bolla Studio · Beispiel-Demo</div>
+      <h1>Rate, Eintausch und Probefahrt in 30 Sekunden.</h1>
+      <p>Fiktiver Bestand, echter Verkaufsfluss: Fahrzeug wählen, Anzahlung und Laufzeit setzen, Occasionswert abziehen. Danach Probefahrt oder Werkstatt-Slot simulieren.</p>
+      <div class="cta-row"><a class="btn btn-gold" href="#calculator">Finanzierung rechnen</a><a class="btn btn-ghost" href="#assist">Assistent testen</a></div>
+    </div>
+  </section>
+  <div class="quick"><div><b>1. Fahrzeug wählen</b>Acht Beispielwagen mit Filter nach SUV, Limousine, Sport und Hybrid/EV.</div><div><b>2. Rate sehen</b>Anzahlung, 24–72 Monate, Zins, Garantie, Servicepaket und Eintausch.</div><div><b>3. Termin testen</b>Probefahrt oder MFK/Service-Slot antippen. Nichts wird wirklich gebucht.</div></div>
+  <section class="section">
+    <h2>Beispielbestand</h2><p class="lead">Illustrative Fahrzeuge und Preise. Fotos sind Stimmungsbilder.</p>
+    <div class="filters">
+      <button class="on" data-filter="all" type="button">Alle</button>
+      <button data-filter="new" type="button">Neu / Demo</button>
+      <button data-filter="used" type="button">Occasion</button>
+      <button data-filter="suv" type="button">SUV</button>
+      <button data-filter="sedan" type="button">Limousine</button>
+      <button data-filter="sport" type="button">Sport</button>
+      <button data-filter="hybrid" type="button">Hybrid / EV</button>
+    </div>
+    <div class="stock" id="stock"></div>
+  </section>
+  <section class="section" id="calculator">
+    <h2>Angebot, Finanzierung, Eintausch</h2>
+    <div class="calc">
+      <div class="panel">
+        <div class="mode-tabs">
+          <button class="on" data-mode="stock" type="button">Bestand</button>
+          <button data-mode="custom" type="button">Wunschfahrzeug anfragen</button>
+        </div>
+        <div id="stockMode">
+          <div class="grid2">
+            <div><label>Fahrzeug</label><select id="car"></select></div>
+            <div><label>Preis</label><input id="price" type="number" min="1000" step="100"></div>
+          </div>
+        </div>
+        <div id="customMode" style="display:none">
+          <div class="grid2">
+            <div><label>Marke</label><select id="customBrand"></select></div>
+            <div><label>Modell</label><input id="customModel" type="text" value="X5 xDrive40d"></div>
+            <div><label>Jahr</label><input id="customYear" type="number" value="2022" min="2012" max="2026"></div>
+            <div><label>Kilometer</label><input id="customKm" type="number" value="45000" min="0" step="1000"></div>
+            <div><label>Budget</label><input id="customBudget" type="number" value="62000" min="3000" step="500"></div>
+            <div><label>Richtpreis</label><div class="price" id="customPrice"></div></div>
+          </div>
+        </div>
+        <div class="grid2">
+          <div><label>Anzahlung <span id="downLabel">20%</span></label><input id="down" type="range" min="0" max="60" value="20"></div>
+          <div><label>Laufzeit</label><select id="term"><option>24</option><option>36</option><option selected>48</option><option>60</option><option>72</option></select></div>
+          <div><label>Zins <span id="rateLabel">4.9%</span></label><input id="rate" type="range" min="1.9" max="9.9" step="0.1" value="4.9"></div>
+          <div><label>Garantieverlängerung</label><select id="warranty"><option value="0">Keine</option><option value="12">12</option><option value="24">24</option><option value="36">36</option></select></div>
+        </div>
+        <label class="check"><input id="maintain" type="checkbox"> Servicepaket</label>
+        <label class="check"><input id="winter" type="checkbox"> Winterräder</label>
+        <label class="check"><input id="papers" type="checkbox"> MFK / Zulassung</label>
+        <label class="check"><input id="delivery" type="checkbox"> Lieferung nach Hause</label>
+        <label class="check"><input id="insurance" type="checkbox"> Versicherungsschätzung</label>
+        <label class="check"><input id="trade" type="checkbox"> Inzahlungnahme / Eintausch</label>
+        <div id="tradeBox" style="display:none">
+          <div class="grid2">
+            <div><label>Marke</label><select id="tradeBrand"></select></div>
+            <div><label>Modell</label><input id="tradeModel" type="text" value="Golf"></div>
+            <div><label>Jahr</label><input id="tradeYear" type="number" value="2018" min="2008" max="2025"></div>
+            <div><label>Kilometer</label><input id="tradeKm" type="number" value="80000" min="0" step="1000"></div>
+            <div><label>Zustand</label><select id="tradeCond"><option value="excellent">Sehr gut</option><option value="good" selected>Gut</option><option value="fair">Gebraucht</option><option value="poor">Stark gebraucht</option></select></div>
+            <div><label>Richtwert</label><div class="price" id="tradeValue">—</div></div>
+          </div>
+        </div>
+        <h3 style="margin-top:18px">Probefahrt oder Werkstatt</h3>
+        <div class="slots" id="days"></div>
+        <div class="slots" id="slots"></div>
+        <button class="btn btn-gold" id="book" type="button" style="width:100%;margin-top:12px">Termin simulieren</button>
+        <div class="okbox" id="bookOk"></div>
+      </div>
+      <div class="panel">
+        <h3>Live-Rate</h3>
+        <p class="note" id="q-name"></p>
+        <div class="quote-line"><span>Preis</span><b id="q-price"></b></div>
+        <div class="quote-line"><span>Zusatzleistungen</span><b id="q-ups"></b></div>
+        <div class="quote-line"><span>Eintausch / Occasionswert</span><b id="q-trade"></b></div>
+        <div class="quote-line"><span>Netto</span><b id="q-net"></b></div>
+        <div class="quote-line"><span>Anzahlung</span><b id="q-down"></b></div>
+        <div class="quote-line"><span>Finanzierter Betrag</span><b id="q-fin"></b></div>
+        <div class="quote-line"><span>Total inkl. Anzahlung</span><b id="q-total"></b></div>
+        <div class="total"><span>Monatsrate</span><b id="q-month"></b></div>
+        <p class="note">Beispielrechnung, keine Offerte.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="assist">
+    <h2>24/7 Verkaufs- und Werkstatt-Assistent</h2><p class="lead">Tippen Sie eine typische Anfrage. Geschriebenes Beispiel, kein Live-Modell.</p>
+    <div class="assist">
+      <div class="panel"><div class="chat" id="chat"></div><div class="chips" id="chips"></div></div>
+      <div class="panel"><h3>Lead</h3><div class="leadcard" id="lead">Noch keine Anfrage.</div></div>
+    </div>
+  </section>
+  <footer>Helvetia Motors ist ein fiktiver Beispielbetrieb. Demo von Bolla Studio.<br><a href="https://bollastudio.com">bollastudio.com</a></footer>
+</div>
+<script type="application/json" id="pack">{"currency":"CHF","locale":"de-CH","cars":[{"id":"macan","name":"Porsche Macan S 2.9","stock":"used","cat":"suv","fuel":"petrol","year":2023,"km":18400,"engine":"2.9 V6 biturbo","power":"380 PS","gear":"PDK 7","price":76533,"img":"../assets/porsche.webp"},{"id":"x3","name":"BMW X3 xDrive30e","stock":"used","cat":"suv","fuel":"hybrid","year":2022,"km":31200,"engine":"2.0 + eDrive 12 kWh","power":"292 PS","gear":"8-Steptronic","price":53253,"img":"../assets/bmw.webp"},{"id":"glc","name":"Mercedes-Benz GLC 300 d 4MATIC","stock":"new","cat":"suv","fuel":"diesel","year":2025,"km":850,"engine":"2.0 OM654 MHEV","power":"269 PS","gear":"9G-TRONIC","price":69646,"img":"../assets/mercedes.webp"},{"id":"q5","name":"Audi Q5 40 TDI quattro S line","stock":"used","cat":"suv","fuel":"diesel","year":2022,"km":27600,"engine":"2.0 TDI","power":"204 PS","gear":"S tronic 7","price":57133,"img":"../assets/audi.webp"},{"id":"golf","name":"Volkswagen Golf GTI 2.0 TSI","stock":"used","cat":"sport","fuel":"petrol","year":2021,"km":34800,"engine":"2.0 TSI EA888","power":"245 PS","gear":"DSG 7","price":31913,"img":"../assets/hyundai.webp"},{"id":"tesla","name":"Tesla Model Y Long Range AWD","stock":"used","cat":"suv","fuel":"ev","year":2023,"km":19800,"engine":"Dual Motor AWD","power":"378 kW","gear":"1-Gang","price":45493,"img":"../assets/tesla.webp"},{"id":"bmw330","name":"BMW 330e xDrive","stock":"new","cat":"sedan","fuel":"hybrid","year":2025,"km":1200,"engine":"2.0 + eDrive 19.5 kWh","power":"292 PS","gear":"8-Steptronic","price":57133,"img":"../assets/bmw-blue.webp"},{"id":"p911","name":"Porsche 911 Carrera 992","stock":"used","cat":"sport","fuel":"petrol","year":2021,"km":16200,"engine":"3.0 biturbo","power":"385 PS","gear":"PDK 8","price":115430,"img":"../assets/porsche.webp"}],"defaultRate":4.9,"upsellIds":["maintain","winter","papers","delivery","insurance"],"upsells":{"warranty":{"12":690,"24":1190,"36":1590},"maintain":890,"winter":1480,"papers":280,"delivery":350,"insurance":980},"tradeBrands":[{"id":"vw","name":"Volkswagen"},{"id":"bmw","name":"BMW"},{"id":"mercedes","name":"Mercedes"},{"id":"audi","name":"Audi"},{"id":"porsche","name":"Porsche"},{"id":"tesla","name":"Tesla"},{"id":"toyota","name":"Toyota"},{"id":"other","name":"Andere"}],"days":["Samstag","Sonntag","Dienstag"],"slots":["10:00","11:00","15:30","17:00"],"t":{"cats":{"suv":"SUV","sedan":"Limousine","sport":"Sport"},"fuels":{"petrol":"Benzin","diesel":"Diesel","hybrid":"Hybrid","ev":"Elektro"},"quoteThis":"Dieses Auto rechnen","stockKind":{"new":"Neu / Demo","used":"Occasion"},"hello":"Grüezi, ich bin der Beispiel-Assistent von Helvetia Motors.","pickSlot":"Bitte Tag und Uhrzeit wählen.","bookOk":"Demo-Termin: {car} · {day} · {slot}. Netto {net}, Rate ca. {month}. Nichts gebucht, nichts gesendet.","htmlLang":"de-CH","brand":"Helvetia Motors","place":"Zürich · Lugano · Beispiel-Garage","title":"Garage Demo · Finanzierung, Eintausch und Assistent · BOLLA STUDIO","h1":"Rate, Eintausch und Probefahrt in 30 Sekunden.","intro":"Fiktiver Bestand, echter Verkaufsfluss: Fahrzeug wählen, Anzahlung und Laufzeit setzen, Occasionswert abziehen. Danach Probefahrt oder Werkstatt-Slot simulieren.","ctaCalc":"Finanzierung rechnen","ctaChat":"Assistent testen","q1t":"1. Fahrzeug wählen","q1":"Acht Beispielwagen mit Filter nach SUV, Limousine, Sport und Hybrid/EV.","q2t":"2. Rate sehen","q2":"Anzahlung, 24–72 Monate, Zins, Garantie, Servicepaket und Eintausch.","q3t":"3. Termin testen","q3":"Probefahrt oder MFK/Service-Slot antippen. Nichts wird wirklich gebucht.","stock":"Beispielbestand","stockLead":"Illustrative Fahrzeuge und Preise. Fotos sind Stimmungsbilder.","all":"Alle","calc":"Angebot, Finanzierung, Eintausch","car":"Fahrzeug","price":"Preis","down":"Anzahlung","term":"Laufzeit","rate":"Zins","warranty":"Garantieverlängerung","maintain":"Servicepaket","trade":"Eintausch / Occasionswert","brandT":"Marke","year":"Jahr","km":"Kilometer","live":"Live-Rate","month":"Monatsrate","financed":"Finanzierter Betrag","total":"Total inkl. Anzahlung","book":"Probefahrt oder Werkstatt","bookCta":"Termin simulieren","assist":"24/7 Verkaufs- und Werkstatt-Assistent","assistLead":"Tippen Sie eine typische Anfrage. Geschriebenes Beispiel, kein Live-Modell.","foot":"Helvetia Motors ist ein fiktiver Beispielbetrieb. Demo von Bolla Studio."},"prompts":[{"id":"testdrive","q":"Kann ich das Macan dieses Wochenende Probe fahren?","a":"Ja. In der Demo sind Samstag 10:00 und 15:30 sowie Sonntag 11:00 frei. Ich halte den Slot 20 Minuten. Die echte Agenda kommt aus Ihrem Kalender.","lead":"Lead: Probefahrt Macan S · Wochenende · Slot offen"},{"id":"trade","q":"Was bekomme ich für meinen VW von 2018 mit 80 000 km?","a":"Orientierung in der Demo: etwa CHF 9 000 bis 11 000, je nach Zustand. Der genaue Wert kommt nach Besichtigung. Der Rechner oben zieht den Eintausch schon von der Finanzierung ab.","lead":"Lead: Eintausch VW 2018 · 80 000 km · Bewertung offen"},{"id":"finance","q":"Was kostet der X3 im Monat bei 20% Anzahlung?","a":"Mit 48 Monaten und 4.9% liegt die Beispielrate des X3 xDrive30e bei rund CHF 980. Garantie und Servicepaket kann ich dazunehmen. Der Rechner zeigt die Zahl live.","lead":"Lead: Finanzierung X3 · 20% Anzahlung · 48 Monate"},{"id":"mfk","q":"Ich brauche einen MFK- und Service-Termin.","a":"Für MFK plus Service habe ich in der Demo Dienstag 08:30 und Donnerstag 14:00. Sagen Sie mir Modell und Kontrollschild, dann liegt die Anfrage beim Werkstatt-Team.","lead":"Lead: MFK + Service · Werkstatt-Slot angefragt"},{"id":"upsell","q":"Kann ich Garantie 24 Monate, Winterräder und Lieferung dazunehmen?","a":"Ja. In der Demo kostet die 24-Monats-Garantie CHF 1 190, Winterräder CHF 1 480 und die Lieferung CHF 350. Der Rechner addiert das zum Nettopreis und zur Rate. Die echte Offerte macht Ihr Verkauf.","lead":"Lead: Upsell Garantie 24 · Winterräder · Lieferung"}]}</script>
+<script src="../assets/app.js"></script>
+<script>
+document.querySelectorAll("[data-keep-query]").forEach(function(a){
+  try{var u=new URL(a.getAttribute("href"),location.href);a.href=u.pathname+location.search+location.hash;}catch(e){}
+});
+</script>
+</body></html>

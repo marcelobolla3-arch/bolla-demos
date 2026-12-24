@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Demo concesionario · Financiación, tasación y asistente · BOLLA STUDIO</title>
+<link rel="stylesheet" href="../assets/app.css">
+<!-- GoatCounter (BOLLA STUDIO): page /bolla-demo-auto-pro/es/?p=<tag>; events under /bolla-demo-auto-pro/es/...; ?internal=1 -> localStorage skipgc=t, nothing counted or loaded (?internal=0 resets) -->
+<script>
+(function(){
+ var BASE='/bolla-demo-auto-pro/es';
+ var m=(location.search+location.hash).match(/[?&#]internal=([01])/);
+ var mo=(location.search+location.hash).match(/[?&#]interno=([01])/);
+ var bollaOff=false;
+ function bollaCookie(on){try{var secure="";try{if(location.protocol==="https:")secure="; Secure";}catch(e){}document.cookie=on?"bolla_internal=1; Path=/; Max-Age=34560000; SameSite=Lax"+secure:"bolla_internal=; Path=/; Max-Age=0; SameSite=Lax";}catch(e){}}
+ function bollaStore(on){try{if(on)localStorage.setItem("skipgc","t");else localStorage.removeItem("skipgc");}catch(e){}bollaCookie(on);}
+ try{var qh=location.search+location.hash;var ia=m?qh.lastIndexOf("internal="):-1;var io=mo?qh.lastIndexOf("interno="):-1;if(ia>=0||io>=0){var bollaOn=(io>ia?mo[1]:m[1])==="1";bollaOff=!bollaOn;bollaStore(bollaOn);}}catch(e){}
+ var internal=false;try{internal=localStorage.getItem("skipgc")==="t";}catch(e){}
+ try{if(!internal&&/(?:^|; )bolla_internal=1(?:;|$)/.test(document.cookie||"")){internal=true;try{localStorage.setItem("skipgc","t");}catch(e){}}else if(internal)bollaCookie(true);}catch(e){}
+ var bollaAudit="";try{var bollaPm=location.search.match(/[?&]p=([^&#]*)/)||location.search.match(/[?&]link_id=([^&#]*)/);if(bollaPm)bollaAudit=decodeURIComponent(bollaPm[1]).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60);}catch(e){}if(bollaAudit.indexOf("bmaudit-")===0){internal=true;if(!bollaOff)bollaStore(true);}
+ var sm=location.search.match(/[?&]p=([^&#]*)/);
+ var tag=sm?decodeURIComponent(sm[1]).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60):"";
+ var q=[]; window.bsTrack=function(sub,title){ if(internal) return;
+   var ep=BASE+sub+(tag?'?p='+tag:'');if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:ep,title:title||sub,event:true}); else q.push([ep,title||sub]); };
+ if(internal) return;
+ window.goatcounter={no_onload:true};
+ var s=document.createElement("script"); s.async=true; s.src="https://gc.zgo.at/count.js";
+ s.setAttribute("data-goatcounter","https://bollastudio.goatcounter.com/count");
+ s.onload=function(){ try{ window.goatcounter.count({path:BASE+'/'+(tag?'?p='+tag:''),title:'auto-pro demo es'});
+   q.forEach(function(e){window.goatcounter.count({path:e[0],title:e[1],event:true});}); q=[]; }catch(e){} };
+ document.head.appendChild(s);
+})();
+</script>
+</head>
+<body>
+<div class="banner">Demo interactiva de Bolla Studio — adaptamos esta solución a tu empresa. <a href="https://bollastudio.com">bollastudio.com</a>. Datos ficticios de ejemplo.</div>
+<div class="wrap">
+  <nav class="nav"><div class="brand"><b>Automoción Mirador</b><span>Madrid · Valencia · concesionario de ejemplo</span></div><div class="langs"><a href="../de/" data-keep-query >DE</a><a href="../it/" data-keep-query >IT</a><a href="../es/" data-keep-query aria-current="page">ES</a></div></nav>
+  <section class="hero">
+    <img src="../assets/hero.webp" alt="" onerror="this.remove()">
+    <div class="copy">
+      <div class="kicker">Bolla Studio · Demo de ejemplo</div>
+      <h1>Cuota, tasación y prueba en 30 segundos.</h1>
+      <p>Stock ficticio, flujo real: elige coche, ajusta entrada y plazo, resta tu usado. Luego simula prueba o cita de taller.</p>
+      <div class="cta-row"><a class="btn btn-gold" href="#calculator">Calcular la cuota</a><a class="btn btn-ghost" href="#assist">Probar el asistente</a></div>
+    </div>
+  </section>
+  <div class="quick"><div><b>1. Elige coche</b>Ocho vehículos de ejemplo, filtro SUV, berlina, deportivo e híbrido/EV.</div><div><b>2. Ve la cuota</b>Entrada, 24–72 meses, interés, garantía, mantenimiento y tasación.</div><div><b>3. Prueba la agenda</b>Elige prueba o hueco de taller. No se reserva nada.</div></div>
+  <section class="section">
+    <h2>Stock de ejemplo</h2><p class="lead">Vehículos y precios ilustrativos. Las fotos son de ambiente.</p>
+    <div class="filters">
+      <button class="on" data-filter="all" type="button">Todos</button>
+      <button data-filter="new" type="button">Nuevo / demo</button>
+      <button data-filter="used" type="button">Usado</button>
+      <button data-filter="suv" type="button">SUV</button>
+      <button data-filter="sedan" type="button">Berlina</button>
+      <button data-filter="sport" type="button">Deportivo</button>
+      <button data-filter="hybrid" type="button">Hybrid / EV</button>
+    </div>
+    <div class="stock" id="stock"></div>
+  </section>
+  <section class="section" id="calculator">
+    <h2>Presupuesto, financiación, tasación</h2>
+    <div class="calc">
+      <div class="panel">
+        <div class="mode-tabs">
+          <button class="on" data-mode="stock" type="button">Stock</button>
+          <button data-mode="custom" type="button">Presupuestar otro usado</button>
+        </div>
+        <div id="stockMode">
+          <div class="grid2">
+            <div><label>Vehículo</label><select id="car"></select></div>
+            <div><label>Precio</label><input id="price" type="number" min="1000" step="100"></div>
+          </div>
+        </div>
+        <div id="customMode" style="display:none">
+          <div class="grid2">
+            <div><label>Marca</label><select id="customBrand"></select></div>
+            <div><label>Modelo</label><input id="customModel" type="text" value="X5 xDrive40d"></div>
+            <div><label>Año</label><input id="customYear" type="number" value="2022" min="2012" max="2026"></div>
+            <div><label>Kilómetros</label><input id="customKm" type="number" value="45000" min="0" step="1000"></div>
+            <div><label>Budget</label><input id="customBudget" type="number" value="62000" min="3000" step="500"></div>
+            <div><label>Precio estimado</label><div class="price" id="customPrice"></div></div>
+          </div>
+        </div>
+        <div class="grid2">
+          <div><label>Entrada <span id="downLabel">20%</span></label><input id="down" type="range" min="0" max="60" value="20"></div>
+          <div><label>Plazo</label><select id="term"><option>24</option><option>36</option><option selected>48</option><option>60</option><option>72</option></select></div>
+          <div><label>Interés <span id="rateLabel">4.9%</span></label><input id="rate" type="range" min="1.9" max="9.9" step="0.1" value="4.9"></div>
+          <div><label>Garantía extendida</label><select id="warranty"><option value="0">Ninguna</option><option value="12">12</option><option value="24">24</option><option value="36">36</option></select></div>
+        </div>
+        <label class="check"><input id="maintain" type="checkbox"> Pack de mantenimiento</label>
+        <label class="check"><input id="winter" type="checkbox"> Ruedas de invierno</label>
+        <label class="check"><input id="papers" type="checkbox"> ITV / matriculación</label>
+        <label class="check"><input id="delivery" type="checkbox"> Entrega a domicilio</label>
+        <label class="check"><input id="insurance" type="checkbox"> Estimación de seguro</label>
+        <label class="check"><input id="trade" type="checkbox"> Tasación de tu usado</label>
+        <div id="tradeBox" style="display:none">
+          <div class="grid2">
+            <div><label>Marca</label><select id="tradeBrand"></select></div>
+            <div><label>Modelo</label><input id="tradeModel" type="text" value="Golf"></div>
+            <div><label>Año</label><input id="tradeYear" type="number" value="2018" min="2008" max="2025"></div>
+            <div><label>Kilómetros</label><input id="tradeKm" type="number" value="80000" min="0" step="1000"></div>
+            <div><label>Estado</label><select id="tradeCond"><option value="excellent">Excelente</option><option value="good" selected>Bueno</option><option value="fair">Normal</option><option value="poor">Mejorable</option></select></div>
+            <div><label>Valor estimado</label><div class="price" id="tradeValue">—</div></div>
+          </div>
+        </div>
+        <h3 style="margin-top:18px">Prueba o taller</h3>
+        <div class="slots" id="days"></div>
+        <div class="slots" id="slots"></div>
+        <button class="btn btn-gold" id="book" type="button" style="width:100%;margin-top:12px">Simular cita</button>
+        <div class="okbox" id="bookOk"></div>
+      </div>
+      <div class="panel">
+        <h3>Cuota en vivo</h3>
+        <p class="note" id="q-name"></p>
+        <div class="quote-line"><span>Precio</span><b id="q-price"></b></div>
+        <div class="quote-line"><span>Servicios extra</span><b id="q-ups"></b></div>
+        <div class="quote-line"><span>Tasación orientativa de tu usado</span><b id="q-trade"></b></div>
+        <div class="quote-line"><span>Neto</span><b id="q-net"></b></div>
+        <div class="quote-line"><span>Entrada</span><b id="q-down"></b></div>
+        <div class="quote-line"><span>Importe financiado</span><b id="q-fin"></b></div>
+        <div class="quote-line"><span>Total con entrada</span><b id="q-total"></b></div>
+        <div class="total"><span>Cuota mensual</span><b id="q-month"></b></div>
+        <p class="note">Cálculo de ejemplo, no es una oferta.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="assist">
+    <h2>Asistente de ventas y taller 24/7</h2><p class="lead">Pulsa una consulta típica. Ejemplo escrito, no un modelo en vivo.</p>
+    <div class="assist">
+      <div class="panel"><div class="chat" id="chat"></div><div class="chips" id="chips"></div></div>
+      <div class="panel"><h3>Lead</h3><div class="leadcard" id="lead">Aún no hay consulta.</div></div>
+    </div>
+  </section>
+  <footer>Automoción Mirador es un negocio ficticio de ejemplo. Demo de Bolla Studio.<br><a href="https://bollastudio.com">bollastudio.com</a></footer>
+</div>
+<script type="application/json" id="pack">{"currency":"EUR","locale":"es-ES","cars":[{"id":"macan","name":"Porsche Macan S 2.9","stock":"used","cat":"suv","fuel":"petrol","year":2023,"km":18400,"engine":"2.9 V6 biturbo","power":"380 PS","gear":"PDK 7","price":78900,"img":"../assets/porsche.webp"},{"id":"x3","name":"BMW X3 xDrive30e","stock":"used","cat":"suv","fuel":"hybrid","year":2022,"km":31200,"engine":"2.0 + eDrive 12 kWh","power":"292 PS","gear":"8-Steptronic","price":54900,"img":"../assets/bmw.webp"},{"id":"glc","name":"Mercedes-Benz GLC 300 d 4MATIC","stock":"new","cat":"suv","fuel":"diesel","year":2025,"km":850,"engine":"2.0 OM654 MHEV","power":"269 PS","gear":"9G-TRONIC","price":71800,"img":"../assets/mercedes.webp"},{"id":"q5","name":"Audi Q5 40 TDI quattro S line","stock":"used","cat":"suv","fuel":"diesel","year":2022,"km":27600,"engine":"2.0 TDI","power":"204 PS","gear":"S tronic 7","price":58900,"img":"../assets/audi.webp"},{"id":"golf","name":"Volkswagen Golf GTI 2.0 TSI","stock":"used","cat":"sport","fuel":"petrol","year":2021,"km":34800,"engine":"2.0 TSI EA888","power":"245 PS","gear":"DSG 7","price":32900,"img":"../assets/hyundai.webp"},{"id":"tesla","name":"Tesla Model Y Long Range AWD","stock":"used","cat":"suv","fuel":"ev","year":2023,"km":19800,"engine":"Dual Motor AWD","power":"378 kW","gear":"1-Gang","price":46900,"img":"../assets/tesla.webp"},{"id":"bmw330","name":"BMW 330e xDrive","stock":"new","cat":"sedan","fuel":"hybrid","year":2025,"km":1200,"engine":"2.0 + eDrive 19.5 kWh","power":"292 PS","gear":"8-Steptronic","price":58900,"img":"../assets/bmw-blue.webp"},{"id":"p911","name":"Porsche 911 Carrera 992","stock":"used","cat":"sport","fuel":"petrol","year":2021,"km":16200,"engine":"3.0 biturbo","power":"385 PS","gear":"PDK 8","price":119000,"img":"../assets/porsche.webp"}],"defaultRate":4.9,"upsellIds":["maintain","winter","papers","delivery","insurance"],"upsells":{"warranty":{"12":720,"24":1240,"36":1650},"maintain":920,"winter":1290,"papers":190,"delivery":290,"insurance":860},"tradeBrands":[{"id":"vw","name":"Volkswagen"},{"id":"bmw","name":"BMW"},{"id":"mercedes","name":"Mercedes"},{"id":"audi","name":"Audi"},{"id":"porsche","name":"Porsche"},{"id":"tesla","name":"Tesla"},{"id":"toyota","name":"Toyota"},{"id":"other","name":"Otra"}],"days":["Sábado","Domingo","Martes"],"slots":["10:00","11:00","15:30","17:00"],"t":{"cats":{"suv":"SUV","sedan":"Berlina","sport":"Deportivo"},"fuels":{"petrol":"Gasolina","diesel":"Diésel","hybrid":"Híbrido","ev":"Eléctrico"},"quoteThis":"Presupuestar este coche","stockKind":{"new":"Nuevo / demo","used":"Usado"},"hello":"Hola, soy el asistente de ejemplo de Automoción Mirador.","pickSlot":"Elige día y hora.","bookOk":"Cita demo: {car} · {day} · {slot}. Neto {net}, cuota aprox. {month}. Nada reservado ni enviado.","htmlLang":"es","brand":"Automoción Mirador","place":"Madrid · Valencia · concesionario de ejemplo","title":"Demo concesionario · Financiación, tasación y asistente · BOLLA STUDIO","h1":"Cuota, tasación y prueba en 30 segundos.","intro":"Stock ficticio, flujo real: elige coche, ajusta entrada y plazo, resta tu usado. Luego simula prueba o cita de taller.","ctaCalc":"Calcular la cuota","ctaChat":"Probar el asistente","q1t":"1. Elige coche","q1":"Ocho vehículos de ejemplo, filtro SUV, berlina, deportivo e híbrido/EV.","q2t":"2. Ve la cuota","q2":"Entrada, 24–72 meses, interés, garantía, mantenimiento y tasación.","q3t":"3. Prueba la agenda","q3":"Elige prueba o hueco de taller. No se reserva nada.","stock":"Stock de ejemplo","stockLead":"Vehículos y precios ilustrativos. Las fotos son de ambiente.","all":"Todos","calc":"Presupuesto, financiación, tasación","car":"Vehículo","price":"Precio","down":"Entrada","term":"Plazo","rate":"Interés","warranty":"Garantía extendida","maintain":"Pack de mantenimiento","trade":"Tasación orientativa de tu usado","brandT":"Marca","year":"Año","km":"Kilómetros","live":"Cuota en vivo","month":"Cuota mensual","financed":"Importe financiado","total":"Total con entrada","book":"Prueba o taller","bookCta":"Simular cita","assist":"Asistente de ventas y taller 24/7","assistLead":"Pulsa una consulta típica. Ejemplo escrito, no un modelo en vivo.","foot":"Automoción Mirador es un negocio ficticio de ejemplo. Demo de Bolla Studio."},"prompts":[{"id":"testdrive","q":"¿Puedo probar el Macan este fin de semana?","a":"Sí. En la demo quedan sábado 10:00 y 15:30 y domingo 11:00. Guardo el hueco 20 minutos. La agenda real sale de vuestro calendario.","lead":"Lead: prueba Macan S · fin de semana · hueco abierto"},{"id":"trade","q":"¿Cuánto me dais por mi VW de 2018 con 80 000 km?","a":"Tasación demo: unos 9 000–11 000 €, según estado. El valor real llega tras ver el coche. El calculador ya resta el usado de la financiación.","lead":"Lead: tasación VW 2018 · 80 000 km"},{"id":"finance","q":"¿Cuánto sale al mes el X3 con 20% de entrada?","a":"A 48 meses y 4,9% la cuota de ejemplo del X3 xDrive30e ronda 980 €. Puedo sumar garantía y mantenimiento. El calculador lo muestra en vivo.","lead":"Lead: financiación X3 · entrada 20% · 48 meses"},{"id":"mfk","q":"Necesito cita para la ITV y el taller.","a":"Para ITV más revisión tengo en la demo martes 08:30 y jueves 14:00. Dime modelo y matrícula y la solicitud llega al taller.","lead":"Lead: ITV + taller · cita pedida"},{"id":"upsell","q":"¿Puedo sumar garantía 24 meses, ruedas de invierno y entrega?","a":"Sí. En la demo la garantía 24 meses cuesta 1 240 €, las ruedas de invierno 1 290 € y la entrega 290 €. El calculador lo suma al neto y a la cuota. La oferta real la hace ventas.","lead":"Lead: extras garantía 24 · invierno · entrega"}]}</script>
+<script src="../assets/app.js"></script>
+<script>
+document.querySelectorAll("[data-keep-query]").forEach(function(a){
+  try{var u=new URL(a.getAttribute("href"),location.href);a.href=u.pathname+location.search+location.hash;}catch(e){}
+});
+</script>
+</body></html>

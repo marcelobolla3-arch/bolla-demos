@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Zahnarzt Demo · Kostenvoranschlag und Empfang 24/7 · BOLLA STUDIO</title>
+<link rel="stylesheet" href="../assets/app.css">
+<!-- GoatCounter (BOLLA STUDIO): page /bolla-demo-dental-pro/de/?p=<tag>; events under /bolla-demo-dental-pro/de/...; ?internal=1 -> localStorage skipgc=t, nothing counted or loaded (?internal=0 resets) -->
+<script>
+(function(){
+ var BASE='/bolla-demo-dental-pro/de';
+ var m=(location.search+location.hash).match(/[?&#]internal=([01])/);
+ var mo=(location.search+location.hash).match(/[?&#]interno=([01])/);
+ var bollaOff=false;
+ function bollaCookie(on){try{var secure="";try{if(location.protocol==="https:")secure="; Secure";}catch(e){}document.cookie=on?"bolla_internal=1; Path=/; Max-Age=34560000; SameSite=Lax"+secure:"bolla_internal=; Path=/; Max-Age=0; SameSite=Lax";}catch(e){}}
+ function bollaStore(on){try{if(on)localStorage.setItem("skipgc","t");else localStorage.removeItem("skipgc");}catch(e){}bollaCookie(on);}
+ try{var qh=location.search+location.hash;var ia=m?qh.lastIndexOf("internal="):-1;var io=mo?qh.lastIndexOf("interno="):-1;if(ia>=0||io>=0){var bollaOn=(io>ia?mo[1]:m[1])==="1";bollaOff=!bollaOn;bollaStore(bollaOn);}}catch(e){}
+ var internal=false;try{internal=localStorage.getItem("skipgc")==="t";}catch(e){}
+ try{if(!internal&&/(?:^|; )bolla_internal=1(?:;|$)/.test(document.cookie||"")){internal=true;try{localStorage.setItem("skipgc","t");}catch(e){}}else if(internal)bollaCookie(true);}catch(e){}
+ var bollaAudit="";try{var bollaPm=location.search.match(/[?&]p=([^&#]*)/)||location.search.match(/[?&]link_id=([^&#]*)/);if(bollaPm)bollaAudit=decodeURIComponent(bollaPm[1]).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60);}catch(e){}if(bollaAudit.indexOf("bmaudit-")===0){internal=true;if(!bollaOff)bollaStore(true);}
+ var sm=location.search.match(/[?&]p=([^&#]*)/);
+ var tag=sm?decodeURIComponent(sm[1]).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60):"";
+ var q=[]; window.bsTrack=function(sub,title){ if(internal) return;
+   var ep=BASE+sub+(tag?'?p='+tag:'');if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:ep,title:title||sub,event:true}); else q.push([ep,title||sub]); };
+ if(internal) return;
+ window.goatcounter={no_onload:true};
+ var s=document.createElement("script"); s.async=true; s.src="https://gc.zgo.at/count.js";
+ s.setAttribute("data-goatcounter","https://bollastudio.goatcounter.com/count");
+ s.onload=function(){ try{ window.goatcounter.count({path:BASE+'/'+(tag?'?p='+tag:''),title:'dental-pro demo de'});
+   q.forEach(function(e){window.goatcounter.count({path:e[0],title:e[1],event:true});}); q=[]; }catch(e){} };
+ document.head.appendChild(s);
+})();
+</script>
+</head>
+<body>
+<div class="banner">Interaktive Demo von <a href="https://bollastudio.com">Bolla Studio</a> — wir passen diese Lösung an Ihr Unternehmen an. Fiktive Beispieldaten.</div>
+<div class="wrap">
+  <nav class="nav"><div class="brand"><b>Zahnzentrum Seeblick</b><span>Zürichsee · Beispielpraxis</span></div><div class="langs"><a href="../de/" data-keep-query aria-current="page">DE</a><a href="../it/" data-keep-query >IT</a><a href="../es/" data-keep-query >ES</a></div></nav>
+  <section class="hero">
+    <div class="copy">
+      <div class="kicker">Bolla Studio · Beispiel-Demo</div>
+      <h1>Orientierungspreis und Terminwunsch in 30 Sekunden.</h1>
+      <p>Behandlungen antippen, Spanne und Raten sehen, danach einen Slot wählen. Alles indikativ, bis die klinische Untersuchung erfolgt.</p>
+      <div class="cta-row"><a class="btn btn-teal" href="#calculator">Voranschlag öffnen</a><a class="btn btn-line" href="#assist">Empfang testen</a></div>
+    </div>
+    <div class="photo"><img src="../assets/hero.webp" alt="" onerror="this.parentNode.style.background='#d7ece9'"></div>
+  </section>
+  <div class="quick"><div><b>1. Behandlung wählen</b>Implantat, Schienen, Veneers, Bleaching, Hygiene oder Schmerz.</div><div><b>2. Rate sehen</b>Preisspanne, Besuche und 0% auf 12–36 Monate.</div><div><b>3. Termin testen</b>Grund, Spezialist und Slot. WhatsApp-Bestätigung nur simuliert.</div></div>
+  <section class="section" id="calculator">
+    <h2>Orientierungs-Voranschlag</h2><p class="lead">Mehrfachauswahl möglich. Veneers rechnen pro Zahn.</p>
+    <div class="treats" id="treats"></div>
+    <div class="calc" style="margin-top:16px">
+      <div class="panel">
+        <label>Anzahl Zähne (Veneers)</label><input id="teeth" type="number" min="1" max="12" value="2">
+        <label>Ratenzahlung</label>
+        <select id="months"><option value="0">Einmalzahlung</option><option value="12">12</option><option value="24" selected>24</option><option value="36">36</option></select>
+        <label>Zusatzleistungen</label>
+        <div id="dentalExtras"></div>
+        <p class="note">Indikativ, abhängig von der Untersuchung. Keine Diagnose.</p>
+      </div>
+      <div class="panel">
+        <h3>Live-Spanne</h3>
+        <div class="quote-line"><span>Indikative Spanne</span><b id="q-range"></b></div>
+        <div class="quote-line"><span>Besuche geschätzt</span><b id="q-visits"></b></div>
+        <div class="quote-line"><span>Ratenzahlung</span><b id="q-plan"></b></div>
+        <div class="quote-line"><span>Kombi-Vorteil</span><b id="q-bundle"></b></div>
+        <div class="total"><span>Monatsrate</span><b id="q-month"></b></div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="booking">
+    <h2>Triage und Termin</h2>
+    <div class="book">
+      <div class="panel">
+        <label>Grund</label><select id="reason"></select>
+        <label>Spezialist</label><select id="spec"></select>
+        <div class="slots" id="days" style="margin-top:10px"></div>
+        <div class="slots" id="slots"></div>
+        <button class="btn btn-teal" id="book" type="button" style="width:100%;margin-top:12px">Termin simulieren</button>
+        <div class="okbox" id="bookOk"></div>
+      </div>
+      <div class="panel">
+        <img src="../assets/clinic.webp" alt="" onerror="this.style.display='none'" style="border-radius:14px;margin-bottom:10px">
+        <img src="../assets/smile.webp" alt="" onerror="this.style.display='none'" style="border-radius:14px">
+      </div>
+    </div>
+  </section>
+  <section class="section" id="assist">
+    <h2>24/7 Empfang</h2><p class="lead">Tippen Sie eine typische Patientenfrage. Geschriebenes Beispiel.</p>
+    <div class="assist">
+      <div class="panel"><div class="chat" id="chat"></div><div class="chips" id="chips"></div></div>
+      <div class="panel"><h3>Lead</h3><div class="leadcard" id="lead">Noch keine Anfrage.</div></div>
+    </div>
+  </section>
+  <footer>Zahnzentrum Seeblick ist eine fiktive Beispielpraxis. Demo von Bolla Studio.<br><a href="https://bollastudio.com">bollastudio.com</a></footer>
+</div>
+<script type="application/json" id="pack">{"currency":"CHF","locale":"de-CH","treatments":[{"id":"implant","name":"Implantat + Krone","material":"Titanimplantat + Zirkonkrone","min":2800,"max":4200,"visits":3,"perTooth":false},{"id":"align","name":"Unsichtbare Schienen","material":"transparente Aligner, 2 Kiefer","min":3900,"max":5900,"visits":8,"perTooth":false},{"id":"veneer","name":"Veneers","material":"Lithiumdisilikat-Keramik","min":780,"max":1200,"visits":2,"perTooth":true},{"id":"white","name":"Laser-Bleaching","material":"Praxis-Bleaching mit LED","min":420,"max":690,"visits":1,"perTooth":false},{"id":"hygiene","name":"Dentalhygiene + Kontrolle","material":"Ultraschall, Airflow, Befund","min":160,"max":240,"visits":1,"perTooth":false},{"id":"urgent","name":"Schmerz-Triage","material":"Notfalluntersuchung, keine Diagnose in der Demo","min":120,"max":220,"visits":1,"perTooth":false}],"dentalExtras":[{"id":"cbct","name":"3D CBCT Scan","min":180,"max":280,"visits":1},{"id":"sedation","name":"Sedierung","min":220,"max":380,"visits":0},{"id":"hygienePack","name":"Hygiene-Paket 2 Follow-ups","min":240,"max":320,"visits":2}],"reasons":[{"id":"new","name":"Neupatient"},{"id":"aes","name":"Ästhetische Beratung"},{"id":"imp","name":"Implantat-Voranschlag"},{"id":"pain","name":"Akuter Schmerz"}],"specs":[{"id":"gen","name":"Allgemeine Zahnmedizin"},{"id":"imp","name":"Implantologie"},{"id":"ort","name":"Kieferorthopädie"}],"days":["Heute","Dienstag","Donnerstag"],"slots":["09:30","12:10","17:40","18:20"],"t":{"tooth":"Zahn","visits":"Besuche","months":"Monate","payOnce":"Einmalzahlung","bundleOn":"6% Kombi-Vorteil aktiv","bundleOff":"ab 2 Behandlungen 6%","hello":"Guten Tag, hier ist der Beispiel-Empfang vom Zahnzentrum Seeblick.","pickSlot":"Bitte Tag und Uhrzeit wählen.","bookOk":"Demo-Bestätigung: {reason} bei {spec} · {day} · {slot}. WhatsApp und 24h-Erinnerung nur simuliert. Nichts gebucht.","htmlLang":"de-CH","brand":"Zahnzentrum Seeblick","place":"Zürichsee · Beispielpraxis","title":"Zahnarzt Demo · Kostenvoranschlag und Empfang 24/7 · BOLLA STUDIO","h1":"Orientierungspreis und Terminwunsch in 30 Sekunden.","intro":"Behandlungen antippen, Spanne und Raten sehen, danach einen Slot wählen. Alles indikativ, bis die klinische Untersuchung erfolgt.","ctaCalc":"Voranschlag öffnen","ctaChat":"Empfang testen","q1t":"1. Behandlung wählen","q1":"Implantat, Schienen, Veneers, Bleaching, Hygiene oder Schmerz.","q2t":"2. Rate sehen","q2":"Preisspanne, Besuche und 0% auf 12–36 Monate.","q3t":"3. Termin testen","q3":"Grund, Spezialist und Slot. WhatsApp-Bestätigung nur simuliert.","treats":"Behandlungen","treatsLead":"Mehrfachauswahl möglich. Veneers rechnen pro Zahn.","calc":"Orientierungs-Voranschlag","teeth":"Anzahl Zähne (Veneers)","plan":"Ratenzahlung","live":"Live-Spanne","range":"Indikative Spanne","visitsLabel":"Besuche geschätzt","month":"Monatsrate","book":"Triage und Termin","reason":"Grund","spec":"Spezialist","bookCta":"Termin simulieren","assist":"24/7 Empfang","assistLead":"Tippen Sie eine typische Patientenfrage. Geschriebenes Beispiel.","foot":"Zahnzentrum Seeblick ist eine fiktive Beispielpraxis. Demo von Bolla Studio.","note":"Indikativ, abhängig von der Untersuchung. Keine Diagnose."},"prompts":[{"id":"pain","q":"Ich habe heute starke Zahnschmerzen.","a":"Das tut mir leid. Ich markiere die Anfrage als dringend. In der Demo ist heute 17:40 noch ein Schmerz-Slot frei. Ausserhalb der Zeiten nenne ich den zahnärztlichen Notfalldienst der Region. Eine Diagnose stelle ich nicht.","lead":"Lead: Schmerz heute · dringend · Slot 17:40 vorgeschlagen"},{"id":"align","q":"Was kosten unsichtbare Schienen, und gibt es Raten?","a":"Die Beispielspanne liegt bei CHF 3 900–5 900, abhängig vom Befund. 0% auf 12, 24 oder 36 Monate ist in der Demo möglich. Der genaue Plan kommt nach Scan und Untersuchung.","lead":"Lead: Aligner · Frage Preis + Raten"},{"id":"evening","q":"Habt ihr nach 18:00 einen ersten Termin?","a":"Ja. Dienstag und Donnerstag gibt es in der Demo 18:20. Für den ersten Besuch plane ich 30 Minuten inklusive kurzer Kontrolle.","lead":"Lead: Neupatient · Wunsch nach 18:00"},{"id":"kk","q":"Übernimmt die Krankenkasse das Implantat?","a":"Die Grundversicherung zahlt Implantate in der Regel nicht. Zusatzversicherungen können einen Teil übernehmen. Ich kann einen Voranschlag für die Kasse vorbereiten, die Zusage bleibt bei der Versicherung.","lead":"Lead: Frage Krankenkasse · Implantat"}]}</script>
+<script src="../assets/app.js"></script>
+<script>
+document.querySelectorAll("[data-keep-query]").forEach(function(a){
+  try{var u=new URL(a.getAttribute("href"),location.href);a.href=u.pathname+location.search+location.hash;}catch(e){}
+});
+</script>
+</body></html>
