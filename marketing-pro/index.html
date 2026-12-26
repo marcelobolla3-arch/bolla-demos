@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Marketing Pro · Demo Bolla Studio</title>
+<style>
+body{margin:0;min-height:100vh;font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;background:#0d1a24;color:#f4efe6}
+.banner{background:#081018;color:#d7e0e8;font-size:13px;padding:10px 16px;text-align:center}
+.banner a{color:#f0d7a8}
+main{width:min(880px,calc(100% - 32px));margin:0 auto;padding:36px 0 60px}
+.kicker{letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:#d4b483}
+h1{font-family:Palatino,Georgia,serif;font-size:clamp(2rem,4vw,3.2rem);line-height:1.1}
+p{color:#c9d3dc;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+a.card{display:flex;flex-direction:column;justify-content:center;min-height:140px;padding:18px;border-radius:18px;background:#163044;color:#fff;text-decoration:none;border:1px solid #2a4a60}
+a.card b{font-size:1.3rem}
+a.card span{color:#d4b483;margin-top:6px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+</style>
+<!-- GoatCounter (BOLLA STUDIO): page /bolla-demo-marketing-pro/?p=<tag>; events under /bolla-demo-marketing-pro/...; ?internal=1 -> localStorage skipgc=t, nothing counted or loaded (?internal=0 resets) -->
+<script>
+(function(){
+ var BASE='/bolla-demo-marketing-pro';
+ var m=(location.search+location.hash).match(/[?&#]internal=([01])/);
+ var mo=(location.search+location.hash).match(/[?&#]interno=([01])/);
+ var bollaOff=false;
+ function bollaCookie(on){try{var secure="";try{if(location.protocol==="https:")secure="; Secure";}catch(e){}document.cookie=on?"bolla_internal=1; Path=/; Max-Age=34560000; SameSite=Lax"+secure:"bolla_internal=; Path=/; Max-Age=0; SameSite=Lax";}catch(e){}}
+ function bollaStore(on){try{if(on)localStorage.setItem("skipgc","t");else localStorage.removeItem("skipgc");}catch(e){}bollaCookie(on);}
+ try{var qh=location.search+location.hash;var ia=m?qh.lastIndexOf("internal="):-1;var io=mo?qh.lastIndexOf("interno="):-1;if(ia>=0||io>=0){var bollaOn=(io>ia?mo[1]:m[1])==="1";bollaOff=!bollaOn;bollaStore(bollaOn);}}catch(e){}
+ var internal=false;try{internal=localStorage.getItem("skipgc")==="t";}catch(e){}
+ try{if(!internal&&/(?:^|; )bolla_internal=1(?:;|$)/.test(document.cookie||"")){internal=true;try{localStorage.setItem("skipgc","t");}catch(e){}}else if(internal)bollaCookie(true);}catch(e){}
+ var bollaAudit="";try{var bollaPm=location.search.match(/[?&]p=([^&#]*)/)||location.search.match(/[?&]link_id=([^&#]*)/);if(bollaPm)bollaAudit=decodeURIComponent(bollaPm[1]).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60);}catch(e){}if(bollaAudit.indexOf("bmaudit-")===0){internal=true;if(!bollaOff)bollaStore(true);}
+ var sm=location.search.match(/[?&]p=([^&#]*)/);
+ var tag=sm?decodeURIComponent(sm[1]).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60):"";
+ var q=[]; window.bsTrack=function(sub,title){ if(internal) return;
+   var ep=BASE+sub+(tag?'?p='+tag:'');if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:ep,title:title||sub,event:true}); else q.push([ep,title||sub]); };
+ if(internal) return;
+ window.goatcounter={no_onload:true};
+ var s=document.createElement("script"); s.async=true; s.src="https://gc.zgo.at/count.js";
+ s.setAttribute("data-goatcounter","https://bollastudio.goatcounter.com/count");
+ s.onload=function(){ try{ window.goatcounter.count({path:BASE+'/'+(tag?'?p='+tag:''),title:'marketing-pro selector'});
+   q.forEach(function(e){window.goatcounter.count({path:e[0],title:e[1],event:true});}); q=[]; }catch(e){} };
+ document.head.appendChild(s);
+})();
+</script>
+</head>
+<body>
+<div class="banner">Demo interactiva de Bolla Studio — adaptamos esta solución a tu agencia. Demo interattiva di Bolla Studio. Interaktive Demo von Bolla Studio. <a href="https://bollastudio.com">bollastudio.com</a> · <a href="https://linkedin.com/in/marcelo-bolla-ai">LinkedIn</a></div>
+<main>
+  <div class="kicker">Marketing agency</div>
+  <h1>Elige el idioma del prospecto</h1>
+  <p>Enlaces directos para cold email. Cada demo responde por WhatsApp, genera posts y muestra el informe semanal en 20 segundos.</p>
+  <div class="grid">
+    <a class="card" href="it/" data-keep-query><b>Italiano</b><span>Studio Lumen · EUR</span></a>
+    <a class="card" href="es/" data-keep-query><b>Español</b><span>Agencia Brújula · EUR</span></a>
+    <a class="card" href="de/" data-keep-query><b>Deutsch (CH)</b><span>Atelier Nordlicht · CHF</span></a>
+  </div>
+</main>
+<script>
+document.querySelectorAll("[data-keep-query]").forEach(function(a){
+  try{var u=new URL(a.getAttribute("href"),location.href);a.href=u.pathname+location.search+location.hash;}catch(e){}
+});
+</script>
+</body></html>
