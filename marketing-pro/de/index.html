@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Marketing Demo · WhatsApp, Publishing und Reports · BOLLA STUDIO</title>
+<link rel="stylesheet" href="../assets/app.css">
+<!-- GoatCounter (BOLLA STUDIO): page /bolla-demo-marketing-pro/de/?p=<tag>; events under /bolla-demo-marketing-pro/de/...; ?internal=1 -> localStorage skipgc=t, nothing counted or loaded (?internal=0 resets) -->
+<script>
+(function(){
+ var BASE='/bolla-demo-marketing-pro/de';
+ var m=(location.search+location.hash).match(/[?&#]internal=([01])/);
+ var mo=(location.search+location.hash).match(/[?&#]interno=([01])/);
+ var bollaOff=false;
+ function bollaCookie(on){try{var secure="";try{if(location.protocol==="https:")secure="; Secure";}catch(e){}document.cookie=on?"bolla_internal=1; Path=/; Max-Age=34560000; SameSite=Lax"+secure:"bolla_internal=; Path=/; Max-Age=0; SameSite=Lax";}catch(e){}}
+ function bollaStore(on){try{if(on)localStorage.setItem("skipgc","t");else localStorage.removeItem("skipgc");}catch(e){}bollaCookie(on);}
+ try{var qh=location.search+location.hash;var ia=m?qh.lastIndexOf("internal="):-1;var io=mo?qh.lastIndexOf("interno="):-1;if(ia>=0||io>=0){var bollaOn=(io>ia?mo[1]:m[1])==="1";bollaOff=!bollaOn;bollaStore(bollaOn);}}catch(e){}
+ var internal=false;try{internal=localStorage.getItem("skipgc")==="t";}catch(e){}
+ try{if(!internal&&/(?:^|; )bolla_internal=1(?:;|$)/.test(document.cookie||"")){internal=true;try{localStorage.setItem("skipgc","t");}catch(e){}}else if(internal)bollaCookie(true);}catch(e){}
+ var bollaAudit="";try{var bollaPm=location.search.match(/[?&]p=([^&#]*)/)||location.search.match(/[?&]link_id=([^&#]*)/);if(bollaPm)bollaAudit=decodeURIComponent(bollaPm[1]).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60);}catch(e){}if(bollaAudit.indexOf("bmaudit-")===0){internal=true;if(!bollaOff)bollaStore(true);}
+ var sm=location.search.match(/[?&]p=([^&#]*)/);
+ var tag=sm?decodeURIComponent(sm[1]).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60):"";
+ var q=[]; window.bsTrack=function(sub,title){ if(internal) return;
+   var ep=BASE+sub+(tag?'?p='+tag:'');if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:ep,title:title||sub,event:true}); else q.push([ep,title||sub]); };
+ if(internal) return;
+ window.goatcounter={no_onload:true};
+ var s=document.createElement("script"); s.async=true; s.src="https://gc.zgo.at/count.js";
+ s.setAttribute("data-goatcounter","https://bollastudio.goatcounter.com/count");
+ s.onload=function(){ try{ window.goatcounter.count({path:BASE+'/'+(tag?'?p='+tag:''),title:'marketing-pro demo de'});
+   q.forEach(function(e){window.goatcounter.count({path:e[0],title:e[1],event:true});}); q=[]; }catch(e){} };
+ document.head.appendChild(s);
+})();
+</script>
+</head>
+<body>
+<div class="banner">Live-Demo von <a href="https://bollastudio.com">Bolla Studio</a> — fiktive Beispielagentur, 1:1 an Ihre Agentur anpassbar. <a href="https://linkedin.com/in/marcelo-bolla-ai">LinkedIn</a>.</div>
+<div class="wrap">
+  <nav class="nav"><div class="brand"><b>Atelier Nordlicht</b><span>Zürich · Beispielagentur</span></div><div class="langs"><a href="../de/" data-keep-query aria-current="page">DE</a><a href="../it/" data-keep-query >IT</a><a href="../es/" data-keep-query >ES</a></div></nav>
+  <section class="hero">
+    <img src="../assets/hero.webp" alt="" onerror="this.remove()">
+    <div class="copy">
+      <div class="kicker">Bolla Studio · Live-Demo</div>
+      <h1>In 20 Sekunden sehen, wie die Agentur nachts antwortet und publiziert.</h1>
+      <p>Fiktive Agentur, echter Ablauf: WhatsApp-Anfrage um 22:30, Posts für Instagram, LinkedIn und Facebook, danach der Wochenreport. Alles Simulation, nichts wird gesendet.</p>
+      <div class="cta-row"><a class="btn btn-coral" href="#assist">WhatsApp testen</a><a class="btn btn-ghost" href="#publish">Publishing testen</a><a class="btn btn-ghost" href="#report">Report ansehen</a></div>
+    </div>
+  </section>
+  <div class="quick"><div><b>1. WhatsApp öffnen</b>Fertige Anfrage antippen oder selbst schreiben. Antwort, Qualifikation und Lead-Notiz sofort.</div><div><b>2. Posts erzeugen</b>Kunde wählen, drei Kanäle prüfen, mit einem Klick freigeben. Der Wochenkalender füllt sich live.</div><div><b>3. Report umschalten</b>Gleicher Snapshot per WhatsApp oder E-Mail. Kennzahlen der Beispielkunden.</div></div>
+  <section class="section" id="assist">
+    <h2>24/7 WhatsApp-Assistent</h2><p class="lead">Tippen Sie eine typische Anfrage oder schreiben Sie selbst. Geschriebenes Beispiel, kein Live-Modell.</p>
+    <div class="assist">
+      <div class="phone">
+        <div class="phone-bar"><b>Atelier Nordlicht</b><span>22:30 · WhatsApp</span></div>
+        <div class="chat" id="chat"></div>
+        <div class="chips" id="chips"></div>
+        <div class="composer"><input id="chat-input" type="text" maxlength="240" placeholder="Nachricht schreiben" autocomplete="off"><button class="btn btn-coral" id="chat-send" type="button">Senden</button></div>
+      </div>
+      <div class="panel">
+        <h3>Lead und Zusammenfassung</h3>
+        <div class="leadcard" id="lead">Noch keine Anfrage. Tippen Sie eine Frage oder schreiben Sie eine Nachricht.</div>
+        <div class="qual">
+          <div><span>Absicht</span><b id="q-intent">—</b></div>
+          <div><span>Qualifikation</span><b id="q-score">—</b></div>
+          <div><span>Nächster Schritt</span><b id="q-next">—</b></div>
+          <div><span>Erfasst</span><b id="q-capture">—</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="publish">
+    <h2>Automatisches Social Publishing</h2><p class="lead">Kunde wählen, Posts erzeugen, Vorschau prüfen und freigeben. Nichts geht live.</p>
+    <div class="publish">
+      <div class="panel">
+        <label>Kunde / Kampagne</label>
+        <select id="client"></select>
+        <div class="chan-tabs">
+          <button class="on" data-channel="ig" type="button">Instagram</button>
+          <button data-channel="li" type="button">LinkedIn</button>
+          <button data-channel="fb" type="button">Facebook</button>
+        </div>
+        <div class="cta-row">
+          <button class="btn btn-indigo" id="generate" type="button">Posts erzeugen</button>
+          <button class="btn btn-line" id="schedule" type="button">Freigeben und planen</button>
+        </div>
+        <div class="okbox" id="schedOk"></div>
+        <h3 style="margin-top:18px">Wochenkalender</h3>
+        <div class="cal" id="calendar"></div>
+      </div>
+      <div class="panel">
+        <div class="preview">
+          <div class="ph"></div>
+          <div class="body"><div class="net" id="post-net">Instagram</div><p id="post-copy">Noch keine Posts. Wählen Sie einen Kunden und erzeugen Sie die Vorschau.</p></div>
+        </div>
+        <p class="note" style="margin-top:12px">Vorschau der drei Kanäle. Freigabe nur in der Demo.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="report">
+    <h2>Kundenreport und Onboarding-Snapshot</h2><p class="lead">Wöchentlicher Report, wie ihn der Kunde per WhatsApp oder E-Mail erhält.</p>
+    <div class="report">
+      <div class="panel">
+        <div class="report-tabs">
+          <button class="on" data-report="wa" type="button">WhatsApp</button>
+          <button data-report="email" type="button">E-Mail</button>
+        </div>
+        <label>Kunde / Kampagne</label>
+        <select id="report-client"></select>
+        <p class="note" id="r-client"></p>
+        <div class="kpis">
+          <div><span>Reichweite</span><b id="r-reach"></b></div>
+          <div><span>Leads</span><b id="r-leads"></b></div>
+          <div><span>Kosten / Lead</span><b id="r-cpl"></b></div>
+          <div><span>ROAS</span><b id="r-roas"></b></div>
+        </div>
+      </div>
+      <div class="panel"><div class="leadcard" id="r-body"></div></div>
+    </div>
+  </section>
+  <footer>Atelier Nordlicht ist eine fiktive Beispielagentur. Live-Demo von Bolla Studio, 1:1 anpassbar.<br><a href="https://bollastudio.com">bollastudio.com</a> · <a href="https://linkedin.com/in/marcelo-bolla-ai">linkedin.com/in/marcelo-bolla-ai</a></footer>
+</div>
+<script type="application/json" id="pack">{"currency":"CHF","locale":"de-CH","clients":[{"id":"dental","name":"Zahnzentrum Seeblick","sector":"Zahnmedizin · Meta Ads","posts":{"ig":"Neues Lächeln, klarer Plan.\nDiese Woche: unverbindliche Erstberatung am Zürichsee.\n#Zahnmedizin #Zürich","li":"Wie eine Praxis Anfragen nach 18:00 nicht mehr verliert: WhatsApp-Empfang, Voranschlag und Terminwunsch in einem Ablauf.","fb":"Offene Termine diese Woche für Kontrolle und Hygiene. Schreiben Sie uns, wir antworten auch abends."},"kpis":{"reach":"48 200","leads":36,"cpl":42,"roas":"3.4x"},"reportWa":"Wochenreport Seeblick\nReichweite 48 200 · 36 Leads · CPL CHF 42 · ROAS 3.4x\nTop: Reel Bleaching. Nächste Woche: zwei neue Creatives.","reportEmail":"Betreff: Wochenreport Seeblick\n\nGuten Tag\nReichweite 48 200, 36 Leads, CPL CHF 42, ROAS 3.4x.\nEmpfehlung: Budget auf das Bleaching-Reel halten und die Abend-Anfragen weiter über WhatsApp führen."},{"id":"auto","name":"Helvetia Motors","sector":"Garage · Social + Leads","posts":{"ig":"Macan S, bereit für die Probefahrt.\nSamstag zwei Slots frei.\n#Occasion #Zürich","li":"Occasionsverkauf mit klarer Rate: Anzahlung, Laufzeit und Eintausch in 30 Sekunden sichtbar.","fb":"Diese Woche: Probefahrt Macan und X3. Schreiben Sie uns den Wunschtermin."},"kpis":{"reach":"61 400","leads":22,"cpl":58,"roas":"4.1x"},"reportWa":"Wochenreport Helvetia Motors\nReichweite 61 400 · 22 Leads · CPL CHF 58 · ROAS 4.1x\nTop: Reel Macan. 7 Probefahrten angefragt.","reportEmail":"Betreff: Wochenreport Helvetia Motors\n\nReichweite 61 400, 22 Leads, 7 Probefahrten.\nNächste Woche: Stock-Posts für GLC und Model Y."},{"id":"hotel","name":"Hotel Seeburg","sector":"Hotellerie · Always-on","posts":{"ig":"Winterlicht über dem See.\nZwei Nächte, Spa inklusive.\n#Zürichsee","li":"Wie ein Hotel Weekend-Anfragen ohne Nachtportier bestätigt: Angebot, Verfügbarkeit, Anzahlung.","fb":"Wochenende am See: Spa-Paket und Late Check-out. Anfrage per WhatsApp."},"kpis":{"reach":"39 800","leads":41,"cpl":27,"roas":"5.0x"},"reportWa":"Wochenreport Seeburg\nReichweite 39 800 · 41 Leads · CPL CHF 27 · ROAS 5.0x\nTop: Spa-Reel. 12 Direktbuchungen aus Social.","reportEmail":"Betreff: Wochenreport Hotel Seeburg\n\n41 Anfragen, 12 Direktbuchungen.\nEmpfehlung: Weekend-Paket bis Sonntag verlängern."}],"days":["Mo","Di","Mi","Do","Fr","Sa","So"],"seed":[["IG Reel"],["LI Post"],[],["FB Post"],["IG Story"],[],[]],"t":{"htmlLang":"de-CH","brand":"Atelier Nordlicht","place":"Zürich · Beispielagentur","title":"Marketing Demo · WhatsApp, Publishing und Reports · BOLLA STUDIO","h1":"In 20 Sekunden sehen, wie die Agentur nachts antwortet und publiziert.","intro":"Fiktive Agentur, echter Ablauf: WhatsApp-Anfrage um 22:30, Posts für Instagram, LinkedIn und Facebook, danach der Wochenreport. Alles Simulation, nichts wird gesendet.","ctaChat":"WhatsApp testen","ctaPub":"Publishing testen","ctaRep":"Report ansehen","q1t":"1. WhatsApp öffnen","q1":"Fertige Anfrage antippen oder selbst schreiben. Antwort, Qualifikation und Lead-Notiz sofort.","q2t":"2. Posts erzeugen","q2":"Kunde wählen, drei Kanäle prüfen, mit einem Klick freigeben. Der Wochenkalender füllt sich live.","q3t":"3. Report umschalten","q3":"Gleicher Snapshot per WhatsApp oder E-Mail. Kennzahlen der Beispielkunden.","assist":"24/7 WhatsApp-Assistent","assistLead":"Tippen Sie eine typische Anfrage oder schreiben Sie selbst. Geschriebenes Beispiel, kein Live-Modell.","send":"Senden","placeholder":"Nachricht schreiben","leadTitle":"Lead und Zusammenfassung","leadEmpty":"Noch keine Anfrage. Tippen Sie eine Frage oder schreiben Sie eine Nachricht.","intent":"Absicht","score":"Qualifikation","next":"Nächster Schritt","capture":"Erfasst","publish":"Automatisches Social Publishing","publishLead":"Kunde wählen, Posts erzeugen, Vorschau prüfen und freigeben. Nichts geht live.","client":"Kunde / Kampagne","generate":"Posts erzeugen","schedule":"Freigeben und planen","previewEmpty":"Noch keine Posts. Wählen Sie einen Kunden und erzeugen Sie die Vorschau.","needGenerate":"Bitte zuerst die Posts erzeugen.","calendar":"Wochenkalender","report":"Kundenreport und Onboarding-Snapshot","reportLead":"Wöchentlicher Report, wie ihn der Kunde per WhatsApp oder E-Mail erhält.","wa":"WhatsApp","email":"E-Mail","reach":"Reichweite","leads":"Leads","cpl":"Kosten / Lead","roas":"ROAS","foot":"Atelier Nordlicht ist eine fiktive Beispielagentur. Live-Demo von Bolla Studio, 1:1 anpassbar.","hello":"Grüezi, hier ist der Beispiel-Assistent von Atelier Nordlicht. Es ist 22:30, ich bin erreichbar.","days":["Mo","Di","Mi","Do","Fr","Sa","So"],"channels":{"ig":"Instagram","li":"LinkedIn","fb":"Facebook"},"schedOk":"Demo-Plan: {channel} für {client} am {day}. Nichts publiziert, nichts gesendet."},"prompts":[{"id":"quote-night","q":"Guten Abend, es ist 22:30. Was kostet Meta Ads und Social Media für meine Praxis?","a":"Guten Abend. Für eine Praxis liegt das Beispielpaket Meta Ads + Social bei CHF 1 890 / Monat plus Media-Budget. Ich halte fest: Neukunde, Interesse Meta Ads, Abend-Anfrage. Soll ich die Offerte als Zusammenfassung bereitlegen?","lead":"Lead: Neukunde · Meta Ads + Social · 22:30 · Offerte offen","intent":"Preis / Neukunde","score":"Hoch · Budgetfrage","next":"Offerte vorbereiten","capture":"Kanal WhatsApp · Zeit 22:30 · Thema Meta Ads"},{"id":"kpi","q":"Können Sie mir das KPI-Update vom Monat schicken?","a":"Gerne. Beispiel Seeblick: Reichweite 48 200, 36 Leads, CPL CHF 42, ROAS 3.4x. Der volle Report geht in der Demo als WhatsApp- oder E-Mail-Snapshot. Nichts wird wirklich gesendet.","lead":"Lead: Bestandskunde · KPI-Update Monat · Report angefragt","intent":"Reporting","score":"Bestand · Service","next":"Wochenreport zeigen","capture":"Kunde Bestand · Wunsch KPI-Monat"},{"id":"urgent","q":"Bitte die Kampagne heute noch pausieren, das Budget ist falsch.","a":"Verstanden, ich markiere das als dringend. In der Demo pausiere ich die Beispielkampagne und notiere: Budgetkorrektur, heute. Im Betrieb geht der Alarm sofort an Ihr Team.","lead":"Lead: dringend · Kampagne pausieren · Budgetkorrektur","intent":"Kampagnenwechsel","score":"Dringend","next":"Team alarmieren","capture":"Priorität hoch · Pause + Budget"}],"replies":{"quote":{"id":"typed-quote","a":"Danke. Für Meta Ads und Social liegt die Beispielspanne bei CHF 1 890 / Monat plus Media. Ich habe die Anfrage als Neukunde mit Preisinteresse erfasst.","lead":"Lead: freie Nachricht · Preis / Meta Ads · Offerte offen","intent":"Preis / Neukunde","score":"Hoch · Budgetfrage","next":"Offerte vorbereiten","capture":"Freitext erfasst · Thema Offerte"},"kpi":{"id":"typed-kpi","a":"Hier das Beispiel-KPI: Reichweite, Leads, CPL und ROAS stehen im Report unten. Ich habe die Anfrage als Bestandskunde notiert.","lead":"Lead: freie Nachricht · KPI / Report","intent":"Reporting","score":"Bestand · Service","next":"Wochenreport zeigen","capture":"Freitext erfasst · Thema KPI"},"urgent":{"id":"typed-urgent","a":"Als dringend markiert. Kampagnenpause und Budgetkorrektur sind in der Zusammenfassung. Im Betrieb ginge der Alarm sofort raus.","lead":"Lead: freie Nachricht · dringende Kampagnenänderung","intent":"Kampagnenwechsel","score":"Dringend","next":"Team alarmieren","capture":"Freitext erfasst · Priorität hoch"},"fallback":{"id":"typed-fallback","a":"Danke, ich habe die Nachricht erfasst. In der Demo qualifiziere ich grob und lege eine Zusammenfassung bereit. Tippen Sie eine der drei typischen Anfragen für den vollen Ablauf.","lead":"Lead: freie Nachricht · noch unklar · Rückfrage offen","intent":"Allgemein","score":"Mittel · klären","next":"Thema nachfragen","capture":"Freitext erfasst · Thema offen"}}}</script>
+<script src="../assets/app.js"></script>
+<script>
+document.querySelectorAll("[data-keep-query]").forEach(function(a){
+  try{var u=new URL(a.getAttribute("href"),location.href);a.href=u.pathname+location.search+location.hash;}catch(e){}
+});
+</script>
+</body></html>

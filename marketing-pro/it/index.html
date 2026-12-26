@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Demo agenzia marketing · WhatsApp, publishing e report · BOLLA STUDIO</title>
+<link rel="stylesheet" href="../assets/app.css">
+<!-- GoatCounter (BOLLA STUDIO): page /bolla-demo-marketing-pro/it/?p=<tag>; events under /bolla-demo-marketing-pro/it/...; ?internal=1 -> localStorage skipgc=t, nothing counted or loaded (?internal=0 resets) -->
+<script>
+(function(){
+ var BASE='/bolla-demo-marketing-pro/it';
+ var m=(location.search+location.hash).match(/[?&#]internal=([01])/);
+ var mo=(location.search+location.hash).match(/[?&#]interno=([01])/);
+ var bollaOff=false;
+ function bollaCookie(on){try{var secure="";try{if(location.protocol==="https:")secure="; Secure";}catch(e){}document.cookie=on?"bolla_internal=1; Path=/; Max-Age=34560000; SameSite=Lax"+secure:"bolla_internal=; Path=/; Max-Age=0; SameSite=Lax";}catch(e){}}
+ function bollaStore(on){try{if(on)localStorage.setItem("skipgc","t");else localStorage.removeItem("skipgc");}catch(e){}bollaCookie(on);}
+ try{var qh=location.search+location.hash;var ia=m?qh.lastIndexOf("internal="):-1;var io=mo?qh.lastIndexOf("interno="):-1;if(ia>=0||io>=0){var bollaOn=(io>ia?mo[1]:m[1])==="1";bollaOff=!bollaOn;bollaStore(bollaOn);}}catch(e){}
+ var internal=false;try{internal=localStorage.getItem("skipgc")==="t";}catch(e){}
+ try{if(!internal&&/(?:^|; )bolla_internal=1(?:;|$)/.test(document.cookie||"")){internal=true;try{localStorage.setItem("skipgc","t");}catch(e){}}else if(internal)bollaCookie(true);}catch(e){}
+ var bollaAudit="";try{var bollaPm=location.search.match(/[?&]p=([^&#]*)/)||location.search.match(/[?&]link_id=([^&#]*)/);if(bollaPm)bollaAudit=decodeURIComponent(bollaPm[1]).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60);}catch(e){}if(bollaAudit.indexOf("bmaudit-")===0){internal=true;if(!bollaOff)bollaStore(true);}
+ var sm=location.search.match(/[?&]p=([^&#]*)/);
+ var tag=sm?decodeURIComponent(sm[1]).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60):"";
+ var q=[]; window.bsTrack=function(sub,title){ if(internal) return;
+   var ep=BASE+sub+(tag?'?p='+tag:'');if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:ep,title:title||sub,event:true}); else q.push([ep,title||sub]); };
+ if(internal) return;
+ window.goatcounter={no_onload:true};
+ var s=document.createElement("script"); s.async=true; s.src="https://gc.zgo.at/count.js";
+ s.setAttribute("data-goatcounter","https://bollastudio.goatcounter.com/count");
+ s.onload=function(){ try{ window.goatcounter.count({path:BASE+'/'+(tag?'?p='+tag:''),title:'marketing-pro demo it'});
+   q.forEach(function(e){window.goatcounter.count({path:e[0],title:e[1],event:true});}); q=[]; }catch(e){} };
+ document.head.appendChild(s);
+})();
+</script>
+</head>
+<body>
+<div class="banner">Demo live di <a href="https://bollastudio.com">Bolla Studio</a> — agenzia di esempio fittizia, adattabile 1:1 alla tua agenzia. <a href="https://linkedin.com/in/marcelo-bolla-ai">LinkedIn</a>.</div>
+<div class="wrap">
+  <nav class="nav"><div class="brand"><b>Studio Lumen</b><span>Milano · agenzia di esempio</span></div><div class="langs"><a href="../de/" data-keep-query >DE</a><a href="../it/" data-keep-query aria-current="page">IT</a><a href="../es/" data-keep-query >ES</a></div></nav>
+  <section class="hero">
+    <img src="../assets/hero.webp" alt="" onerror="this.remove()">
+    <div class="copy">
+      <div class="kicker">Bolla Studio · Demo live</div>
+      <h1>In 20 secondi vedi come l’agenzia risponde di notte e pubblica.</h1>
+      <p>Agenzia fittizia, flusso reale: richiesta WhatsApp alle 22:30, post per Instagram, LinkedIn e Facebook, poi il report settimanale. Tutto simulato, non si invia nulla.</p>
+      <div class="cta-row"><a class="btn btn-coral" href="#assist">Prova WhatsApp</a><a class="btn btn-ghost" href="#publish">Prova il publishing</a><a class="btn btn-ghost" href="#report">Vedi il report</a></div>
+    </div>
+  </section>
+  <div class="quick"><div><b>1. Apri WhatsApp</b>Tocca una richiesta pronta o scrivi tu. Risposta, qualifica e nota lead subito.</div><div><b>2. Genera i post</b>Scegli il cliente, controlla tre canali, approva con un clic. Il calendario si aggiorna live.</div><div><b>3. Cambia report</b>Stesso snapshot via WhatsApp o email. Numeri dei clienti di esempio.</div></div>
+  <section class="section" id="assist">
+    <h2>Assistente WhatsApp 24/7</h2><p class="lead">Tocca una richiesta tipica o scrivi tu. Esempio scritto, non un modello live.</p>
+    <div class="assist">
+      <div class="phone">
+        <div class="phone-bar"><b>Studio Lumen</b><span>22:30 · WhatsApp</span></div>
+        <div class="chat" id="chat"></div>
+        <div class="chips" id="chips"></div>
+        <div class="composer"><input id="chat-input" type="text" maxlength="240" placeholder="Scrivi un messaggio" autocomplete="off"><button class="btn btn-coral" id="chat-send" type="button">Invia</button></div>
+      </div>
+      <div class="panel">
+        <h3>Lead e riepilogo</h3>
+        <div class="leadcard" id="lead">Nessuna richiesta. Tocca una domanda o scrivi un messaggio.</div>
+        <div class="qual">
+          <div><span>Intento</span><b id="q-intent">—</b></div>
+          <div><span>Qualifica</span><b id="q-score">—</b></div>
+          <div><span>Prossimo passo</span><b id="q-next">—</b></div>
+          <div><span>Salvato</span><b id="q-capture">—</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="publish">
+    <h2>Publishing social automatico</h2><p class="lead">Scegli il cliente, genera i post, controlla l’anteprima e approva. Nulla va online.</p>
+    <div class="publish">
+      <div class="panel">
+        <label>Cliente / campagna</label>
+        <select id="client"></select>
+        <div class="chan-tabs">
+          <button class="on" data-channel="ig" type="button">Instagram</button>
+          <button data-channel="li" type="button">LinkedIn</button>
+          <button data-channel="fb" type="button">Facebook</button>
+        </div>
+        <div class="cta-row">
+          <button class="btn btn-indigo" id="generate" type="button">Genera i post</button>
+          <button class="btn btn-line" id="schedule" type="button">Approva e pianifica</button>
+        </div>
+        <div class="okbox" id="schedOk"></div>
+        <h3 style="margin-top:18px">Calendario settimanale</h3>
+        <div class="cal" id="calendar"></div>
+      </div>
+      <div class="panel">
+        <div class="preview">
+          <div class="ph"></div>
+          <div class="body"><div class="net" id="post-net">Instagram</div><p id="post-copy">Nessun post. Scegli un cliente e genera l’anteprima.</p></div>
+        </div>
+        <p class="note" style="margin-top:12px">Anteprima dei tre canali. Approvazione solo in demo.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="report">
+    <h2>Report cliente e snapshot di onboarding</h2><p class="lead">Report settimanale, come lo riceve il cliente su WhatsApp o email.</p>
+    <div class="report">
+      <div class="panel">
+        <div class="report-tabs">
+          <button class="on" data-report="wa" type="button">WhatsApp</button>
+          <button data-report="email" type="button">Email</button>
+        </div>
+        <label>Cliente / campagna</label>
+        <select id="report-client"></select>
+        <p class="note" id="r-client"></p>
+        <div class="kpis">
+          <div><span>Copertura</span><b id="r-reach"></b></div>
+          <div><span>Lead</span><b id="r-leads"></b></div>
+          <div><span>Costo / lead</span><b id="r-cpl"></b></div>
+          <div><span>ROAS</span><b id="r-roas"></b></div>
+        </div>
+      </div>
+      <div class="panel"><div class="leadcard" id="r-body"></div></div>
+    </div>
+  </section>
+  <footer>Studio Lumen è un’agenzia fittizia di esempio. Demo live di Bolla Studio, adattabile 1:1.<br><a href="https://bollastudio.com">bollastudio.com</a> · <a href="https://linkedin.com/in/marcelo-bolla-ai">linkedin.com/in/marcelo-bolla-ai</a></footer>
+</div>
+<script type="application/json" id="pack">{"currency":"EUR","locale":"it-IT","clients":[{"id":"dental","name":"Studio Dentistico Aurelia","sector":"Odontoiatria · Meta Ads","posts":{"ig":"Sorriso nuovo, piano chiaro.\nQuesta settimana: prima visita orientativa.\n#dentista #Milano","li":"Come uno studio non perde più le richieste dopo le 18:00: WhatsApp, preventivo e agenda nello stesso flusso.","fb":"Posti liberi questa settimana per igiene e controllo. Scriveteci, rispondiamo anche la sera."},"kpis":{"reach":"52 100","leads":33,"cpl":28,"roas":"3.6x"},"reportWa":"Report settimanale Aurelia\nCopertura 52 100 · 33 lead · CPL 28 € · ROAS 3.6x\nTop: reel sbiancamento. Prossima settimana: due creative nuove.","reportEmail":"Oggetto: report settimanale Aurelia\n\nCopertura 52 100, 33 lead, CPL 28 €, ROAS 3.6x.\nConsiglio: tenere il budget sul reel e le richieste serali su WhatsApp."},{"id":"auto","name":"Autocentro Bellavista","sector":"Concessionaria · social + lead","posts":{"ig":"Macan S, pronta per la prova.\nSabato due slot liberi.\n#usato #Milano","li":"Vendita usato con rata chiara: anticipo, durata e permuta visibili in 30 secondi.","fb":"Questa settimana: prova Macan e X3. Scriveteci l’orario che preferite."},"kpis":{"reach":"58 900","leads":19,"cpl":41,"roas":"3.9x"},"reportWa":"Report settimanale Bellavista\nCopertura 58 900 · 19 lead · CPL 41 € · ROAS 3.9x\nTop: reel Macan. 6 prove richieste.","reportEmail":"Oggetto: report settimanale Bellavista\n\n19 lead e 6 prove su strada.\nProssima settimana: post stock per GLC e Model Y."},{"id":"hotel","name":"Hotel Bellagio","sector":"Hospitality · always-on","posts":{"ig":"Luce d’inverno sul lago.\nDue notti, spa inclusa.\n#Como","li":"Come un hotel conferma il weekend senza portiere di notte: offerta, disponibilità, acconto.","fb":"Weekend sul lago: pacchetto spa e late check-out. Richiesta via WhatsApp."},"kpis":{"reach":"44 300","leads":38,"cpl":19,"roas":"4.8x"},"reportWa":"Report settimanale Bellagio\nCopertura 44 300 · 38 lead · CPL 19 € · ROAS 4.8x\nTop: reel spa. 11 prenotazioni dirette dai social.","reportEmail":"Oggetto: report settimanale Hotel Bellagio\n\n38 richieste, 11 prenotazioni dirette.\nConsiglio: allungare il pacchetto weekend fino a domenica."}],"days":["Lun","Mar","Mer","Gio","Ven","Sab","Dom"],"seed":[["IG Reel"],["LI Post"],[],["FB Post"],["IG Story"],[],[]],"t":{"htmlLang":"it","brand":"Studio Lumen","place":"Milano · agenzia di esempio","title":"Demo agenzia marketing · WhatsApp, publishing e report · BOLLA STUDIO","h1":"In 20 secondi vedi come l’agenzia risponde di notte e pubblica.","intro":"Agenzia fittizia, flusso reale: richiesta WhatsApp alle 22:30, post per Instagram, LinkedIn e Facebook, poi il report settimanale. Tutto simulato, non si invia nulla.","ctaChat":"Prova WhatsApp","ctaPub":"Prova il publishing","ctaRep":"Vedi il report","q1t":"1. Apri WhatsApp","q1":"Tocca una richiesta pronta o scrivi tu. Risposta, qualifica e nota lead subito.","q2t":"2. Genera i post","q2":"Scegli il cliente, controlla tre canali, approva con un clic. Il calendario si aggiorna live.","q3t":"3. Cambia report","q3":"Stesso snapshot via WhatsApp o email. Numeri dei clienti di esempio.","assist":"Assistente WhatsApp 24/7","assistLead":"Tocca una richiesta tipica o scrivi tu. Esempio scritto, non un modello live.","send":"Invia","placeholder":"Scrivi un messaggio","leadTitle":"Lead e riepilogo","leadEmpty":"Nessuna richiesta. Tocca una domanda o scrivi un messaggio.","intent":"Intento","score":"Qualifica","next":"Prossimo passo","capture":"Salvato","publish":"Publishing social automatico","publishLead":"Scegli il cliente, genera i post, controlla l’anteprima e approva. Nulla va online.","client":"Cliente / campagna","generate":"Genera i post","schedule":"Approva e pianifica","previewEmpty":"Nessun post. Scegli un cliente e genera l’anteprima.","needGenerate":"Prima genera i post.","calendar":"Calendario settimanale","report":"Report cliente e snapshot di onboarding","reportLead":"Report settimanale, come lo riceve il cliente su WhatsApp o email.","wa":"WhatsApp","email":"Email","reach":"Copertura","leads":"Lead","cpl":"Costo / lead","roas":"ROAS","foot":"Studio Lumen è un’agenzia fittizia di esempio. Demo live di Bolla Studio, adattabile 1:1.","hello":"Buongiorno, sono l’assistente di esempio di Studio Lumen. Sono le 22:30 e sono attivo.","days":["Lun","Mar","Mer","Gio","Ven","Sab","Dom"],"channels":{"ig":"Instagram","li":"LinkedIn","fb":"Facebook"},"schedOk":"Piano demo: {channel} per {client} · {day}. Nulla è pubblicato."},"prompts":[{"id":"quote-night","q":"Buonasera, sono le 22:30. Quanto costa Meta Ads e social per il mio studio?","a":"Buonasera. Per uno studio il pacchetto di esempio Meta Ads + social è 1 490 € / mese più budget media. Segno: nuovo cliente, interesse Meta Ads, richiesta serale. Preparo il riepilogo del preventivo?","lead":"Lead: nuovo cliente · Meta Ads + social · 22:30 · preventivo aperto","intent":"Prezzo / nuovo cliente","score":"Alto · domanda budget","next":"Preparare preventivo","capture":"Canale WhatsApp · ora 22:30 · tema Meta Ads"},{"id":"kpi","q":"Mi mandate l’aggiornamento KPI del mese?","a":"Certo. Esempio Aurelia: copertura 52 100, 33 lead, CPL 28 €, ROAS 3.6x. In demo il report completo è uno snapshot WhatsApp o email. Non si invia nulla.","lead":"Lead: cliente attivo · aggiornamento KPI mese · report richiesto","intent":"Reporting","score":"Cliente · servizio","next":"Mostrare report","capture":"Cliente attivo · richiesta KPI mese"},{"id":"urgent","q":"Mettete in pausa la campagna oggi, il budget è sbagliato.","a":"Ricevuto, segno come urgente. In demo metto in pausa la campagna di esempio e annoto: correzione budget, oggi. In produzione l’alert arriva subito al team.","lead":"Lead: urgente · pausa campagna · correzione budget","intent":"Cambio campagna","score":"Urgente","next":"Allertare il team","capture":"Priorità alta · pausa + budget"}],"replies":{"quote":{"id":"typed-quote","a":"Grazie. Per Meta Ads e social la fascia di esempio è 1 490 € / mese più media. Ho salvato la richiesta come nuovo cliente con interesse di prezzo.","lead":"Lead: messaggio libero · prezzo / Meta Ads · preventivo aperto","intent":"Prezzo / nuovo cliente","score":"Alto · domanda budget","next":"Preparare preventivo","capture":"Testo libero salvato · tema preventivo"},"kpi":{"id":"typed-kpi","a":"Ecco il KPI di esempio: copertura, lead, CPL e ROAS sono nel report sotto. Ho segnato la richiesta come cliente attivo.","lead":"Lead: messaggio libero · KPI / report","intent":"Reporting","score":"Cliente · servizio","next":"Mostrare report","capture":"Testo libero salvato · tema KPI"},"urgent":{"id":"typed-urgent","a":"Segnato come urgente. Pausa campagna e correzione budget sono nel riepilogo. In produzione l’alert partirebbe subito.","lead":"Lead: messaggio libero · cambio campagna urgente","intent":"Cambio campagna","score":"Urgente","next":"Allertare il team","capture":"Testo libero salvato · priorità alta"},"fallback":{"id":"typed-fallback","a":"Grazie, ho salvato il messaggio. In demo qualifico in modo semplice e lascio un riepilogo. Tocca una delle tre richieste tipiche per il flusso completo.","lead":"Lead: messaggio libero · ancora aperto · da chiarire","intent":"Generale","score":"Medio · da chiarire","next":"Chiedere il tema","capture":"Testo libero salvato · tema aperto"}}}</script>
+<script src="../assets/app.js"></script>
+<script>
+document.querySelectorAll("[data-keep-query]").forEach(function(a){
+  try{var u=new URL(a.getAttribute("href"),location.href);a.href=u.pathname+location.search+location.hash;}catch(e){}
+});
+</script>
+</body></html>
