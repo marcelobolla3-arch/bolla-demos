@@ -50,4 +50,4 @@ document.querySelectorAll('#slots button').forEach(function(b){b.onclick=functio
 document.getElementById('cta').onclick=function(){document.getElementById('ok').style.display='block';window.bsTrack&&bsTrack('/confirm','Conferma demo')};
 function play(){var m=document.querySelectorAll('.m');m.forEach(function(x){x.classList.remove('show')});m.forEach(function(x,i){setTimeout(function(){x.classList.add('show')},600+i*1300)})}
 document.getElementById('replay').onclick=function(){play();window.bsTrack&&bsTrack('/chat','Rivedi chat')};play();
-</script></body></html>
+</script><script src="/bolla-analytics.js" defer></script></body></html>

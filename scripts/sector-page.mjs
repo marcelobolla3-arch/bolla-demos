@@ -348,6 +348,6 @@ document.querySelectorAll("[data-keep-query]").forEach(function(a){
 <script id="sector-demo">
 ${CLIENT}
 </script>
-</body></html>
+<script src="/bolla-analytics.js" defer></script></body></html>
 `;
 }

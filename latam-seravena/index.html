@@ -51,4 +51,4 @@ function play(){var m=document.querySelectorAll('#chat .m');m.forEach(function(x
 play();document.getElementById('replay').onclick=function(){play();bsTrack('/chat','Chat replay')};
 var sl=document.getElementById('slots');if(sl){['Lun 10:00','Lun 17:30','Mar 9:30','Mié 12:00','Jue 18:00','Vie 10:30'].forEach(function(t){var b=document.createElement('button');b.textContent=t;b.onclick=function(){sl.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on')};sl.appendChild(b)})}
 function book(){var o=document.getElementById('opt').value;document.getElementById('res').innerHTML='✅ Solicitud de ejemplo registrada: <b>'+o+'</b>. En el sistema real se confirma al momento y se envía por WhatsApp/email.';bsTrack('/book','Demo reserva')}
-</script></body></html>
+</script><script src="/bolla-analytics.js" defer></script></body></html>

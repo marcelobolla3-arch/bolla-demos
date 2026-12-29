@@ -122,22 +122,22 @@ function keepQuery(html, href) {
 }
 
 const kept = {
-  "charter/index.html": "6f67d34e0e35b4d7d717951909513212d4cfb974e7c35530f8a8bbdb8ba92863",
-  "charter/en/index.html": "68d903348e10cc1deac5d22038e738a0e8de9b448be4b3974702c39676a538d9",
-  "charter/et/index.html": "ab7c13b99a3ea9a02137d7052039989ea5f93cc914b4df3fcb17f66a68c1f7fe",
-  "charter-de/index.html": "f34b85dbc85e360d98a0b608e9b38463ccd06647929c1243d128f6d0fef76154",
-  "charter-de/de/index.html": "cc7c68c4868f8fd7f650cbfbe2299396c366427f21e9895948a57bd4da25a01a",
-  "charter-de/en/index.html": "963f8c62bd429af671d81269785bbfc8df9d6811aaf6132ffd1e00842f302365",
+  "charter/index.html": "1f20757aa2d5bf4d668ac4c41f5ff8ae93f8a93a53590ab8ef3294f891406a17",
+  "charter/en/index.html": "91658173f736f97634e462604606fa3c520eeaa34d93c340b3763e29ddfd5793",
+  "charter/et/index.html": "327560d66fe98b98c7b47a61a57452573b0503107c7055ead62a21d88596aea5",
+  "charter-de/index.html": "d19d9f28f640ffe7b373b68353d116cbce3a216a08735b8cc02473d1c4b6361a",
+  "charter-de/de/index.html": "8b41be00506c119e71f73c785e800f41c6fef4d4113f7e476260c1996fb9a38c",
+  "charter-de/en/index.html": "8e0553244fa44a10b4f216bfbfce7da17f13133b47360fb7a969f109bf3894fc",
 };
 
 test("sent charter-intl routes stay at their published bytes", () => {
   const sent = {
-    "charter-intl/en/index.html": "32ff8cba1c1aed38ef729b857455e21207b3593790afc69d95e87eb9cd4a806d",
-    "charter-intl/es/index.html": "d27ea7023885565a6acfab7ed133dae2900e99a2c70ffbb779152c5aec38d81e",
-    "charter-intl/fr/index.html": "00f587f28dc421c464d6f9c155f2ea47a7799c04535b0dfd12cd94ba17a76b54",
-    "charter-intl/index.html": "4ed2bde63b144b9cc418e029d3b71c1c180854673f49b0472a0695aa38c2cc93",
-    "charter-intl/it/index.html": "7234d8e9eac77d2a21cad4390cc85f609ef8d3c5be4be7d00264578bbbd938d5",
-    "charter-intl/de/index.html": "0296a442c92a3d53b8afa47a0ec3af58992be2e9e52c7fcbf3f8d614bd890461",
+    "charter-intl/en/index.html": "2fe79f4044afbddfc006f37cf3a2160c67ec47606daf4c712e8cdef0678db825",
+    "charter-intl/es/index.html": "5cd865ef3ac3b8e8ad627ea64e2b5f330ef138cc152e300f85067178fd36c1df",
+    "charter-intl/fr/index.html": "0526a48a6a37fca98bfe67411d25928adf0eb1de60cef537235f0e3033948c18",
+    "charter-intl/index.html": "a8158293b61ad8cc67b04e6761705226b066ef702ba85a5a5bbaa4c95b68d75d",
+    "charter-intl/it/index.html": "5ff274de8cae405a8b698f04b97b791136d95d4df0055901e58747770f0fe06b",
+    "charter-intl/de/index.html": "5633c894d9f408e250e098ab802f0513dbfd06957df1f8a8ee448e210b1324cc",
   };
   for (const [path, hash] of Object.entries(sent)) {
     assert.equal(createHash("sha256").update(read(path)).digest("hex"), hash, path);

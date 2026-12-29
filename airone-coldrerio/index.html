@@ -122,4 +122,4 @@ el.setAttribute("text-contents",JSON.stringify({main_label:"Assistente vocale",s
 document.body.appendChild(el);var s=document.createElement("script");s.src="https://unpkg.com/@elevenlabs/convai-widget-embed";s.async=true;document.body.appendChild(s);
 document.addEventListener("elevenlabs-convai:call",function(){if(window.bsTrack)window.bsTrack("/voce-start","Voce avviata")},true);
 document.getElementById("voiceBtn").addEventListener("click",function(ev){ev.preventDefault();try{var w=document.querySelector("elevenlabs-convai");var r=w&&w.shadowRoot;var b=r&&(r.querySelector('button[aria-label*="conversazione" i]')||r.querySelector("button"));if(b)b.click();else w.scrollIntoView();}catch(x){}});})();</script>
-</body></html>
+<script src="/bolla-analytics.js" defer></script></body></html>

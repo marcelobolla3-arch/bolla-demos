@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>BOLLA · Visitas de demos</title>
+  <link rel="stylesheet" href="/dashboard.css">
+</head>
+<body>
+  <main id="login" class="login">
+    <h1>Visitas de demos</h1>
+    <p>Panel privado de BOLLA Studio. Hora de Roma.</p>
+    <form id="login-form">
+      <label>Contraseña <input id="password" type="password" autocomplete="current-password" required></label>
+      <button type="submit">Entrar</button>
+      <p id="login-error" class="error" hidden>Contraseña incorrecta.</p>
+    </form>
+  </main>
+
+  <div id="app" hidden>
+    <header>
+      <div>
+        <h1>Visitas de demos</h1>
+        <p>Quién abrió cada demo y desde dónde. GoatCounter sigue como respaldo.</p>
+      </div>
+      <button id="logout" type="button">Salir</button>
+    </header>
+
+    <section class="filters">
+      <label>Desde <input id="since" type="date"></label>
+      <label>Demo <input id="demo" type="search" placeholder="inmobiliaria"></label>
+      <label>Prospecto <input id="prospect" type="search" placeholder="test-agent"></label>
+      <label class="check"><input id="show-internal" type="checkbox"> Mostrar internas</label>
+      <label class="check"><input id="show-bots" type="checkbox"> Mostrar bots</label>
+      <button id="refresh" type="button">Actualizar</button>
+    </section>
+
+    <nav class="tabs">
+      <button type="button" data-tab="live" class="on">En vivo</button>
+      <button type="button" data-tab="prospect">Por prospecto</button>
+      <button type="button" data-tab="demo">Por demo</button>
+    </nav>
+
+    <section id="tab-live">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Hora (Roma)</th>
+              <th>Prospecto</th>
+              <th>Demo</th>
+              <th>Lugar</th>
+              <th>Dispositivo</th>
+              <th>Origen</th>
+              <th>Duración</th>
+              <th>Clics</th>
+            </tr>
+          </thead>
+          <tbody id="live-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-prospect" hidden>
+      <div id="prospect-list" class="cards"></div>
+    </section>
+
+    <section id="tab-demo" hidden>
+      <div id="demo-list" class="cards"></div>
+    </section>
+  </div>
+  <script src="/dashboard.js"></script>
+</body>
+</html>

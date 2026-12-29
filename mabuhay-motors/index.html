@@ -71,4 +71,4 @@ function play(k,track){box.innerHTML='';S[k].forEach(add);if(track)bsTrack('/sce
 document.querySelectorAll('.sc').forEach(function(b){b.addEventListener('click',function(){play(b.dataset.s,1)})});
 document.querySelectorAll('#nav button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('#nav button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('on')});document.getElementById('t-'+b.dataset.t).classList.add('on');bsTrack('/tab/'+b.dataset.t,'Tab '+b.dataset.t)})});
 play('stock');
-</script></body></html>
+</script><script src="/bolla-analytics.js" defer></script></body></html>

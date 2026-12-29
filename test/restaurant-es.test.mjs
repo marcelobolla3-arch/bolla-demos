@@ -68,10 +68,10 @@ test("the Spanish restaurant example is neutral and has no prices", () => {
 
 test("sent restaurant routes stay byte-identical to main", () => {
   const sent = {
-    "restaurant/index.html": "c4200135abcdc70e5a5d44849c5a93271c7f84d295fc05be8f1819fb4aad9366",
-    "restaurant/en/index.html": "c9a541868fc1784a11647149d01431ffa4216aa9fb2e1e718752aab191db546d",
-    "restaurant/et/index.html": "e1786344146cfa27951d663ed645f994516d92afdb2f193b07afe01b3d70a6ba",
-    "restaurant/ru/index.html": "47f8ae36c7733e19de805e257aa32925b8381a06056508e77be78fe087f79183",
+    "restaurant/index.html": "96f0881731f6bc57510e8c632909a2c6ec3fe866fb0146ea394d7475f5f11308",
+    "restaurant/en/index.html": "930172467e4c7f0a0f3dd6dcf0a900eaa589624e561b768233a0f0eb30a13966",
+    "restaurant/et/index.html": "9341a273c4313ad1114aba11e1427406c2d5b9d06c8e0ffdf627867dc46db481",
+    "restaurant/ru/index.html": "d56b14cc6c3f66ba98a4e924c00cad3e7475c142015e51e431187ee5aafea789",
   };
   for (const [path, hash] of Object.entries(sent)) {
     const file = readFileSync(new URL(`../${path}`, import.meta.url));

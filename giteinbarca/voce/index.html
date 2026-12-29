@@ -136,4 +136,4 @@ var qs=new URLSearchParams(location.search).get("lang");if(/^(it|en|de|fr|es)$/.
 el.setAttribute("text-contents",JSON.stringify({main_label:"Assistente vocale",start_call:"Inizia la conversazione",new_call:"Nuova conversazione",end_call:"Termina",listening_status:"In ascolto",speaking_status:"Parla per interrompere",connecting_status:"Connessione",accept_terms:"Accetta",dismiss_terms:"Annulla"}));
 document.body.appendChild(el);var s=document.createElement("script");s.src="https://unpkg.com/@elevenlabs/convai-widget-embed";s.async=true;document.body.appendChild(s);
 document.addEventListener("elevenlabs-convai:call",function(){if(window.bsTrack)window.bsTrack("/voce-start","Voce avviata")},true);})();
-</script></body></html>
+</script><script src="/bolla-analytics.js" defer></script></body></html>

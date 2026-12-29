@@ -145,4 +145,4 @@ document.getElementById('sendloc').addEventListener('click',async function(){
  document.getElementById('cdata').innerHTML='Stop 12 \u00b7 <b>Anna R.</b> \u00b7 PKG-48213<br>Exact point: <b>'+p+'</b> \u00b7 <a href="https://www.openstreetmap.org/?mlat='+lat.toFixed(5)+'&mlon='+lng.toFixed(5)+'#map=18/'+lat.toFixed(5)+'/'+lng.toFixed(5)+'" target="_blank" rel="noopener">open map</a>';
  await wait(900);tl('s5');var d=document.getElementById('deliver');d.disabled=false;
  d.onclick=async function(){d.disabled=true;BS.t('/step/delivered','Delivered');tl('s6');await wait(500);add('\ud83d\udce6 Delivered! Thank you, Anna.','b');opts.innerHTML='';var r=document.createElement('button');r.textContent='\u21BA Run the simulation again';r.onclick=reset;opts.appendChild(r)}});
-</script></body></html>
+</script><script src="/bolla-analytics.js" defer></script></body></html>

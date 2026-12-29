@@ -219,8 +219,8 @@ test("static /nautica/es/ and /nautica/fr/ stay sealed and match each other exce
     .replace(/<html lang="[a-z]{2}">/, '<html lang="*">')
     .replace(/<title>[^<]*<\/title>/, "<title>*</title>");
   const sealed = {
-    "nautica/es/index.html": "5d1e1c39c08985f48341efa332fe97fcd9d144694c0e24dd807dc2753a0398f5",
-    "nautica/fr/index.html": "c5316c135e8bdd8910fabab77db45f95bf44839cc01cd647db1fd85f923973e4",
+    "nautica/es/index.html": "00e5cfaddc527dcec9fe487d46b983830e44f0f681ad6ee6bdd30445e1a8f7e2",
+    "nautica/fr/index.html": "653f3b4a510062aa486ce9d801a1cd260e3280d840f396353ea68745c81597a3",
   };
   const pages = [
     ["nautica/es/index.html", "es", "Lagoon 42 · Asistente de a bordo · BOLLA STUDIO"],

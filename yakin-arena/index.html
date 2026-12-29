@@ -231,5 +231,5 @@ const Q=['Wann kann ich spielen?','Kann ich Schläger mieten?','Wie buche ich ei
 const A=['Die Arena ist zum Buchen Montag bis Sonntag von 06:00 bis 00:00 Uhr offen, am Samstag und Sonntag ab 08:00 Uhr.','Ja, Padelschläger und Bälle können Sie direkt in der Yakin Arena mieten. Bitte denken Sie an Sportschuhe, sie sind obligatorisch.','Freie Zeiten und Preise sehen Sie live auf Playtomic. Tippen Sie auf Start und dann auf «Court buchen auf Playtomic».','Der Fussballplatz wurde abgebaut, die Yakin Arena ist jetzt eine reine Padel-Arena. Neu gibt es seit September 2025 den Retro Padel Court.','Das Restaurant «La Qualità» erreichen Sie unter 044 730 00 11 oder per E-Mail an info@laqualita.ch.'];
 function ask(i){const c=document.getElementById('chat');c.insertAdjacentHTML('beforeend','<div class="m u">'+Q[i]+'</div>');if(window.bsTrack)window.bsTrack('/chat/'+i,'script-option');setTimeout(()=>{c.insertAdjacentHTML('beforeend','<div class="m b">'+A[i]+'</div>');scrollTo(0,document.body.scrollHeight)},450)}
 </script>
-</body>
+<script src="/bolla-analytics.js" defer></script></body>
 </html>

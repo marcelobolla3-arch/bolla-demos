@@ -98,10 +98,10 @@ test("the Italian charter can note a dinghy rental without naming a place", () =
   assert.doesNotMatch(html, /Palau|Tallinn|Estonia|\bItalia\b|\+39|€/);
   assert.doesNotMatch(html, /\b(tu|tuo|tua|tuoi|tue)\b/i);
   const sent = {
-    "charter-intl/en/index.html": "32ff8cba1c1aed38ef729b857455e21207b3593790afc69d95e87eb9cd4a806d",
-    "charter-intl/es/index.html": "d27ea7023885565a6acfab7ed133dae2900e99a2c70ffbb779152c5aec38d81e",
-    "charter-intl/fr/index.html": "00f587f28dc421c464d6f9c155f2ea47a7799c04535b0dfd12cd94ba17a76b54",
-    "charter-intl/de/index.html": "0296a442c92a3d53b8afa47a0ec3af58992be2e9e52c7fcbf3f8d614bd890461",
+    "charter-intl/en/index.html": "2fe79f4044afbddfc006f37cf3a2160c67ec47606daf4c712e8cdef0678db825",
+    "charter-intl/es/index.html": "5cd865ef3ac3b8e8ad627ea64e2b5f330ef138cc152e300f85067178fd36c1df",
+    "charter-intl/fr/index.html": "0526a48a6a37fca98bfe67411d25928adf0eb1de60cef537235f0e3033948c18",
+    "charter-intl/de/index.html": "5633c894d9f408e250e098ab802f0513dbfd06957df1f8a8ee448e210b1324cc",
   };
   for (const [path, hash] of Object.entries(sent)) {
     assert.equal(createHash("sha256").update(read(path)).digest("hex"), hash, path);
