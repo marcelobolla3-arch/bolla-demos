@@ -10,8 +10,8 @@ for (let frame = 1; frame <= SOURCE_FRAMES; frame += 1) {
 }
 const FRAME_COUNT = PLAYABLE.length;
 const LAST_FRAME = FRAME_COUNT - 1;
-const MAX_FETCHES = 6;
-const MAX_DECODES_MOBILE = 2;
+const MAX_FETCHES = 8;
+const MAX_DECODES_MOBILE = 4;
 const MAX_DECODES_DESKTOP = 3;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
@@ -36,9 +36,14 @@ function playableIndexForFrame(frame) {
   return best;
 }
 
+function mobileViewport() {
+  return window.innerWidth <= 768;
+}
+
 function frameUrl(index) {
   const base = import.meta.env.BASE_URL || "/logistica/";
-  return `${base}scroll-frames/frame_${String(PLAYABLE[index] ?? 1).padStart(4, "0")}.webp`;
+  const folder = mobileViewport() ? "scroll-frames-m" : "scroll-frames";
+  return `${base}${folder}/frame_${String(PLAYABLE[index] ?? 1).padStart(4, "0")}.webp`;
 }
 
 function chapterAtFrame(frame) {
@@ -108,7 +113,11 @@ export function mountShowcase() {
   const altEl = document.getElementById("hud-alt");
   const corridorEl = document.getElementById("hud-corridor");
   const stepEls = [...document.querySelectorAll(".route-steps [data-step]")];
-  const mobileCanvas = window.innerWidth <= 768;
+  const mobileCanvas = mobileViewport();
+  const loader = document.getElementById("cinema-loader");
+  const loaderFill = document.getElementById("cinema-loader-fill");
+  let cinemaArmed = !mobileCanvas;
+  let warmCache = false;
   const bitmapCtx = mobileCanvas ? canvas?.getContext("bitmaprenderer") : null;
   const ctx = bitmapCtx ? null : canvas?.getContext("2d", { alpha: false, desynchronized: true });
   let shownIndex = -1;
@@ -233,7 +242,7 @@ export function mountShowcase() {
   }
 
   function windowSpan() {
-    return mobileMemory() ? { behind: 6, ahead: 18 } : { behind: 12, ahead: 28 };
+    return mobileMemory() ? { behind: 8, ahead: 36 } : { behind: 12, ahead: 28 };
   }
 
   function isKeyframe(index) {
@@ -256,6 +265,17 @@ export function mountShowcase() {
 
   function nearest(index) {
     if (frameReady(index) && (bitmaps[index] || index === shownIndex)) return index;
+    if (mobileMemory()) {
+      for (let d = 1; d <= 8; d += 1) {
+        const next = index + d;
+        const prev = index - d;
+        if (next <= LAST_FRAME && decoded[next] && bitmaps[next]) return next;
+        if (prev >= 0 && decoded[prev] && bitmaps[prev]) return prev;
+        if (bitmapCtx && prev >= 0 && prev === shownIndex) return prev;
+      }
+      if (bitmapCtx && shownIndex >= 0) return shownIndex;
+      return -1;
+    }
     for (let d = 1; d < FRAME_COUNT; d += 1) {
       const prev = index - d;
       const next = index + d;
@@ -328,6 +348,16 @@ export function mountShowcase() {
     add(center + dir);
     add(center + dir * 2);
 
+    if (mobileMemory() && !cinemaArmed) {
+      for (let i = 0; i <= LAST_FRAME; i += 1) add(i);
+      return ordered;
+    }
+
+    if (mobileMemory()) {
+      for (let d = 3; d <= ahead; d += 1) add(center + dir * d);
+      for (let d = 1; d <= behind; d += 1) add(center - dir * d);
+    }
+
     const keys = [];
     for (let i = 0; i < FRAME_COUNT; i += 1) {
       if (isKeyframe(i)) keys.push(i);
@@ -340,8 +370,10 @@ export function mountShowcase() {
     });
     keys.forEach(add);
 
-    for (let d = 3; d <= ahead; d += 1) add(center + dir * d);
-    for (let d = 1; d <= behind; d += 1) add(center - dir * d);
+    if (!mobileMemory()) {
+      for (let d = 3; d <= ahead; d += 1) add(center + dir * d);
+      for (let d = 1; d <= behind; d += 1) add(center - dir * d);
+    }
 
     const scrolling = performance.now() < scrollingUntil;
     if (!mobileMemory() || !scrolling || aheadWindowReady()) {
@@ -351,6 +383,37 @@ export function mountShowcase() {
       }
     }
     return ordered;
+  }
+
+  function firstSegmentReady() {
+    const need = warmCache ? Math.min(LAST_FRAME, 23) : LAST_FRAME;
+    for (let i = 0; i <= need; i += 1) {
+      if (!blobs[i] && !(decoded[i] && bitmaps[i]) && !(bitmapCtx && i === shownIndex)) return false;
+    }
+    return true;
+  }
+
+  function updateLoader() {
+    if (!loader || cinemaArmed) return;
+    const need = warmCache ? Math.min(LAST_FRAME, 23) : LAST_FRAME;
+    let have = 0;
+    for (let i = 0; i <= need; i += 1) {
+      if (blobs[i] || (decoded[i] && bitmaps[i]) || (bitmapCtx && i === shownIndex)) have += 1;
+    }
+    if (loaderFill) loaderFill.style.width = `${Math.round((have / (need + 1)) * 100)}%`;
+    if (firstSegmentReady()) armCinema();
+  }
+
+  function armCinema() {
+    if (cinemaArmed) return;
+    cinemaArmed = true;
+    loader?.classList.add("is-done");
+    document.documentElement.classList.remove("cinema-wait");
+    try {
+      localStorage.setItem("bolla_logistica_frames", "1");
+    } catch {
+      /* Private mode can block storage; the next visit just preloads again. */
+    }
   }
 
   function settleFetch(index, blob) {
@@ -383,6 +446,7 @@ export function mountShowcase() {
       fetchInflight.delete(index);
       fetchActive = Math.max(0, fetchActive - 1);
       settleFetch(index, blob);
+      updateLoader();
       schedulePump();
     }
     return blob;
@@ -391,7 +455,7 @@ export function mountShowcase() {
   async function decodeBlob(blob) {
     if (typeof createImageBitmap === "function") {
       try {
-        const transferred = decodeOnWorker(blob);
+        const transferred = mobileMemory() ? null : decodeOnWorker(blob);
         if (transferred) return await transferred;
       } catch {
         /* Worker decode can fail on older Safari; fall through. */
@@ -475,13 +539,15 @@ export function mountShowcase() {
     const order = priorityOrder();
     const scrolling = performance.now() < scrollingUntil;
 
-    const keyBudget = mobileMemory() ? 3 : 2;
-    let keyStarts = 0;
-    for (const index of order) {
-      if (keyStarts >= keyBudget || fetchActive >= MAX_FETCHES) break;
-      if (!isKeyframe(index) || blobs[index] || fetchInflight.has(index)) continue;
-      fetchBlob(index);
-      keyStarts += 1;
+    if (!mobileMemory()) {
+      const keyBudget = 2;
+      let keyStarts = 0;
+      for (const index of order) {
+        if (keyStarts >= keyBudget || fetchActive >= MAX_FETCHES) break;
+        if (!isKeyframe(index) || blobs[index] || fetchInflight.has(index)) continue;
+        fetchBlob(index);
+        keyStarts += 1;
+      }
     }
     for (const index of order) {
       if (fetchActive >= MAX_FETCHES) break;
@@ -493,7 +559,7 @@ export function mountShowcase() {
       if (decodeActive >= decodeBudget()) break;
       if (frameReady(index)) continue;
       if (!blobs[index] || decodeInflight.has(index)) continue;
-      if (mobileMemory() && scrolling && !isKeyframe(index) && !inWindow(index)) continue;
+      if (mobileMemory() && scrolling && !inWindow(index) && Math.abs(index - target) > 42) continue;
       decodeIndex(index);
     }
   }
@@ -749,6 +815,10 @@ export function mountShowcase() {
 
   function syncFromScroll() {
     noteScroll();
+    if (!cinemaArmed) {
+      window.scrollTo(0, 0);
+      return;
+    }
     const progress = cinemaProgress();
     target = progress * LAST_FRAME;
     scheduleChrome(progress);
@@ -913,9 +983,26 @@ export function mountShowcase() {
     syncFromScroll();
   });
 
+  if (mobileCanvas && poster) {
+    poster.src = frameUrl(0);
+    poster.width = 720;
+    poster.height = 406;
+  }
+  if (mobileCanvas) {
+    try {
+      warmCache = localStorage.getItem("bolla_logistica_frames") === "1";
+    } catch {
+      warmCache = false;
+    }
+    if (warmCache) armCinema();
+    else document.documentElement.classList.add("cinema-wait");
+  }
   cacheCinemaBounds();
   resize();
   syncFromScroll();
+  if (mobileCanvas) {
+    window.setTimeout(() => armCinema(), 16000);
+  }
   document.fonts?.ready?.then(() => {
     resize();
     syncFromScroll();

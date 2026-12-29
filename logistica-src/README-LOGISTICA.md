@@ -22,6 +22,10 @@ La demo pública usa el GoatCounter del resto del repositorio:
 
 El backend original (`/api/track`, `/api/lead`, `/stats`, `BOLLA_STATS_PASSWORD`, `DATABASE_URL`) no corre en GitHub Pages. El código del servidor queda en `logistica-src/` por si más adelante se publica en un host con funciones.
 
+## Scroll en frío en el celular
+
+En viewport de hasta 768 px la demo usa `scroll-frames-m/` (WebP de 720 px). La primera visita precarga esa secuencia y muestra un loader breve antes de habilitar el scroll del cine. Las visitas siguientes, con la marca local `bolla_logistica_frames`, abren el scroll enseguida y leen los frames desde la caché del navegador.
+
 ## Vista previa
 
 `og.jpg` es 1200×630. Los tags Open Graph y Twitter apuntan a `https://demo.bollastudio.com/logistica/`.

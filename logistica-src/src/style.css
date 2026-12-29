@@ -187,6 +187,58 @@ img {
   opacity: 1;
 }
 
+.cinema-loader {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  html.cinema-wait,
+  html.cinema-wait body {
+    overflow: hidden;
+  }
+
+  .cinema-loader {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    display: grid;
+    place-content: center;
+    gap: 14px;
+    background: rgba(7, 8, 11, 0.42);
+    color: #f4efe6;
+    letter-spacing: 0.16em;
+    font-size: 12px;
+    font-weight: 700;
+    transition: opacity 0.35s ease;
+  }
+
+  .cinema-loader p {
+    margin: 0;
+    text-align: center;
+  }
+
+  .cinema-loader-track {
+    display: block;
+    width: 148px;
+    height: 2px;
+    margin: 0 auto;
+    background: rgba(244, 239, 230, 0.18);
+    overflow: hidden;
+  }
+
+  .cinema-loader-track span {
+    display: block;
+    width: 8%;
+    height: 100%;
+    background: #e0b15a;
+  }
+
+  .cinema-loader.is-done {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
 .cinema-pin::after {
   content: "";
   position: absolute;
