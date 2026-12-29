@@ -32,6 +32,10 @@ test("every published html page loads the first-party tracker and keeps GoatCoun
   assert.match(inmobiliaria, /bollastudio\.goatcounter\.com\/count/);
   assert.match(logistica, /\[\?&\]ref=/);
   assert.match(inmobiliaria, /owner=/);
+  const marketing = readFileSync(new URL("marketing-pro/de/index.html", root), "utf8");
+  const portfolio = readFileSync(new URL("portfolio/index.html", root), "utf8");
+  assert.match(marketing, /bollastudio\.goatcounter\.com\/count/);
+  assert.match(portfolio, /\/bolla-analytics\.js/);
 });
 
 test("tracker script records prospect, internal flag, and stays off the scroll hot path", () => {

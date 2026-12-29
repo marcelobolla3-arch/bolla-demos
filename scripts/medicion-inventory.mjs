@@ -10,7 +10,7 @@ export function walkIndex(root) {
   const out = [];
   function walk(dir) {
     for (const name of readdirSync(dir)) {
-      if (name.startsWith(".") || name === "node_modules") continue;
+      if (name.startsWith(".") || name === "node_modules" || name === "analytics" || name === "logistica-src" || name === "inmobiliaria-src" || name === "test") continue;
       const path = join(dir, name);
       if (statSync(path).isDirectory()) walk(path);
       else if (name === "index.html") out.push(path);

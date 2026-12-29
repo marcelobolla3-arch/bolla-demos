@@ -49,7 +49,7 @@ Náutica, náutica-cat, `/es/` y concesionarios siguen metiendo `p` como tramo d
 
 ## Inventario
 
-630 demos cuentan. 405 tienen al menos un uso. 225 solo tienen la visita. 47 redirecciones no cargan el contador. La portada tampoco.
+652 demos cuentan. 405 tienen al menos un uso. 247 solo tienen la visita. 47 redirecciones no cargan el contador. La portada tampoco.
 
 En la columna Visita, `{p}` es la etiqueta saneada y solo se añade cuando existe. `|` separa la ruta sin etiqueta y la ruta con etiqueta cuando `p` es un tramo, no una búsqueda.
 
@@ -85,6 +85,10 @@ En la columna Visita, `{p}` es la etiqueta saneada y solo se añade cuando exist
 | /ausfluege-ch/fr/ | /bolla-demo-ausfluege-ch/fr/?p={p} | /bolla-demo-ausfluege-ch/fr/chat/{button}?p={p} · script-option; /bolla-demo-ausfluege-ch/fr/request/confirm?p={p} · Demo-Anfrage |
 | /auto-due-a-nichelino/ | /bolla-auto-due-a-nichelino/?p={p} | /bolla-auto-due-a-nichelino/step/{id}?p={p} · {button}; /bolla-auto-due-a-nichelino/completata?p={p} · Demo completata; /bolla-auto-due-a-nichelino/tab/{id}?p={p} · Tab {…}; /bolla-auto-due-a-nichelino/restart?p={p} · Restart |
 | /auto-more-mendrisio/ | /bolla-auto-more-mendrisio/?p={p} | /bolla-auto-more-mendrisio/step/{id}?p={p} · {button}; /bolla-auto-more-mendrisio/completata?p={p} · Demo completata; /bolla-auto-more-mendrisio/tab/{id}?p={p} · Tab {…}; /bolla-auto-more-mendrisio/restart?p={p} · Restart |
+| /auto-pro/de/ | /bolla-demo-auto-pro/de/?p={p} | solo visita |
+| /auto-pro/es/ | /bolla-demo-auto-pro/es/?p={p} | solo visita |
+| /auto-pro/ | /bolla-demo-auto-pro/?p={p} | solo visita |
+| /auto-pro/it/ | /bolla-demo-auto-pro/it/?p={p} | solo visita |
 | /autocosmo-lugano/ | /bolla-autocosmo-lugano/?p={p} | /bolla-autocosmo-lugano/step/{id}?p={p} · {button}; /bolla-autocosmo-lugano/completata?p={p} · Demo completata; /bolla-autocosmo-lugano/tab/{id}?p={p} · Tab {…}; /bolla-autocosmo-lugano/restart?p={p} · Restart |
 | /autoelite-brescia/ | /bolla-autoelite-brescia/?p={p} | /bolla-autoelite-brescia/step/{id}?p={p} · {button}; /bolla-autoelite-brescia/completata?p={p} · Demo completata; /bolla-autoelite-brescia/tab/{id}?p={p} · Tab {…}; /bolla-autoelite-brescia/restart?p={p} · Restart |
 | /autofficina-pinardi-bormio/ | /bolla-demo-autofficina-pinardi-bormio/?p={p} | solo visita |
@@ -149,6 +153,10 @@ En la columna Visita, `{p}` es la etiqueta saneada y solo se añade cuando exist
 | /charter-intl/es/ | /bolla-demo-charter-intl/es/?p={p} | /bolla-demo-charter-intl/es/chat/{id}?p={p} · example; /bolla-demo-charter-intl/es/request/confirm?p={p} · example |
 | /charter-intl/fr/ | /bolla-demo-charter-intl/fr/?p={p} | /bolla-demo-charter-intl/fr/chat/{id}?p={p} · example; /bolla-demo-charter-intl/fr/request/confirm?p={p} · example |
 | /charter-intl/it/ | /bolla-demo-charter-intl/it/?p={p} | /bolla-demo-charter-intl/it/chat/{id}?p={p} · example; /bolla-demo-charter-intl/it/request/confirm?p={p} · example |
+| /charter-pro/de/ | /bolla-demo-charter-pro/de/?p={p} | solo visita |
+| /charter-pro/es/ | /bolla-demo-charter-pro/es/?p={p} | solo visita |
+| /charter-pro/ | /bolla-demo-charter-pro/?p={p} | solo visita |
+| /charter-pro/it/ | /bolla-demo-charter-pro/it/?p={p} | solo visita |
 | /charter/en/ | /bolla-demo-charter/en/?p={p} | /bolla-demo-charter/en/chat/{id}?p={p} · example; /bolla-demo-charter/en/request/confirm?p={p} · example |
 | /charter/et/ | /bolla-demo-charter/et/?p={p} | /bolla-demo-charter/et/chat/{id}?p={p} · example; /bolla-demo-charter/et/request/confirm?p={p} · example |
 | /chic-woman-py/ | /chic-woman-py/?p={p} | solo visita |
@@ -192,6 +200,10 @@ En la columna Visita, `{p}` es la etiqueta saneada y solo se añade cuando exist
 | /dental-cure-viganello/ | /dental-cure-viganello/?p={p} | /dental-cure-viganello/tab/{id}?p={p} · Tab {…} |
 | /dental-design-roma/ | /bolla-dental-design-roma/?p={p} | /bolla-dental-design-roma/opt?p={p} · Opzione; /bolla-dental-design-roma/slot?p={p} · Orario scelto; /bolla-dental-design-roma/confirm?p={p} · Conferma demo; /bolla-dental-design-roma/chat?p={p} · Rivedi chat |
 | /dental-dubai/ | /bolla-demo-dental-dubai/?p={p} | /bolla-demo-dental-dubai/tab/{id}?p={p} · Tab {…} |
+| /dental-pro/de/ | /bolla-demo-dental-pro/de/?p={p} | solo visita |
+| /dental-pro/es/ | /bolla-demo-dental-pro/es/?p={p} | solo visita |
+| /dental-pro/ | /bolla-demo-dental-pro/?p={p} | solo visita |
+| /dental-pro/it/ | /bolla-demo-dental-pro/it/?p={p} | solo visita |
 | /dentaldom-py/ | /dentaldom-py/?p={p} | solo visita |
 | /dentcare/ | /bolla-demo-dentcare/?p={p} | /bolla-demo-dentcare/tab/{id}?p={p} · Tab {…} |
 | /dentist-intl/de/ | /bolla-demo-dentist-intl/de/?p={p} | /bolla-demo-dentist-intl/de/chat/{id}?p={p} · example; /bolla-demo-dentist-intl/de/request/confirm?p={p} · example |
@@ -350,6 +362,10 @@ En la columna Visita, `{p}` es la etiqueta saneada y solo se añade cuando exist
 | /inktuitive-tattoo/ | /bolla-demo-inktuitive-tattoo/?p={p} | solo visita |
 | /inmobiliaria-abrapar-py/ | /inmobiliaria-abrapar-py/?p={p} | solo visita |
 | /inmobiliaria-esteche-py/ | /inmobiliaria-esteche-py/?p={p} | solo visita |
+| /inmobiliaria/de/ | /bolla-demo-inmobiliaria/?p={p} | solo visita |
+| /inmobiliaria/es/ | /bolla-demo-inmobiliaria/?p={p} | solo visita |
+| /inmobiliaria/ | /bolla-demo-inmobiliaria/?p={p} | solo visita |
+| /inmobiliaria/it/ | /bolla-demo-inmobiliaria/?p={p} | solo visita |
 | /interauto-pordenone/ | /bolla-interauto-pordenone/?p={p} | /bolla-interauto-pordenone/step/{id}?p={p} · {button}; /bolla-interauto-pordenone/completata?p={p} · Demo completata; /bolla-interauto-pordenone/tab/{id}?p={p} · Tab {…}; /bolla-interauto-pordenone/restart?p={p} · Restart |
 | /intercars-trento/ | /bolla-intercars-trento/?p={p} | /bolla-intercars-trento/step/{id}?p={p} · {button}; /bolla-intercars-trento/completata?p={p} · Demo completata; /bolla-intercars-trento/tab/{id}?p={p} · Tab {…}; /bolla-intercars-trento/restart?p={p} · Restart |
 | /international-au-lac-lugano/ | /international-au-lac-lugano/?p={p} | /international-au-lac-lugano/tab/{id}?p={p} · Tab {…} |
@@ -415,6 +431,7 @@ En la columna Visita, `{p}` es la etiqueta saneada y solo se añade cuando exist
 | /lilica-vet-py/ | /lilica-vet-py/?p={p} | solo visita |
 | /lions-den-smp/ | /bolla-demo-lions-den-smp/?p={p} | /bolla-demo-lions-den-smp/chat/{button}?p={p} · script-option; /bolla-demo-lions-den-smp/booking/confirm?p={p} · Demo booking |
 | /locarno-bnb-locarno/ | /bolla-locarno-bnb-locarno/?p={p} | /bolla-locarno-bnb-locarno/opt?p={p} · Opzione; /bolla-locarno-bnb-locarno/slot?p={p} · Orario scelto; /bolla-locarno-bnb-locarno/confirm?p={p} · Conferma demo; /bolla-locarno-bnb-locarno/chat?p={p} · Rivedi chat |
+| /logistica/ | /bolla-demo-logistica/?p={p} | solo visita |
 | /loop-gym-roma/ | /bolla-loop-gym-roma/?p={p} | /bolla-loop-gym-roma/opt?p={p} · Opzione; /bolla-loop-gym-roma/slot?p={p} · Orario scelto; /bolla-loop-gym-roma/confirm?p={p} · Conferma demo; /bolla-loop-gym-roma/chat?p={p} · Rivedi chat |
 | /los-cachorros-veterinaria-py/ | /los-cachorros-veterinaria-py/?p={p} | solo visita |
 | /lourdes-elli-belleza-y-spa-py/ | /lourdes-elli-belleza-y-spa-py/?p={p} | solo visita |
@@ -424,6 +441,10 @@ En la columna Visita, `{p}` es la etiqueta saneada y solo se añade cuando exist
 | /marbo-florence-firenze/ | /bolla-marbo-florence-firenze/?p={p} | /bolla-marbo-florence-firenze/opt?p={p} · Opzione; /bolla-marbo-florence-firenze/slot?p={p} · Orario scelto; /bolla-marbo-florence-firenze/confirm?p={p} · Conferma demo; /bolla-marbo-florence-firenze/chat?p={p} · Rivedi chat |
 | /margen-coffee/ | /bolla-demo-margen-coffee/?p={p} | solo visita |
 | /marina-pirita/et/ | /bolla-demo-marina-pirita/et/?p={p} | /bolla-demo-marina-pirita/et/chat/{id}?p={p} · example; /bolla-demo-marina-pirita/et/request/confirm?p={p} · example |
+| /marketing-pro/de/ | /bolla-demo-marketing-pro/de/?p={p} | solo visita |
+| /marketing-pro/es/ | /bolla-demo-marketing-pro/es/?p={p} | solo visita |
+| /marketing-pro/ | /bolla-demo-marketing-pro/?p={p} | solo visita |
+| /marketing-pro/it/ | /bolla-demo-marketing-pro/it/?p={p} | solo visita |
 | /mascoterra-py/ | /mascoterra-py/?p={p} | solo visita |
 | /mascottini-veterinaria-py/ | /mascottini-veterinaria-py/?p={p} | solo visita |
 | /mason-cottage/ | /bolla-demo-mason-cottage/?p={p} | /bolla-demo-mason-cottage/chat/{button}?p={p} · script-option; /bolla-demo-mason-cottage/booking/confirm?p={p} · Demo booking |
@@ -680,6 +701,7 @@ En la columna Visita, `{p}` es la etiqueta saneada y solo se añade cuando exist
 | /zahnarzt-ch/de/ | /bolla-demo-zahnarzt-ch/de/?p={p} | /bolla-demo-zahnarzt-ch/de/chat/{button}?p={p} · script-option; /bolla-demo-zahnarzt-ch/de/request/confirm?p={p} · Demo-Anfrage |
 | /zahnarzt-ch/en/ | /bolla-demo-zahnarzt-ch/en/?p={p} | /bolla-demo-zahnarzt-ch/en/chat/{id}?p={p} · example; /bolla-demo-zahnarzt-ch/en/request/confirm?p={p} · example |
 | /zahnarzt-ch/fr/ | /bolla-demo-zahnarzt-ch/fr/?p={p} | /bolla-demo-zahnarzt-ch/fr/chat/{button}?p={p} · script-option; /bolla-demo-zahnarzt-ch/fr/request/confirm?p={p} · Demo-Anfrage |
+| /zahnarzt-frank/ | /zahnarzt-frank/?p={p} | solo visita |
 | /zancauto-verona/ | /bolla-zancauto-verona/?p={p} | /bolla-zancauto-verona/step/{id}?p={p} · {button}; /bolla-zancauto-verona/completata?p={p} · Demo completata; /bolla-zancauto-verona/tab/{id}?p={p} · Tab {…}; /bolla-zancauto-verona/restart?p={p} · Restart |
 | /zapateria-galaxia/ | /bolla-demo-zapateria-galaxia/?p={p} | solo visita |
 | /zenk-barberia-py/ | /zenk-barberia-py/?p={p} | solo visita |

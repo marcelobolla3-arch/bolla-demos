@@ -66,6 +66,7 @@ test("every demo page counts one visit and can record use, and redirects do not 
       continue;
     }
     if (!html.includes("bollastudio.goatcounter.com/count") || !html.includes("skipgc")) missing.push(path);
+    if (!html.includes("/bolla-analytics.js")) missing.push(path + " tracker");
     if (html.includes("window.bsTrack=function") && !html.includes("event:true") && !html.includes("event: true")) missing.push(path + " event");
     if (html.includes("'Chat '+q") || html.includes("function play(k){box.innerHTML='';S[k].forEach(add);bsTrack")) missing.push(path + " open-or-title");
   }
