@@ -23,6 +23,10 @@ export default async function handler(req, res) {
     let visits = await loadVisits({ since, limit: 800 });
     if (hideInternal) visits = visits.filter((visit) => !visit.internal);
     if (hideBots) visits = visits.filter((visit) => !visit.bot);
+    const prospect = (url.searchParams.get("prospect") || "").toLowerCase();
+    const demo = (url.searchParams.get("demo") || "").toLowerCase();
+    if (prospect) visits = visits.filter((visit) => (visit.prospect || "") === prospect);
+    if (demo) visits = visits.filter((visit) => (visit.demo || "") === demo);
     const byProspect = {};
     const byDemo = {};
     for (const visit of visits) {
