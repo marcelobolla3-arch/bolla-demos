@@ -24,7 +24,7 @@ El backend original (`/api/track`, `/api/lead`, `/stats`, `BOLLA_STATS_PASSWORD`
 
 ## Scroll en frío en el celular
 
-En viewport de hasta 768 px la demo usa `scroll-frames-m/` (WebP de 720 px). La primera visita precarga esa secuencia y muestra un loader breve antes de habilitar el scroll del cine. Las visitas siguientes, con la marca local `bolla_logistica_frames`, abren el scroll enseguida y leen los frames desde la caché del navegador.
+En viewport de hasta 768 px la demo usa `scroll-frames-m/` (WebP de 560 px). La primera visita muestra un loader BOLLA STUDIO sobre el poster y habilita el scroll del cine en cuanto está el primer tramo, o a los 2,5 s. El resto de los frames sigue cargando durante el scroll. Las visitas siguientes, con la marca local `bolla_logistica_frames`, abren el scroll enseguida.
 
 ## Vista previa
 

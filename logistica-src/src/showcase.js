@@ -266,13 +266,17 @@ export function mountShowcase() {
   function nearest(index) {
     if (frameReady(index) && (bitmaps[index] || index === shownIndex)) return index;
     if (mobileMemory()) {
-      for (let d = 1; d <= 8; d += 1) {
-        const next = index + d;
-        const prev = index - d;
-        if (next <= LAST_FRAME && decoded[next] && bitmaps[next]) return next;
-        if (prev >= 0 && decoded[prev] && bitmaps[prev]) return prev;
-        if (bitmapCtx && prev >= 0 && prev === shownIndex) return prev;
+      let best = -1;
+      let bestDist = Infinity;
+      for (let i = 0; i <= LAST_FRAME; i += 1) {
+        if (!(decoded[i] && bitmaps[i])) continue;
+        const dist = Math.abs(i - index);
+        if (dist < bestDist || (dist === bestDist && i < best)) {
+          best = i;
+          bestDist = dist;
+        }
       }
+      if (best >= 0) return best;
       if (bitmapCtx && shownIndex >= 0) return shownIndex;
       return -1;
     }
@@ -349,13 +353,14 @@ export function mountShowcase() {
     add(center + dir * 2);
 
     if (mobileMemory() && !cinemaArmed) {
-      for (let i = 0; i <= LAST_FRAME; i += 1) add(i);
-      return ordered;
+      const need = Math.min(LAST_FRAME, 27);
+      for (let i = 0; i <= need; i += 1) add(i);
     }
 
     if (mobileMemory()) {
       for (let d = 3; d <= ahead; d += 1) add(center + dir * d);
       for (let d = 1; d <= behind; d += 1) add(center - dir * d);
+      for (let i = 0; i <= LAST_FRAME; i += 1) add(i);
     }
 
     const keys = [];
@@ -386,7 +391,7 @@ export function mountShowcase() {
   }
 
   function firstSegmentReady() {
-    const need = warmCache ? Math.min(LAST_FRAME, 23) : LAST_FRAME;
+    const need = Math.min(LAST_FRAME, warmCache ? 11 : 27);
     for (let i = 0; i <= need; i += 1) {
       if (!blobs[i] && !(decoded[i] && bitmaps[i]) && !(bitmapCtx && i === shownIndex)) return false;
     }
@@ -395,7 +400,7 @@ export function mountShowcase() {
 
   function updateLoader() {
     if (!loader || cinemaArmed) return;
-    const need = warmCache ? Math.min(LAST_FRAME, 23) : LAST_FRAME;
+    const need = Math.min(LAST_FRAME, warmCache ? 11 : 27);
     let have = 0;
     for (let i = 0; i <= need; i += 1) {
       if (blobs[i] || (decoded[i] && bitmaps[i]) || (bitmapCtx && i === shownIndex)) have += 1;
@@ -985,8 +990,8 @@ export function mountShowcase() {
 
   if (mobileCanvas && poster) {
     poster.src = frameUrl(0);
-    poster.width = 720;
-    poster.height = 406;
+    poster.width = 560;
+    poster.height = 315;
   }
   if (mobileCanvas) {
     try {
@@ -1001,7 +1006,7 @@ export function mountShowcase() {
   resize();
   syncFromScroll();
   if (mobileCanvas) {
-    window.setTimeout(() => armCinema(), 16000);
+    window.setTimeout(() => armCinema(), 2500);
   }
   document.fonts?.ready?.then(() => {
     resize();
