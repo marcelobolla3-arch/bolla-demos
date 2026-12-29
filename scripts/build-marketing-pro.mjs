@@ -181,6 +181,9 @@ const copy = {
     agency: "Atelier Nordlicht",
     place: "Zürich · Beispielagentur",
     title: "Marketing Demo · Agentur-Dashboard · BOLLA STUDIO",
+    ogDescription: "Agentur-Dashboard von BOLLA STUDIO: Kunden, Brand Kit, Redaktionskalender, Freigaben und Kampagnenreport. Fiktive Beispieldaten.",
+    ogAlt: "Agentur-Dashboard von BOLLA STUDIO mit Kunden, Leads und Freigaben",
+    ogLocale: "de_CH",
     weekdays: ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"],
     nav: { home: "Übersicht", clients: "Kunden", pipeline: "Pipeline", assist: "WhatsApp", calendar: "Kalender", approvals: "Freigaben", studio: "Studio", report: "Reports", onboarding: "Onboarding", hours: "Stunden", tasks: "Aufgaben" },
     t: {
@@ -280,6 +283,9 @@ const copy = {
     agency: "Studio Lumen",
     place: "Milano · agenzia di esempio",
     title: "Demo marketing · dashboard agenzia · BOLLA STUDIO",
+    ogDescription: "Dashboard per agenzie di BOLLA STUDIO: clienti, brand kit, calendario editoriale, approvazioni e report campagne. Dati fittizi.",
+    ogAlt: "Dashboard agenzia di BOLLA STUDIO con clienti, lead e approvazioni",
+    ogLocale: "it_IT",
     weekdays: ["Lu", "Ma", "Me", "Gi", "Ve", "Sa", "Do"],
     nav: { home: "Panoramica", clients: "Clienti", pipeline: "Pipeline", assist: "WhatsApp", calendar: "Calendario", approvals: "Approvazioni", studio: "Studio", report: "Report", onboarding: "Onboarding", hours: "Ore", tasks: "Attivita" },
     t: {
@@ -379,6 +385,9 @@ const copy = {
     agency: "Agencia Brújula",
     place: "Madrid · agencia de ejemplo",
     title: "Demo marketing · panel de agencia · BOLLA STUDIO",
+    ogDescription: "Panel de agencia de BOLLA STUDIO: clientes, brand kit, calendario editorial, aprobaciones e informe de campañas. Datos ficticios.",
+    ogAlt: "Panel de agencia de BOLLA STUDIO con clientes, leads y aprobaciones",
+    ogLocale: "es_ES",
     weekdays: ["Lu", "Ma", "Mi", "Ju", "Vi", "Sa", "Do"],
     nav: { home: "Resumen", clients: "Clientes", pipeline: "Pipeline", assist: "WhatsApp", calendar: "Calendario", approvals: "Aprobaciones", studio: "Estudio", report: "Informes", onboarding: "Onboarding", hours: "Horas", tasks: "Tareas" },
     t: {
@@ -510,6 +519,30 @@ function seed(lang) {
   };
 }
 
+const OG_IMAGE = "https://demo.bollastudio.com/marketing-pro/og.jpg";
+
+function shareTags({ title, description, url, alt, locale }) {
+  return `<meta name="description" content="${description}">
+<link rel="canonical" href="${url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BOLLA STUDIO">
+<meta property="og:locale" content="${locale}">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${description}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${OG_IMAGE}">
+<meta property="og:image:secure_url" content="${OG_IMAGE}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${alt}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${title}">
+<meta name="twitter:description" content="${description}">
+<meta name="twitter:image" content="${OG_IMAGE}">
+<meta name="twitter:image:alt" content="${alt}">`;
+}
+
 function page(lang) {
   const c = copy[lang];
   const pack = {
@@ -532,6 +565,13 @@ function page(lang) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>${c.title}</title>
+${shareTags({
+  title: c.title,
+  description: c.ogDescription,
+  url: `https://demo.bollastudio.com/marketing-pro/${lang}/`,
+  alt: c.ogAlt,
+  locale: c.ogLocale,
+})}
 <link rel="stylesheet" href="../assets/app.css">
 ${metrics(`/bolla-demo-marketing-pro/${lang}`, `marketing-pro demo ${lang}`)}
 </head>
@@ -586,6 +626,13 @@ write("marketing-pro/index.html", `<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Marketing Pro · Demo Bolla Studio</title>
+${shareTags({
+  title: "Marketing Pro · Demo Bolla Studio",
+  description: "Demo de agencia de BOLLA STUDIO en alemán, italiano y español.",
+  url: "https://demo.bollastudio.com/marketing-pro/",
+  alt: "Agentur-Dashboard von BOLLA STUDIO mit Kunden, Leads und Freigaben",
+  locale: "es_ES",
+})}
 <style>
 body{margin:0;min-height:100vh;font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;background:#0d1a24;color:#f4efe6}
 .banner{background:#081018;color:#d7e0e8;font-size:13px;padding:10px 16px;text-align:center}

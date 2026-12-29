@@ -70,6 +70,40 @@ test("Italian and Spanish pages link the matching fashion gallery and avoid CHF"
   }
 });
 
+test("language pages publish localized Open Graph and Twitter previews", () => {
+  const image = "https://demo.bollastudio.com/marketing-pro/og.jpg";
+  const expected = {
+    de: {
+      title: "Marketing Demo · Agentur-Dashboard · BOLLA STUDIO",
+      url: "https://demo.bollastudio.com/marketing-pro/de/",
+    },
+    it: {
+      title: "Demo marketing · dashboard agenzia · BOLLA STUDIO",
+      url: "https://demo.bollastudio.com/marketing-pro/it/",
+    },
+    es: {
+      title: "Demo marketing · panel de agencia · BOLLA STUDIO",
+      url: "https://demo.bollastudio.com/marketing-pro/es/",
+    },
+  };
+  for (const [lang, meta] of Object.entries(expected)) {
+    const html = read(`marketing-pro/${lang}/index.html`);
+    assert.match(html, new RegExp(`property="og:title" content="${meta.title}"`));
+    assert.match(html, /property="og:description" content="[^"]+"/);
+    assert.match(html, new RegExp(`property="og:url" content="${meta.url}"`));
+    assert.match(html, new RegExp(`property="og:image" content="${image}"`));
+    assert.match(html, /property="og:image:width" content="1200"/);
+    assert.match(html, /property="og:image:height" content="630"/);
+    assert.match(html, /name="twitter:card" content="summary_large_image"/);
+    assert.match(html, new RegExp(`name="twitter:title" content="${meta.title}"`));
+    assert.match(html, new RegExp(`name="twitter:image" content="${image}"`));
+    assert.doesNotMatch(html, /ß/);
+  }
+  const robots = read("robots.txt");
+  assert.match(robots, /User-agent: LinkedInBot\nAllow: \//);
+  assert.match(robots, /User-agent: facebookexternalhit\nAllow: \//);
+});
+
 test("marketing-pro root is a language selector with direct cold-email links", () => {
   const html = read("marketing-pro/index.html");
   assert.match(html, /href="de\/"/);
