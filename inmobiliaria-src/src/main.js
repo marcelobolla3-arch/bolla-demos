@@ -42,12 +42,19 @@ function roomsLabel(floor) {
 function setShot(img, media, alt) {
   if (!img || !media) return;
   const picture = img.closest("picture");
-  const source = picture?.querySelector("source");
-  if (source) {
-    if (media.webp) source.srcset = media.webp;
-    else source.removeAttribute("srcset");
+  const avif = picture?.querySelector('source[type="image/avif"]');
+  const webp = picture?.querySelector('source[type="image/webp"]');
+  if (avif) {
+    if (media.avif) avif.srcset = media.avif;
+    else avif.removeAttribute("srcset");
+  }
+  if (webp) {
+    if (media.webp) webp.srcset = media.webp;
+    else webp.removeAttribute("srcset");
   }
   img.src = media.svg || media.jpg;
+  if (media.webp && !media.svg) img.sizes = "(max-width: 768px) 92vw, 720px";
+  else img.removeAttribute("sizes");
   if (alt) img.alt = alt;
 }
 
@@ -99,7 +106,11 @@ function renderResidences() {
     return `
       <article class="residence">
         <figure>
-          <img src="${floor.interior.jpg}" alt="${name}" loading="lazy" decoding="async" />
+          <picture>
+            <source type="image/avif" srcset="${floor.interior.avif || ""}" sizes="(max-width: 768px) 92vw, 420px" />
+            <source type="image/webp" srcset="${floor.interior.webp || ""}" sizes="(max-width: 768px) 92vw, 420px" />
+            <img src="${floor.interior.jpg}" alt="${name}" loading="lazy" decoding="async" />
+          </picture>
         </figure>
         <div class="residence-meta">
           <div>
@@ -300,13 +311,18 @@ function paintFlight(progress) {
 
   plan.style.opacity = String(planIn * (1 - planOut));
   inside.style.opacity = String(insideIn);
-  if (desktopCinema) {
-    plan.style.clipPath = `inset(${(1 - planIn) * 18}% ${(1 - planIn) * 10}% ${(1 - planIn) * 18}% ${(1 - planIn) * 10}%)`;
-    inside.style.clipPath = `inset(${(1 - insideIn) * 22}% ${(1 - insideIn) * 14}% ${(1 - insideIn) * 22}% ${(1 - insideIn) * 14}%)`;
+  if (!reduced) {
+    const planClip = `${Math.round((1 - planIn) * 14)}%`;
+    const insideClip = `${Math.round((1 - insideIn) * 16)}%`;
+    if (plan.dataset.clip !== planClip) {
+      plan.dataset.clip = planClip;
+      plan.style.clipPath = `inset(${planClip} ${Math.round((1 - planIn) * 8)}% ${planClip} ${Math.round((1 - planIn) * 8)}%)`;
+    }
+    if (inside.dataset.clip !== insideClip) {
+      inside.dataset.clip = insideClip;
+      inside.style.clipPath = `inset(${insideClip} ${Math.round((1 - insideIn) * 10)}% ${insideClip} ${Math.round((1 - insideIn) * 10)}%)`;
+    }
   }
-  const insideImg = flightEl("insideImg", '[data-shot="inside"] img');
-  insideImg.style.transform = "none";
-
   flightEl("facadeCopy", ".facade-copy").style.opacity = String(facadeOpacity);
   flightEl("planCopy", ".plan-copy").style.opacity = String(planIn * (1 - planOut));
   flightEl("insideCopy", ".inside-copy").style.opacity = String(insideIn);
@@ -363,7 +379,7 @@ function prepareSplits() {
 }
 
 function animateSplits({ immediate = false } = {}) {
-  if (reduced || immediate || !desktopCinema) {
+  if (reduced || immediate) {
     gsap.set(".line-inner", { yPercent: 0 });
     return;
   }
@@ -423,10 +439,31 @@ function initMagnetic() {
   });
 }
 
+function initReveals() {
+  const nodes = document.querySelectorAll(".statement, .residences, .concierge, .lead, .site-footer");
+  if (reduced || !("IntersectionObserver" in window)) {
+    nodes.forEach((node) => node.classList.add("is-revealed"));
+    return;
+  }
+  document.documentElement.classList.add("reveals-on");
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-revealed");
+        observer.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.08, rootMargin: "0px 0px -4% 0px" }
+  );
+  nodes.forEach((node) => observer.observe(node));
+}
+
 function initFlight() {
   const section = document.querySelector(".flight");
   bindNativeProgress(section, noteScroll);
   paintFlight(0);
+  initReveals();
 }
 
 function setPlanMode(mode) {

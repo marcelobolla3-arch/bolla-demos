@@ -65,6 +65,17 @@ a {
   background-size: 3px 3px;
 }
 
+@media (pointer: coarse), (max-width: 768px) {
+  .grain {
+    display: none;
+  }
+
+  .site-header {
+    backdrop-filter: none;
+    background: rgba(244, 239, 230, 0.96);
+  }
+}
+
 .site-header {
   position: fixed;
   top: 0;
@@ -175,7 +186,9 @@ body.on-cinema .site-header {
   height: 100svh;
   overflow: hidden;
   background: #080807;
+  contain: layout paint;
 }
+
 
 .cinema-poster,
 .cinema-stage canvas,
@@ -186,7 +199,7 @@ body.on-cinema .site-header {
   height: 100%;
   transform: scale(1.01);
   transform-origin: center center;
-  will-change: transform;
+  will-change: auto;
 }
 
 .cinema-frame {
@@ -1473,6 +1486,7 @@ html.cinema-desktop .residence figure {
     height: auto;
     object-fit: contain;
     object-position: center top;
+    image-rendering: auto;
   }
 
   .cinema-caption h1 {
@@ -1565,6 +1579,11 @@ html.cinema-desktop .residence figure {
   .preview-cad {
     grid-column: 2;
     grid-row: 1;
+  }
+
+  .preview-cad img {
+    object-fit: contain;
+    transform: scale(1.35);
   }
 
   .preview-copy {
@@ -1677,6 +1696,49 @@ html.cinema-desktop .residence figure {
 @media (pointer: coarse) {
   .cad-viewport {
     touch-action: pan-y;
+  }
+}
+
+html.reveals-on .statement,
+html.reveals-on .residences,
+html.reveals-on .concierge,
+html.reveals-on .lead,
+html.reveals-on .site-footer {
+  opacity: 0.001;
+  transform: translateY(22px);
+  clip-path: inset(6% 0 0 0);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), clip-path 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.reveals-on .statement.is-revealed,
+html.reveals-on .residences.is-revealed,
+html.reveals-on .concierge.is-revealed,
+html.reveals-on .lead.is-revealed,
+html.reveals-on .site-footer.is-revealed {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 0 0);
+}
+
+.residence img,
+.shot img,
+.preview-photo img {
+  transition: opacity 0.45s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .statement,
+  .residences,
+  .concierge,
+  .lead,
+  .site-footer,
+  .residence img,
+  .shot img,
+  .preview-photo img {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    transition: none;
   }
 }
 

@@ -150,7 +150,11 @@
             <div class="tower-explorer">
               <div class="tower-frame">
                 <div class="tower-photo" data-tower-photo>
-                  <img src="/inmobiliaria/arch-kit/tower_elevation_9x16.jpg" alt="" data-elevation-img width="720" height="1280" decoding="async" />
+                  <picture>
+                    <source type="image/avif" srcset="/inmobiliaria/arch-kit/responsive/tower_elevation_9x16-720.avif" />
+                    <source type="image/webp" srcset="/inmobiliaria/arch-kit/responsive/tower_elevation_9x16-720.webp" />
+                    <img src="/inmobiliaria/arch-kit/tower_elevation_9x16.jpg" alt="" data-elevation-img width="720" height="1280" decoding="async" />
+                  </picture>
                   <div class="floor-hits" data-floor-hits></div>
                   <div class="floor-band" data-floor-band aria-hidden="true"></div>
                   <p class="floor-callout" data-floor-callout></p>
@@ -162,7 +166,11 @@
           <div class="shot shot-plan" data-shot="plan">
             <div class="plan-stage">
               <figure class="plan-view" data-plan-3d>
-                  <img data-plan-3d-img src="/inmobiliaria/arch-kit/kf_02_cutaway.jpg" alt="" decoding="async" loading="lazy" />
+                  <picture>
+                    <source type="image/avif" srcset="/inmobiliaria/arch-kit/responsive/kf_02_cutaway-800.avif 800w, /inmobiliaria/arch-kit/responsive/kf_02_cutaway-1600.avif 1600w" sizes="(max-width: 768px) 92vw, 720px" />
+                    <source type="image/webp" srcset="/inmobiliaria/arch-kit/responsive/kf_02_cutaway-800.webp 800w, /inmobiliaria/arch-kit/responsive/kf_02_cutaway-1600.webp 1600w" sizes="(max-width: 768px) 92vw, 720px" />
+                    <img data-plan-3d-img src="/inmobiliaria/arch-kit/kf_02_cutaway.jpg" alt="" decoding="async" loading="lazy" />
+                  </picture>
               </figure>
               <figure class="plan-view cad-view" data-plan-cad>
                 <div class="cad-frame">
@@ -174,7 +182,11 @@
           </div>
 
           <div class="shot shot-inside" data-shot="inside">
-            <img data-inside-img src="/inmobiliaria/arch-kit/kf_03_living_fireplace.jpg" alt="" decoding="async" loading="lazy" />
+            <picture>
+              <source type="image/avif" srcset="/inmobiliaria/arch-kit/responsive/kf_03_living_fireplace-800.avif 800w, /inmobiliaria/arch-kit/responsive/kf_03_living_fireplace-1600.avif 1600w" sizes="(max-width: 768px) 92vw, 720px" />
+              <source type="image/webp" srcset="/inmobiliaria/arch-kit/responsive/kf_03_living_fireplace-800.webp 800w, /inmobiliaria/arch-kit/responsive/kf_03_living_fireplace-1600.webp 1600w" sizes="(max-width: 768px) 92vw, 720px" />
+              <img data-inside-img src="/inmobiliaria/arch-kit/kf_03_living_fireplace.jpg" alt="" decoding="async" loading="lazy" />
+            </picture>
           </div>
 
           <div class="flight-copy facade-copy">
@@ -200,7 +212,11 @@
 
           <aside class="floor-readout apartment-preview" aria-live="polite">
             <figure class="preview-photo">
-              <img data-preview-photo src="/inmobiliaria/arch-kit/kf_03_living_fireplace.jpg" alt="" decoding="async" loading="lazy" />
+              <picture>
+                <source type="image/avif" srcset="/inmobiliaria/arch-kit/responsive/kf_03_living_fireplace-800.avif 800w, /inmobiliaria/arch-kit/responsive/kf_03_living_fireplace-1600.avif 1600w" sizes="(max-width: 768px) 46vw, 280px" />
+                <source type="image/webp" srcset="/inmobiliaria/arch-kit/responsive/kf_03_living_fireplace-800.webp 800w, /inmobiliaria/arch-kit/responsive/kf_03_living_fireplace-1600.webp 1600w" sizes="(max-width: 768px) 46vw, 280px" />
+                <img data-preview-photo src="/inmobiliaria/arch-kit/kf_03_living_fireplace.jpg" alt="" decoding="async" loading="lazy" />
+              </picture>
             </figure>
             <button class="preview-cad" type="button" data-preview-cad>
               <img data-preview-cad-img src="/inmobiliaria/arch-kit/floorplan_3b.svg" alt="" />
