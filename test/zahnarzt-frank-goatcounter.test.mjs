@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, statSync } from "node:fs";
 import http from "node:http";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { setTimeout as delay } from "node:timers/promises";
@@ -120,11 +121,12 @@ const chromePath = ["/usr/local/bin/google-chrome", "/usr/bin/google-chrome", "/
 test("headless demo fires pageviews and /zahnarzt-frank/ev events without double prefix", { skip: !chromePath }, async () => {
   const port = 8791;
   const debugPort = 9347;
+  const userDataDir = mkdtempSync(join(tmpdir(), "zahnarzt-frank-gc-"));
   const server = spawn("python3", ["-m", "http.server", String(port)], { cwd: new URL(".", root).pathname, stdio: "ignore" });
   const chrome = spawn(chromePath, [
-    "--headless=new", "--disable-gpu", "--no-sandbox",
+    "--headless=new", "--disable-gpu", "--no-sandbox", "--disable-dev-shm-usage", "--no-first-run",
     "--remote-debugging-port=" + debugPort,
-    "--user-data-dir=/tmp/zahnarzt-frank-gc-chrome",
+    "--user-data-dir=" + userDataDir,
     "about:blank",
   ], { stdio: "ignore" });
 
@@ -143,7 +145,7 @@ test("headless demo fires pageviews and /zahnarzt-frank/ev events without double
   let socket;
   try {
     let version;
-    for (let i = 0; i < 40 && !version; i += 1) {
+    for (let i = 0; i < 80 && !version; i += 1) {
       try {
         const body = await new Promise((resolve, reject) => {
           http.get("http://127.0.0.1:" + debugPort + "/json/version", (res) => {

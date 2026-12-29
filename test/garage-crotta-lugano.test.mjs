@@ -261,20 +261,18 @@ function runMetrics(source, href, store = new Map()) {
 }
 
 test("internal traffic never installs the counter and a link tag is not a person", () => {
-  for (const html of [chatHtml, voiceHtml]) {
-    const source = metricsSource(html);
-    assert.match(html, /skipgc/);
-    assert.match(html, /bollastudio\.goatcounter\.com\/count/);
-    assert.match(html, /window\.bsTrack=function/);
-    assert.match(html, /event:true/);
-    assert.ok(source.indexOf("if(internal)return") < source.indexOf("appendChild"));
-    const blocked = runMetrics(source, "http://local.test/page/?internal=1");
-    assert.equal(blocked.created.length, 0);
-    assert.equal(blocked.document.documentElement["data-crotta-metrics"], "off");
-    blocked.window.bsTrack("/response", "chat-response");
-    assert.equal(blocked.created.length, 0);
-  }
-  const source = metricsSource(chatHtml);
+  const html = chatHtml;
+  const source = metricsSource(html);
+  assert.match(html, /skipgc/);
+  assert.match(html, /bollastudio\.goatcounter\.com\/count/);
+  assert.match(html, /window\.bsTrack=function/);
+  assert.match(html, /event:true/);
+  assert.ok(source.indexOf("if(internal)return") < source.indexOf("appendChild"));
+  const blocked = runMetrics(source, "http://local.test/page/?internal=1");
+  assert.equal(blocked.created.length, 0);
+  assert.equal(blocked.document.documentElement["data-crotta-metrics"], "off");
+  blocked.window.bsTrack("/response", "chat-response");
+  assert.equal(blocked.created.length, 0);
   const store = new Map();
   runMetrics(source, "http://local.test/page/?internal=1", store);
   const still = runMetrics(source, "http://local.test/page/", store);
@@ -306,24 +304,25 @@ test("internal traffic never installs the counter and a link tag is not a person
 });
 
 test("pages state only source-backed facts and do not collect personal details", () => {
-  for (const html of [chatHtml, voiceHtml]) {
-    assert.match(html, new RegExp(notice.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
-    assert.match(html, new RegExp(privacy.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
-    assert.match(html, /non una cancellazione globale/);
-    assert.match(html, /può ancora includere la trascrizione/);
-    assert.match(html, /Via al Campanile 1, Lugano/);
-    assert.match(html, /6900/);
-    assert.match(html, /6962/);
-    assert.match(html, /non mostra una posizione su mappa/);
-    assert.match(html, /Vespa, Moto Guzzi, Aprilia/);
-    assert.match(html, /non sono trattate qui come concessionari ufficiali/);
-    assert.match(html, /091 972 18 28/);
-    assert.doesNotMatch(html, /076\s*505|0765051232|noleggio|Boscioro|prezzo|finanziamento|<form/i);
-    assert.doesNotMatch(html, /agent_6201|agent_3101|agent_5901/);
-    assert.doesNotMatch(html, /mailto:|tel:/);
-  }
+  const html = chatHtml;
+  assert.match(html, new RegExp(notice.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  assert.match(html, new RegExp(privacy.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  assert.match(html, /non una cancellazione globale/);
+  assert.match(html, /può ancora includere la trascrizione/);
+  assert.match(html, /Via al Campanile 1, Lugano/);
+  assert.match(html, /6900/);
+  assert.match(html, /6962/);
+  assert.match(html, /non mostra una posizione su mappa/);
+  assert.match(html, /Vespa, Moto Guzzi, Aprilia/);
+  assert.match(html, /non sono trattate qui come concessionari ufficiali/);
+  assert.match(html, /091 972 18 28/);
+  assert.doesNotMatch(html, /076\s*505|0765051232|noleggio|Boscioro|prezzo|finanziamento|<form/i);
+  assert.doesNotMatch(html, /agent_6201|agent_3101|agent_5901/);
+  assert.doesNotMatch(html, /mailto:|tel:/);
   assert.match(chatHtml, /textOnly|Conversazione libera, solo testo/);
-  assert.match(voiceHtml, /non significa che la linea sia connessa/);
+  assert.match(voiceHtml, /Demo non disponibile/);
+  assert.match(voiceHtml, /Questa demo non è più accessibile/);
+  assert.doesNotMatch(voiceHtml, /bollastudio\.goatcounter\.com\/count|elevenlabs|agent_5901|<form/i);
   assert.match(legacy, /Luca Rossi/);
   assert.doesNotMatch(legacy, /agent_5901|elevenlabs|textOnly/);
 });
@@ -375,9 +374,15 @@ test("page load with internal=1 does not request the counter or the provider", {
       try {
       await withChrome({ url, fail, watch }, async (page, attempted) => {
         assert.deepEqual(attempted, []);
-        assert.equal(await evaluate(page, "document.documentElement.getAttribute('data-crotta-metrics')"), "off");
         assert.equal(await evaluate(page, "document.querySelectorAll('script[src*=\"zgo.at\"],script[src*=\"goatcounter\"]').length"), 0);
         const text = await evaluate(page, "document.body.innerText");
+        if (name === "voce") {
+          assert.match(text, /Demo non disponibile/);
+          assert.match(text, /Questa demo non è più accessibile/);
+          assert.equal(await evaluate(page, "document.documentElement.getAttribute('data-crotta-metrics')"), null);
+          return;
+        }
+        assert.equal(await evaluate(page, "document.documentElement.getAttribute('data-crotta-metrics')"), "off");
         assert.match(text, /Demo non ufficiale realizzata da BOLLA STUDIO/);
         assert.match(text, /Non connesso|Not connected|Nicht verbunden|Non connecté/);
         for (const [label, width, height] of [["375", 375, 1400], ["desktop", 1280, 1400]]) {

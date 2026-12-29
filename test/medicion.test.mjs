@@ -304,7 +304,7 @@ test("peccadille copies interno and the cookie onto the chat link only", () => {
     const url = new URL(href);
     const records = {
       "chat-link": { href: "https://demo.bollastudio.com/restaurant-ch/de/?p=de-ber-32-peccadille", attrs: {} },
-      "voice-link": { href: "https://elevenlabs.io/app/talk-to?agent_id=agent_9701m72qec37f23r4wryyfqn0vpr", attrs: {} },
+      "voice-link": { href: "", attrs: {} },
     };
     function wrap(id) {
       return {
@@ -341,10 +341,11 @@ test("peccadille copies interno and the cookie onto the chat link only", () => {
   }
   const marked = boot("https://demo.bollastudio.com/peccadille/?p=de-ber-32-peccadille&interno=1");
   assert.equal(marked.records["chat-link"].href, "https://demo.bollastudio.com/restaurant-ch/de/?p=de-ber-32-peccadille&internal=1");
-  assert.equal(marked.records["voice-link"].href, "https://elevenlabs.io/app/talk-to?agent_id=agent_9701m72qec37f23r4wryyfqn0vpr");
+  assert.equal(marked.records["voice-link"].href, "");
+  assert.doesNotMatch(html, /agent_9701m72qec37f23r4wryyfqn0vpr|elevenlabs\.io\/app\/talk-to/);
   const fromCookie = boot("https://demo.bollastudio.com/peccadille/?p=camp-2", "bolla_internal=1");
   assert.match(fromCookie.records["chat-link"].href, /internal=1$/);
-  assert.doesNotMatch(fromCookie.records["voice-link"].href, /internal/);
+  assert.equal(fromCookie.records["voice-link"].href, "");
 });
 
 function withoutUnlistedDemos(rendered, committed) {
@@ -405,7 +406,13 @@ test("every counting page shares the marker and the doc lists its visit and even
   assert.match(hotelRow.events.join(" "), /\/request\/confirm\?p=\{p\}/);
   const chat = demos.find((row) => row.route === "/garage-crotta-lugano/chat/");
   assert.match(chat.events.join(" "), /\/response\/\{lang\}/);
-  const voice = demos.find((row) => row.route === "/garage-crotta-lugano/voce/");
-  assert.match(voice.events.join(" "), /\/connected\/\{lang\}/);
+  const retired = rows.filter((row) => row.kind === "retirada").map((row) => row.route).sort();
+  assert.deepEqual(retired, [
+    "/da-serafino-food-cost/",
+    "/garage-crotta-lugano/voce/",
+    "/la-tavernetta-porto-taverna/",
+    "/voz/lagoon42/",
+  ]);
+  assert.equal(demos.find((row) => row.route === "/garage-crotta-lugano/voce/"), undefined);
   assert.equal(demos.find((row) => row.route === "/es/").events.length, 0);
 });
