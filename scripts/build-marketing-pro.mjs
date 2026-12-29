@@ -1,5 +1,5 @@
 /**
- * Writes the static marketing-pro demo pages.
+ * Writes the static marketing-pro agency dashboard.
  * GitHub Pages serves the generated HTML; this script is not required at runtime.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -9,16 +9,17 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 function metrics(base, title) {
-  return `<!-- GoatCounter (BOLLA STUDIO): page ${base}/?p=<tag>; events under ${base}/...; ?internal=1 -> localStorage skipgc=t, nothing counted or loaded (?internal=0 resets) -->
+  return `<!-- GoatCounter (BOLLA STUDIO): page ${base}/?p=<tag>; events under ${base}/...; ?internal=1 or ?owner=1 -> localStorage skipgc=t, nothing counted or loaded (?internal=0 resets) -->
 <script>
 (function(){
  var BASE='${base}';
  var m=(location.search+location.hash).match(/[?&#]internal=([01])/);
  var mo=(location.search+location.hash).match(/[?&#]interno=([01])/);
+ var mw=(location.search+location.hash).match(/[?&#]owner=([01])/);
  var bollaOff=false;
  function bollaCookie(on){try{var secure="";try{if(location.protocol==="https:")secure="; Secure";}catch(e){}document.cookie=on?"bolla_internal=1; Path=/; Max-Age=34560000; SameSite=Lax"+secure:"bolla_internal=; Path=/; Max-Age=0; SameSite=Lax";}catch(e){}}
  function bollaStore(on){try{if(on)localStorage.setItem("skipgc","t");else localStorage.removeItem("skipgc");}catch(e){}bollaCookie(on);}
- try{var qh=location.search+location.hash;var ia=m?qh.lastIndexOf("internal="):-1;var io=mo?qh.lastIndexOf("interno="):-1;if(ia>=0||io>=0){var bollaOn=(io>ia?mo[1]:m[1])==="1";bollaOff=!bollaOn;bollaStore(bollaOn);}}catch(e){}
+ try{var qh=location.search+location.hash;var ia=m?qh.lastIndexOf("internal="):-1;var io=mo?qh.lastIndexOf("interno="):-1;var iw=mw?qh.lastIndexOf("owner="):-1;if(ia>=0||io>=0||iw>=0){var pick=m;var at=ia;if(io>at){pick=mo;at=io;}if(iw>at){pick=mw;at=iw;}var bollaOn=pick[1]==="1";bollaOff=!bollaOn;bollaStore(bollaOn);}}catch(e){}
  var internal=false;try{internal=localStorage.getItem("skipgc")==="t";}catch(e){}
  try{if(!internal&&/(?:^|; )bolla_internal=1(?:;|$)/.test(document.cookie||"")){internal=true;try{localStorage.setItem("skipgc","t");}catch(e){}}else if(internal)bollaCookie(true);}catch(e){}
  var bollaAudit="";try{var bollaPm=location.search.match(/[?&]p=([^&#]*)/)||location.search.match(/[?&]link_id=([^&#]*)/);if(bollaPm)bollaAudit=decodeURIComponent(bollaPm[1]).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60);}catch(e){}if(bollaAudit.indexOf("bmaudit-")===0){internal=true;if(!bollaOff)bollaStore(true);}
@@ -57,518 +58,459 @@ const banner = {
   es: 'Demo en vivo de <a href="https://bollastudio.com">Bolla Studio</a> — agencia ficticia de ejemplo, adaptable 1:1 a tu agencia. <a href="https://linkedin.com/in/marcelo-bolla-ai">LinkedIn</a>.',
 };
 
+function clients(lang) {
+  const names = {
+    de: [
+      ["seeblick", "Zahnzentrum Seeblick", "Zahnmedizin", "dental.webp", "ZS", "Dr. Lea Brunner", "Ruhig, präzise, ohne Fachjargon."],
+      ["seeburg", "Hotel Seeburg", "Hospitality", "hotel.webp", "HS", "Mara Keller", "Warm, knapp, mit Blick auf den See."],
+      ["liora", "Maison Liora", "Mode", "fashion.webp", "ML", "Nina Vogt", "Leise, stofflich, ohne Superlative."],
+      ["halden", "Atelier Halden", "Architektur", "atelier.webp", "AH", "Jonas Halden", "Klar, handwerklich, mit Mass."],
+      ["morgen", "Cafe Morgenrot", "Gastronomie", "cafe.webp", "CM", "Sofia Meier", "Nahbar, saisonal, ohne Werbesprache."],
+    ],
+    it: [
+      ["seeblick", "Studio Dentale Aurelia", "Odontoiatria", "dental.webp", "SA", "Dott.ssa Elena Riva", "Calmo, preciso, senza gergo."],
+      ["seeblick2", "Hotel Lario", "Hospitality", "hotel.webp", "HL", "Marta Conti", "Caldo, breve, con vista lago."],
+      ["liora", "Maison Liora", "Moda", "fashion.webp", "ML", "Nina Ferri", "Silenzioso, materico, senza superlativi."],
+      ["halden", "Studio Halden", "Architettura", "atelier.webp", "SH", "Luca Halden", "Chiaro, artigianale, misurato."],
+      ["morgen", "Caffe Mattino", "Ristorazione", "cafe.webp", "CM", "Sofia Greco", "Vicino, di stagione, senza tono pubblicitario."],
+    ],
+    es: [
+      ["seeblick", "Clinica Dental Miramar", "Odontologia", "dental.webp", "CM", "Dra. Elena Rios", "Serena, precisa, sin jerga."],
+      ["seeburg", "Hotel Mirador Mar", "Hospitalidad", "hotel.webp", "HM", "Marta Soler", "Calida, breve, con vista al mar."],
+      ["liora", "Maison Liora", "Moda", "fashion.webp", "ML", "Nina Vidal", "Serena, material, sin superlativos."],
+      ["halden", "Estudio Halden", "Arquitectura", "atelier.webp", "EH", "Lucas Halden", "Clara, artesanal, con medida."],
+      ["morgen", "Cafe Amanecer", "Hosteleria", "cafe.webp", "CA", "Sofia Marin", "Cercana, de temporada, sin tono publicitario."],
+    ],
+  };
+  const captions = {
+    de: [
+      { ig: "Das Licht am Empfang bleibt ruhig. Termine diese Woche noch frei.", li: "Ein Praxisraum, der Vertrauen schafft, bevor das Gespräch beginnt.", fb: "Neue Öffnungszeiten am Samstagvormittag, mit kurzer Wartezeit." },
+      { ig: "Der See liegt still. Zwei Zimmer mit Terrasse sind diese Woche frei.", li: "Gastfreundschaft beginnt vor der Anreise, mit einer klaren Antwort.", fb: "Frühstück auf der Terrasse, solange das Licht noch weich ist." },
+      { ig: "Wolle, Leder, ruhiges Licht. Die neue Kollektion liegt bereit.", li: "Weniger Stücke, bessere Stoffe. So spricht Maison Liora.", fb: "Die Handschuhe sind wieder da, in drei ruhigen Farben." },
+      { ig: "Holz, Licht und ein Modell, das man anfassen kann.", li: "Ein Haus beginnt mit dem Massstab, nicht mit dem Rendering.", fb: "Offenes Atelier am Donnerstag, mit dem neuen Holzmodell." },
+      { ig: "Der erste Kaffee, bevor die Strasse laut wird.", li: "Saisonale Karte, kurze Wege, ein ruhiger Tresen.", fb: "Das Croissant kommt um sieben aus dem Ofen." },
+    ],
+    it: [
+      { ig: "La luce in reception resta calma. Posti liberi questa settimana.", li: "Uno spazio che crea fiducia prima ancora della conversazione.", fb: "Nuovi orari del sabato mattina, con attesa breve." },
+      { ig: "Il lago è fermo. Due camere con terrazza sono libere questa settimana.", li: "L'ospitalità comincia prima dell'arrivo, con una risposta chiara.", fb: "Colazione in terrazza, finché la luce è ancora morbida." },
+      { ig: "Lana, pelle, luce calma. La nuova collezione è pronta.", li: "Meno capi, tessuti migliori. Così parla Maison Liora.", fb: "I guanti sono tornati, in tre colori quieti." },
+      { ig: "Legno, luce e un modello che si può toccare.", li: "Una casa comincia dalla scala, non dal rendering.", fb: "Studio aperto giovedì, con il nuovo modello in legno." },
+      { ig: "Il primo caffè, prima che la strada diventi rumorosa.", li: "Menu di stagione, percorsi brevi, un banco quieto.", fb: "Il cornetto esce dal forno alle sette." },
+    ],
+    es: [
+      { ig: "La luz de recepción sigue en calma. Hay huecos esta semana.", li: "Un espacio que genera confianza antes de la conversación.", fb: "Nuevo horario del sábado por la mañana, con espera breve." },
+      { ig: "El mar está quieto. Quedan dos habitaciones con terraza esta semana.", li: "La hospitalidad empieza antes de llegar, con una respuesta clara.", fb: "Desayuno en la terraza, mientras la luz sigue suave." },
+      { ig: "Lana, piel, luz serena. La nueva colección está lista.", li: "Menos piezas, mejores tejidos. Así habla Maison Liora.", fb: "Los guantes han vuelto, en tres colores quietos." },
+      { ig: "Madera, luz y una maqueta que se puede tocar.", li: "Una casa empieza por la escala, no por el render.", fb: "Estudio abierto el jueves, con la nueva maqueta de madera." },
+      { ig: "El primer café, antes de que la calle se vuelva ruidosa.", li: "Carta de temporada, recorridos cortos, una barra serena.", fb: "El cruasán sale del horno a las siete." },
+    ],
+  };
+  const briefs = {
+    de: [
+      "Brief Seeblick: ruhige Praxisräume, Tageslicht, keine Vorher-nachher-Bilder.",
+      "Brief Seeburg: See, Leinen, Terrasse. Kurze Captions, keine Rabattaktion.",
+      "Brief Liora: Stoffe nah, wenig Text, keine Models mit Schrift im Bild.",
+      "Brief Halden: Modelle, Holz, Massstab. Keine glatten Renderings.",
+      "Brief Morgenrot: Tresen, Morgenlicht, saisonale Karte.",
+    ],
+    it: [
+      "Brief Aurelia: spazi quieti, luce naturale, niente prima e dopo.",
+      "Brief Lario: lago, lino, terrazza. Caption brevi, niente sconti.",
+      "Brief Liora: tessuti da vicino, poco testo, niente scritte in foto.",
+      "Brief Halden: modelli, legno, scala. Niente rendering lucidi.",
+      "Brief Mattino: banco, luce del mattino, menu di stagione.",
+    ],
+    es: [
+      "Brief Miramar: espacios serenos, luz natural, sin antes y después.",
+      "Brief Mirador: mar, lino, terraza. Textos cortos, sin descuentos.",
+      "Brief Liora: tejidos de cerca, poco texto, sin letras en la foto.",
+      "Brief Halden: maquetas, madera, escala. Sin renders brillantes.",
+      "Brief Amanecer: barra, luz de mañana, carta de temporada.",
+    ],
+  };
+  const deliverables = {
+    de: ["8 Posts, 1 Video, 1 Report", "12 Posts, 2 Videos, 1 Report", "10 Posts, 3 Videos, 1 Lookbook", "6 Posts, 1 Film, 1 Report", "16 Posts, 2 Reels, 1 Report"],
+    it: ["8 post, 1 video, 1 report", "12 post, 2 video, 1 report", "10 post, 3 video, 1 lookbook", "6 post, 1 film, 1 report", "16 post, 2 reel, 1 report"],
+    es: ["8 posts, 1 vídeo, 1 informe", "12 posts, 2 vídeos, 1 informe", "10 posts, 3 vídeos, 1 lookbook", "6 posts, 1 película, 1 informe", "16 posts, 2 reels, 1 informe"],
+  };
+  const colors = [
+    ["#d9c7b4", "#8d6a52", "#f7f1e8"],
+    ["#1f4d45", "#c4a574", "#f4efe6"],
+    ["#3d342c", "#cfc3b4", "#f7f3ee"],
+    ["#6d5a45", "#d7c4a8", "#f3eee6"],
+    ["#8d3b2f", "#e7d3b0", "#faf6f0"],
+  ];
+  return names[lang].map((row, i) => ({
+    id: row[0],
+    name: row[1],
+    sector: row[2],
+    image: row[3],
+    mark: row[4],
+    contact: row[5],
+    tone: row[6],
+    colors: colors[i],
+    fonts: "Palatino / Segoe UI",
+    channels: ["Instagram", "Facebook", "LinkedIn", "TikTok"],
+    kpis: { reach: 18000 + i * 2400, leads: 42 + i * 7, cpl: 28 + i * 3, roas: (3.1 + i * 0.2).toFixed(1) },
+    series: [42, 48, 51, 47, 62, 58, 71].map((n) => n + i * 3),
+    notes: briefs[lang][i],
+    history: lang === "de" ? ["Kickoff im März", "Brand Kit freigegeben", "Erster Monatsreport"] : lang === "it" ? ["Kickoff a marzo", "Brand kit approvato", "Primo report mensile"] : ["Kickoff en marzo", "Brand kit aprobado", "Primer informe mensual"],
+    brief: briefs[lang][i],
+    onboarding: [
+      { label: lang === "de" ? "Zugang zu den Kanälen" : lang === "it" ? "Accesso ai canali" : "Acceso a los canales", done: true },
+      { label: lang === "de" ? "Brand Kit und Tonalität" : lang === "it" ? "Brand kit e tono di voce" : "Brand kit y tono de voz", done: i < 3 },
+      { label: lang === "de" ? "Creative Brief unterschrieben" : lang === "it" ? "Brief creativo firmato" : "Brief creativo firmado", done: i < 2 },
+      { label: lang === "de" ? "Erster Redaktionsplan" : lang === "it" ? "Primo piano editoriale" : "Primer plan editorial", done: false },
+    ],
+    hoursUsed: 18 + i * 4,
+    hoursTotal: 40,
+    deliverables: deliverables[lang][i],
+    captions: captions[lang][i],
+    videoTitle: lang === "de" ? "Kurzes Raumvideo, 12 Sekunden" : lang === "it" ? "Video breve dello spazio, 12 secondi" : "Video breve del espacio, 12 segundos",
+    reportLine: lang === "de" ? "Beispieldaten: Reichweite steigt, wenn der Freigabezyklus unter zwei Tagen bleibt." : lang === "it" ? "Dati di esempio: la copertura sale quando il ciclo di approvazione resta sotto i due giorni." : "Datos de ejemplo: el alcance sube cuando el ciclo de aprobacion queda por debajo de dos dias.",
+    posts: captions[lang][i],
+    reportWa: captions[lang][i].ig,
+    reportEmail: captions[lang][i].li,
+  }));
+}
+
 const copy = {
   de: {
     htmlLang: "de-CH",
-    brand: "Atelier Nordlicht",
+    locale: "de-CH",
+    agency: "Atelier Nordlicht",
     place: "Zürich · Beispielagentur",
-    title: "Marketing Demo · WhatsApp, Publishing und Reports · BOLLA STUDIO",
-    h1: "In 20 Sekunden sehen, wie die Agentur nachts antwortet und publiziert.",
-    intro: "Fiktive Agentur, echter Ablauf: WhatsApp-Anfrage um 22:30, Posts für Instagram, LinkedIn und Facebook, danach der Wochenreport. Alles Simulation, nichts wird gesendet.",
-    ctaChat: "WhatsApp testen",
-    ctaPub: "Publishing testen",
-    ctaRep: "Report ansehen",
-    q1t: "1. WhatsApp öffnen",
-    q1: "Fertige Anfrage antippen oder selbst schreiben. Antwort, Qualifikation und Lead-Notiz sofort.",
-    q2t: "2. Posts erzeugen",
-    q2: "Kunde wählen, drei Kanäle prüfen, mit einem Klick freigeben. Der Wochenkalender füllt sich live.",
-    q3t: "3. Report umschalten",
-    q3: "Gleicher Snapshot per WhatsApp oder E-Mail. Kennzahlen der Beispielkunden.",
-    assist: "24/7 WhatsApp-Assistent",
-    assistLead: "Tippen Sie eine typische Anfrage oder schreiben Sie selbst. Geschriebenes Beispiel, kein Live-Modell.",
-    send: "Senden",
-    placeholder: "Nachricht schreiben",
-    leadTitle: "Lead und Zusammenfassung",
-    leadEmpty: "Noch keine Anfrage. Tippen Sie eine Frage oder schreiben Sie eine Nachricht.",
-    intent: "Absicht",
-    score: "Qualifikation",
-    next: "Nächster Schritt",
-    capture: "Erfasst",
-    publish: "Automatisches Social Publishing",
-    publishLead: "Kunde wählen, Posts erzeugen, Vorschau prüfen und freigeben. Nichts geht live.",
-    client: "Kunde / Kampagne",
-    generate: "Posts erzeugen",
-    schedule: "Freigeben und planen",
-    previewEmpty: "Noch keine Posts. Wählen Sie einen Kunden und erzeugen Sie die Vorschau.",
-    needGenerate: "Bitte zuerst die Posts erzeugen.",
-    calendar: "Wochenkalender",
-    report: "Kundenreport und Onboarding-Snapshot",
-    reportLead: "Wöchentlicher Report, wie ihn der Kunde per WhatsApp oder E-Mail erhält.",
-    wa: "WhatsApp",
-    email: "E-Mail",
-    reach: "Reichweite",
-    leads: "Leads",
-    cpl: "Kosten / Lead",
-    roas: "ROAS",
-    foot: "Atelier Nordlicht ist eine fiktive Beispielagentur. Live-Demo von Bolla Studio, 1:1 anpassbar.",
-    hello: "Grüezi, hier ist der Beispiel-Assistent von Atelier Nordlicht. Es ist 22:30, ich bin erreichbar.",
-    days: ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"],
-    channels: { ig: "Instagram", li: "LinkedIn", fb: "Facebook" },
-    schedOk: "Demo-Plan: {channel} für {client} am {day}. Nichts publiziert, nichts gesendet.",
+    title: "Marketing Demo · Agentur-Dashboard · BOLLA STUDIO",
+    weekdays: ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"],
+    nav: { home: "Übersicht", clients: "Kunden", pipeline: "Pipeline", assist: "WhatsApp", calendar: "Kalender", approvals: "Freigaben", studio: "Studio", report: "Reports", onboarding: "Onboarding", hours: "Stunden", tasks: "Aufgaben" },
+    t: {
+      kicker: "Beispielagentur · alle Module verbunden",
+      heroTitle: "Die Agentur an einem Ort: Kunden, Leads, Freigaben.",
+      heroLead: "Fiktive Daten, echter Ablauf. WhatsApp qualifiziert nachts, der Lead landet in der Pipeline, der Post geht in die Freigabe.",
+      openAssist: "WhatsApp öffnen",
+      openCalendar: "Kalender öffnen",
+      kpiClients: "Aktive Kunden",
+      kpiLeads: "Offene Leads",
+      kpiApprovals: "Freigaben offen",
+      kpiTasks: "Offene Aufgaben",
+      today: "Heute",
+      demoNoteTitle: "Demo",
+      demoNote: "Alles bleibt im Browser. Kennzahlen sind Beispieldaten, nichts wird gesendet.",
+      clientsTitle: "Kunden der Agentur",
+      clientsLead: "Jede Marke hat Brand Kit, Tonalität, Kanäle und Verlauf.",
+      channels: "Kanäle",
+      tone: "Tonalität",
+      fonts: "Schriften",
+      brandKit: "Brand Kit",
+      kpis: "Kennzahlen",
+      reach: "Reichweite",
+      leads: "Leads",
+      demoData: "Beispieldaten, keine echten Kampagnen.",
+      notes: "Notizen",
+      history: "Verlauf",
+      clientPosts: "Posts",
+      pipelineTitle: "Lead-Pipeline",
+      pipelineLead: "Neue Anfragen kommen aus dem WhatsApp-Assistenten und sind mit dem CRM verknüpft.",
+      bizTitle: "Neugeschäft der Agentur",
+      bizLead: "Eigene Prospects, versendete Angebote und Follow-ups.",
+      prospect: "Prospect",
+      stage: "Stand",
+      next: "Nächster Schritt",
+      empty: "Noch leer",
+      unassigned: "Noch ohne Kunde",
+      stages: { new: "Neu", qualified: "Qualifiziert", proposal: "Angebot", won: "Gewonnen", lost: "Verloren" },
+      status: { draft: "Entwurf", review: "In Freigabe", changes: "Änderung", approved: "Freigegeben", scheduled: "Geplant", published: "Publiziert" },
+      assistTitle: "WhatsApp 24/7",
+      assistLead: "Tippen Sie eine Anfrage. Der Assistent qualifiziert und legt den Lead in die Pipeline.",
+      placeholder: "Nachricht schreiben",
+      send: "Senden",
+      leadEmpty: "Noch kein Lead aus diesem Gespräch.",
+      playNight: "Nachtanfrage abspielen",
+      leadArrived: "Neuer Lead:",
+      hello: "Guten Abend. Ich suche eine Agentur für unsere Praxis.",
+      calendarTitle: "Redaktionskalender",
+      calendarLead: "Posts pro Kunde, mit Status von Entwurf bis publiziert.",
+      generate: "Post erzeugen",
+      schedule: "Zur Freigabe senden",
+      generated: "Entwurf erzeugt",
+      needGenerate: "Zuerst einen Entwurf erzeugen",
+      sentApproval: "Post wartet auf Freigabe",
+      approvalsTitle: "Kundenfreigabe",
+      approvalsLead: "Der Kunde gibt frei oder verlangt eine neue Version mit Kommentar.",
+      approve: "Freigeben",
+      requestChanges: "Änderung verlangen",
+      clientRole: "Kunde",
+      approvedNote: "Freigegeben, Version bleibt.",
+      changeNote: "Bitte das Bild ruhiger halten und die Caption kürzen.",
+      studioTitle: "KI-Studio",
+      studioLead: "Creatives und Videos pro Kunde. Die Modegalerie liegt auf BOLLA Studio.",
+      makeCreative: "Creative erzeugen",
+      makeVideo: "Video erzeugen",
+      modaLink: "Modegalerie öffnen",
+      creative: "Creative",
+      video: "Video",
+      reportTitle: "Kampagnenreport",
+      reportLead: "Reichweite, Leads, CPL und ROAS.",
+      exportPdf: "Als PDF drucken",
+      hoursTitle: "Stunden und Lieferungen",
+      hoursLead: "Retainer-Nutzung pro Kunde, ohne Preise.",
+      client: "Kunde",
+      used: "Stunden",
+      deliverables: "Lieferungen",
+      tasksTitle: "Aufgaben und Erinnerungen",
+      notifications: "Mitteilungen",
+      close: "Schliessen",
+      resetDone: "Demo zurückgesetzt",
+    },
+    prompts: [
+      { id: "quote", match: "praxis", q: "Wir sind eine Zahnarztpraxis und brauchen Instagram.", a: "Danke. Ich notiere: Praxis, Instagram, Start im nächsten Monat. Ich lege den Lead als qualifiziert an.", leadName: "Praxis am Park", need: "Instagram und lokale Reichweite", score: "Qualifiziert", clientId: "seeblick" },
+      { id: "kpi", match: "hotel", q: "Unser Hotel will mehr Direktbuchungen.", a: "Verstanden. Ich frage nach Saison und Kanälen und lege den Lead in die Pipeline.", leadName: "Seehotel Anfrage", need: "Direktbuchungen, Social und Report", score: "Qualifiziert", clientId: "seeburg" },
+      { id: "urgent", match: "heute", q: "Können wir heute noch sprechen?", a: "Heute Abend ist das Team offline. Ich halte die Anfrage fest und schlage morgen 09:30 vor.", leadName: "Dringende Anfrage", need: "Gespräch morgen früh", score: "Neu", clientId: "" },
+    ],
+    fallback: { id: "fallback", q: "", a: "Danke, ich habe die Anfrage notiert und als neuen Lead angelegt.", leadName: "Neue Anfrage", need: "Noch zu klären", score: "Neu", clientId: "" },
+    replies: { quote: { a: "ok" }, kpi: { a: "ok" }, urgent: { a: "ok" } },
   },
   it: {
     htmlLang: "it",
-    brand: "Studio Lumen",
+    locale: "it-IT",
+    agency: "Studio Lumen",
     place: "Milano · agenzia di esempio",
-    title: "Demo agenzia marketing · WhatsApp, publishing e report · BOLLA STUDIO",
-    h1: "In 20 secondi vedi come l’agenzia risponde di notte e pubblica.",
-    intro: "Agenzia fittizia, flusso reale: richiesta WhatsApp alle 22:30, post per Instagram, LinkedIn e Facebook, poi il report settimanale. Tutto simulato, non si invia nulla.",
-    ctaChat: "Prova WhatsApp",
-    ctaPub: "Prova il publishing",
-    ctaRep: "Vedi il report",
-    q1t: "1. Apri WhatsApp",
-    q1: "Tocca una richiesta pronta o scrivi tu. Risposta, qualifica e nota lead subito.",
-    q2t: "2. Genera i post",
-    q2: "Scegli il cliente, controlla tre canali, approva con un clic. Il calendario si aggiorna live.",
-    q3t: "3. Cambia report",
-    q3: "Stesso snapshot via WhatsApp o email. Numeri dei clienti di esempio.",
-    assist: "Assistente WhatsApp 24/7",
-    assistLead: "Tocca una richiesta tipica o scrivi tu. Esempio scritto, non un modello live.",
-    send: "Invia",
-    placeholder: "Scrivi un messaggio",
-    leadTitle: "Lead e riepilogo",
-    leadEmpty: "Nessuna richiesta. Tocca una domanda o scrivi un messaggio.",
-    intent: "Intento",
-    score: "Qualifica",
-    next: "Prossimo passo",
-    capture: "Salvato",
-    publish: "Publishing social automatico",
-    publishLead: "Scegli il cliente, genera i post, controlla l’anteprima e approva. Nulla va online.",
-    client: "Cliente / campagna",
-    generate: "Genera i post",
-    schedule: "Approva e pianifica",
-    previewEmpty: "Nessun post. Scegli un cliente e genera l’anteprima.",
-    needGenerate: "Prima genera i post.",
-    calendar: "Calendario settimanale",
-    report: "Report cliente e snapshot di onboarding",
-    reportLead: "Report settimanale, come lo riceve il cliente su WhatsApp o email.",
-    wa: "WhatsApp",
-    email: "Email",
-    reach: "Copertura",
-    leads: "Lead",
-    cpl: "Costo / lead",
-    roas: "ROAS",
-    foot: "Studio Lumen è un’agenzia fittizia di esempio. Demo live di Bolla Studio, adattabile 1:1.",
-    hello: "Buongiorno, sono l’assistente di esempio di Studio Lumen. Sono le 22:30 e sono attivo.",
-    days: ["Lun", "Mar", "Mer", "Gio", "Ven", "Sab", "Dom"],
-    channels: { ig: "Instagram", li: "LinkedIn", fb: "Facebook" },
-    schedOk: "Piano demo: {channel} per {client} · {day}. Nulla è pubblicato.",
+    title: "Demo marketing · dashboard agenzia · BOLLA STUDIO",
+    weekdays: ["Lu", "Ma", "Me", "Gi", "Ve", "Sa", "Do"],
+    nav: { home: "Panoramica", clients: "Clienti", pipeline: "Pipeline", assist: "WhatsApp", calendar: "Calendario", approvals: "Approvazioni", studio: "Studio", report: "Report", onboarding: "Onboarding", hours: "Ore", tasks: "Attivita" },
+    t: {
+      kicker: "Agenzia di esempio · moduli collegati",
+      heroTitle: "L'agenzia in un solo posto: clienti, lead, approvazioni.",
+      heroLead: "Dati fittizi, flusso reale. WhatsApp qualifica di notte, il lead entra in pipeline, il post va in approvazione.",
+      openAssist: "Apri WhatsApp",
+      openCalendar: "Apri calendario",
+      kpiClients: "Clienti attivi",
+      kpiLeads: "Lead aperti",
+      kpiApprovals: "Approvazioni aperte",
+      kpiTasks: "Attivita aperte",
+      today: "Oggi",
+      demoNoteTitle: "Demo",
+      demoNote: "Tutto resta nel browser. I numeri sono dati di esempio, nulla viene inviato.",
+      clientsTitle: "Clienti dell'agenzia",
+      clientsLead: "Ogni marca ha brand kit, tono di voce, canali e storico.",
+      channels: "Canali",
+      tone: "Tono di voce",
+      fonts: "Font",
+      brandKit: "Brand kit",
+      kpis: "Indicatori",
+      reach: "Copertura",
+      leads: "Lead",
+      demoData: "Dati di esempio, non campagne reali.",
+      notes: "Note",
+      history: "Storico",
+      clientPosts: "Post",
+      pipelineTitle: "Pipeline lead",
+      pipelineLead: "Le richieste arrivano dall'assistente WhatsApp e restano collegate al CRM.",
+      bizTitle: "Nuovo business dell'agenzia",
+      bizLead: "Prospect propri, proposte inviate e follow-up.",
+      prospect: "Prospect",
+      stage: "Stato",
+      next: "Prossimo passo",
+      empty: "Ancora vuoto",
+      unassigned: "Senza cliente",
+      stages: { new: "Nuovo", qualified: "Qualificato", proposal: "Proposta", won: "Vinto", lost: "Perso" },
+      status: { draft: "Bozza", review: "In approvazione", changes: "Modifiche", approved: "Approvato", scheduled: "Programmato", published: "Pubblicato" },
+      assistTitle: "WhatsApp 24/7",
+      assistLead: "Tocca una richiesta. L'assistente qualifica e mette il lead in pipeline.",
+      placeholder: "Scrivi un messaggio",
+      send: "Invia",
+      leadEmpty: "Nessun lead da questa chat.",
+      playNight: "Riproduci richiesta notturna",
+      leadArrived: "Nuovo lead:",
+      hello: "Buonasera. Cerchiamo un'agenzia per il nostro studio.",
+      calendarTitle: "Calendario editoriale",
+      calendarLead: "Post per cliente, dallo stato bozza a pubblicato.",
+      generate: "Genera post",
+      schedule: "Invia in approvazione",
+      generated: "Bozza creata",
+      needGenerate: "Prima genera una bozza",
+      sentApproval: "Post in attesa di approvazione",
+      approvalsTitle: "Approvazione cliente",
+      approvalsLead: "Il cliente approva o chiede una nuova versione con commento.",
+      approve: "Approva",
+      requestChanges: "Chiedi modifiche",
+      clientRole: "Cliente",
+      approvedNote: "Approvato, la versione resta.",
+      changeNote: "Tenete l'immagine piu calma e accorciate la caption.",
+      studioTitle: "Studio IA",
+      studioLead: "Creative e video per cliente. La galleria moda e su BOLLA Studio.",
+      makeCreative: "Genera creative",
+      makeVideo: "Genera video",
+      modaLink: "Apri galleria moda",
+      creative: "Creative",
+      video: "Video",
+      reportTitle: "Report campagna",
+      reportLead: "Copertura, lead, CPL e ROAS.",
+      exportPdf: "Stampa PDF",
+      hoursTitle: "Ore e consegne",
+      hoursLead: "Uso del retainer per cliente, senza prezzi.",
+      client: "Cliente",
+      used: "Ore",
+      deliverables: "Consegne",
+      tasksTitle: "Attivita e promemoria",
+      notifications: "Notifiche",
+      close: "Chiudi",
+      resetDone: "Demo ripristinata",
+    },
+    prompts: [
+      { id: "quote", match: "studio", q: "Siamo uno studio dentistico e ci serve Instagram.", a: "Grazie. Annoto: studio, Instagram, partenza il mese prossimo. Metto il lead come qualificato.", leadName: "Studio del Parco", need: "Instagram e copertura locale", score: "Qualificato", clientId: "seeblick" },
+      { id: "kpi", match: "hotel", q: "Il nostro hotel vuole piu prenotazioni dirette.", a: "Ricevuto. Chiedo stagione e canali e metto il lead in pipeline.", leadName: "Richiesta hotel", need: "Prenotazioni dirette, social e report", score: "Qualificato", clientId: "seeblick2" },
+      { id: "urgent", match: "oggi", q: "Possiamo sentirci oggi?", a: "Stasera il team e offline. Tengo la richiesta e propongo domani alle 09:30.", leadName: "Richiesta urgente", need: "Call domani mattina", score: "Nuovo", clientId: "" },
+    ],
+    fallback: { id: "fallback", q: "", a: "Grazie, ho annotato la richiesta e creato un nuovo lead.", leadName: "Nuova richiesta", need: "Da chiarire", score: "Nuovo", clientId: "" },
+    replies: { quote: { a: "ok" }, kpi: { a: "ok" }, urgent: { a: "ok" } },
   },
   es: {
     htmlLang: "es",
-    brand: "Agencia Brújula",
+    locale: "es-ES",
+    agency: "Agencia Brújula",
     place: "Madrid · agencia de ejemplo",
-    title: "Demo agencia de marketing · WhatsApp, publishing e informes · BOLLA STUDIO",
-    h1: "En 20 segundos ves cómo la agencia responde de noche y publica.",
-    intro: "Agencia ficticia, flujo real: consulta por WhatsApp a las 22:30, posts para Instagram, LinkedIn y Facebook, y luego el informe semanal. Todo simulado, no se envía nada.",
-    ctaChat: "Probar WhatsApp",
-    ctaPub: "Probar publishing",
-    ctaRep: "Ver el informe",
-    q1t: "1. Abre WhatsApp",
-    q1: "Pulsa una consulta lista o escribe tú. Respuesta, cualificación y nota del lead al momento.",
-    q2t: "2. Genera los posts",
-    q2: "Elige cliente, revisa tres canales y aprueba con un clic. El calendario se actualiza en vivo.",
-    q3t: "3. Cambia el informe",
-    q3: "El mismo snapshot por WhatsApp o email. Cifras de los clientes de ejemplo.",
-    assist: "Asistente WhatsApp 24/7",
-    assistLead: "Pulsa una consulta típica o escribe tú. Ejemplo escrito, no un modelo en vivo.",
-    send: "Enviar",
-    placeholder: "Escribe un mensaje",
-    leadTitle: "Lead y resumen",
-    leadEmpty: "Aún no hay consulta. Pulsa una pregunta o escribe un mensaje.",
-    intent: "Intención",
-    score: "Cualificación",
-    next: "Siguiente paso",
-    capture: "Capturado",
-    publish: "Publicación automática en redes",
-    publishLead: "Elige cliente, genera posts, revisa la vista previa y aprueba. Nada sale en vivo.",
-    client: "Cliente / campaña",
-    generate: "Generar posts",
-    schedule: "Aprobar y programar",
-    previewEmpty: "Aún no hay posts. Elige un cliente y genera la vista previa.",
-    needGenerate: "Primero genera los posts.",
-    calendar: "Calendario semanal",
-    report: "Informe de cliente y snapshot de onboarding",
-    reportLead: "Informe semanal, tal como lo recibe el cliente por WhatsApp o email.",
-    wa: "WhatsApp",
-    email: "Email",
-    reach: "Alcance",
-    leads: "Leads",
-    cpl: "Coste / lead",
-    roas: "ROAS",
-    foot: "Agencia Brújula es una agencia ficticia de ejemplo. Demo en vivo de Bolla Studio, adaptable 1:1.",
-    hello: "Hola, soy el asistente de ejemplo de Agencia Brújula. Son las 22:30 y estoy disponible.",
-    days: ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"],
-    channels: { ig: "Instagram", li: "LinkedIn", fb: "Facebook" },
-    schedOk: "Plan demo: {channel} para {client} · {day}. Nada publicado ni enviado.",
+    title: "Demo marketing · panel de agencia · BOLLA STUDIO",
+    weekdays: ["Lu", "Ma", "Mi", "Ju", "Vi", "Sa", "Do"],
+    nav: { home: "Resumen", clients: "Clientes", pipeline: "Pipeline", assist: "WhatsApp", calendar: "Calendario", approvals: "Aprobaciones", studio: "Estudio", report: "Informes", onboarding: "Onboarding", hours: "Horas", tasks: "Tareas" },
+    t: {
+      kicker: "Agencia de ejemplo · modulos conectados",
+      heroTitle: "La agencia en un solo sitio: clientes, leads, aprobaciones.",
+      heroLead: "Datos ficticios, flujo real. WhatsApp cualifica de noche, el lead entra en el pipeline y el post pasa a aprobacion.",
+      openAssist: "Abrir WhatsApp",
+      openCalendar: "Abrir calendario",
+      kpiClients: "Clientes activos",
+      kpiLeads: "Leads abiertos",
+      kpiApprovals: "Aprobaciones abiertas",
+      kpiTasks: "Tareas abiertas",
+      today: "Hoy",
+      demoNoteTitle: "Demo",
+      demoNote: "Todo queda en el navegador. Las cifras son datos de ejemplo y no se envia nada.",
+      clientsTitle: "Clientes de la agencia",
+      clientsLead: "Cada marca tiene brand kit, tono de voz, canales e historial.",
+      channels: "Canales",
+      tone: "Tono de voz",
+      fonts: "Tipografias",
+      brandKit: "Brand kit",
+      kpis: "Indicadores",
+      reach: "Alcance",
+      leads: "Leads",
+      demoData: "Datos de ejemplo, no campanas reales.",
+      notes: "Notas",
+      history: "Historial",
+      clientPosts: "Posts",
+      pipelineTitle: "Pipeline de leads",
+      pipelineLead: "Las consultas llegan del asistente de WhatsApp y quedan ligadas al CRM.",
+      bizTitle: "Nuevo negocio de la agencia",
+      bizLead: "Prospectos propios, propuestas enviadas y seguimientos.",
+      prospect: "Prospecto",
+      stage: "Estado",
+      next: "Siguiente paso",
+      empty: "Todavia vacio",
+      unassigned: "Sin cliente",
+      stages: { new: "Nuevo", qualified: "Cualificado", proposal: "Propuesta", won: "Ganado", lost: "Perdido" },
+      status: { draft: "Borrador", review: "En revisión", changes: "Cambios", approved: "Aprobado", scheduled: "Programado", published: "Publicado" },
+      assistTitle: "WhatsApp 24/7",
+      assistLead: "Toca una consulta. El asistente cualifica y mete el lead en el pipeline.",
+      placeholder: "Escribe un mensaje",
+      send: "Enviar",
+      leadEmpty: "Todavia no hay lead de este chat.",
+      playNight: "Reproducir consulta nocturna",
+      leadArrived: "Nuevo lead:",
+      hello: "Buenas noches. Buscamos una agencia para nuestra clinica.",
+      calendarTitle: "Calendario editorial",
+      calendarLead: "Posts por cliente, del borrador a publicado.",
+      generate: "Generar post",
+      schedule: "Enviar a aprobacion",
+      generated: "Borrador creado",
+      needGenerate: "Primero genera un borrador",
+      sentApproval: "Post pendiente de aprobacion",
+      approvalsTitle: "Aprobacion del cliente",
+      approvalsLead: "El cliente aprueba o pide una nueva version con comentario.",
+      approve: "Aprobar",
+      requestChanges: "Pedir cambios",
+      clientRole: "Cliente",
+      approvedNote: "Aprobado, la version se mantiene.",
+      changeNote: "Dejad la imagen mas serena y acortad el texto.",
+      studioTitle: "Estudio IA",
+      studioLead: "Creatividades y videos por cliente. La galeria de moda esta en BOLLA Studio.",
+      makeCreative: "Generar creatividad",
+      makeVideo: "Generar video",
+      modaLink: "Abrir galeria de moda",
+      creative: "Creatividad",
+      video: "Video",
+      reportTitle: "Informe de campana",
+      reportLead: "Alcance, leads, CPL y ROAS.",
+      exportPdf: "Imprimir PDF",
+      hoursTitle: "Horas y entregables",
+      hoursLead: "Uso del retainer por cliente, sin precios.",
+      client: "Cliente",
+      used: "Horas",
+      deliverables: "Entregables",
+      tasksTitle: "Tareas y recordatorios",
+      notifications: "Notificaciones",
+      close: "Cerrar",
+      resetDone: "Demo reiniciada",
+    },
+    prompts: [
+      { id: "quote", match: "clinica", q: "Somos una clinica dental y necesitamos Instagram.", a: "Gracias. Anoto: clinica, Instagram, inicio el mes que viene. Dejo el lead como cualificado.", leadName: "Clinica del Parque", need: "Instagram y alcance local", score: "Cualificado", clientId: "seeblick" },
+      { id: "kpi", match: "hotel", q: "Nuestro hotel quiere mas reservas directas.", a: "Entendido. Pregunto temporada y canales y meto el lead en el pipeline.", leadName: "Consulta hotel", need: "Reservas directas, redes e informe", score: "Cualificado", clientId: "seeburg" },
+      { id: "urgent", match: "hoy", q: "Podemos hablar hoy?", a: "Esta noche el equipo esta füra. Guardo la consulta y propongo manana a las 09:30.", leadName: "Consulta urgente", need: "Llamada manana temprano", score: "Nuevo", clientId: "" },
+    ],
+    fallback: { id: "fallback", q: "", a: "Gracias, he anotado la consulta y creado un lead nuevo.", leadName: "Nueva consulta", need: "Por aclarar", score: "Nuevo", clientId: "" },
+    replies: { quote: { a: "ok" }, kpi: { a: "ok" }, urgent: { a: "ok" } },
   },
 };
 
-function clientsFor(lang) {
-  if (lang === "de") {
-    return [
-      {
-        id: "dental",
-        name: "Zahnzentrum Seeblick",
-        sector: "Zahnmedizin · Meta Ads",
-        posts: {
-          ig: "Neues Lächeln, klarer Plan.\nDiese Woche: unverbindliche Erstberatung am Zürichsee.\n#Zahnmedizin #Zürich",
-          li: "Wie eine Praxis Anfragen nach 18:00 nicht mehr verliert: WhatsApp-Empfang, Voranschlag und Terminwunsch in einem Ablauf.",
-          fb: "Offene Termine diese Woche für Kontrolle und Hygiene. Schreiben Sie uns, wir antworten auch abends.",
-        },
-        kpis: { reach: "48 200", leads: 36, cpl: 42, roas: "3.4x" },
-        reportWa: "Wochenreport Seeblick\nReichweite 48 200 · 36 Leads · CPL CHF 42 · ROAS 3.4x\nTop: Reel Bleaching. Nächste Woche: zwei neue Creatives.",
-        reportEmail: "Betreff: Wochenreport Seeblick\n\nGuten Tag\nReichweite 48 200, 36 Leads, CPL CHF 42, ROAS 3.4x.\nEmpfehlung: Budget auf das Bleaching-Reel halten und die Abend-Anfragen weiter über WhatsApp führen.",
-      },
-      {
-        id: "auto",
-        name: "Helvetia Motors",
-        sector: "Garage · Social + Leads",
-        posts: {
-          ig: "Macan S, bereit für die Probefahrt.\nSamstag zwei Slots frei.\n#Occasion #Zürich",
-          li: "Occasionsverkauf mit klarer Rate: Anzahlung, Laufzeit und Eintausch in 30 Sekunden sichtbar.",
-          fb: "Diese Woche: Probefahrt Macan und X3. Schreiben Sie uns den Wunschtermin.",
-        },
-        kpis: { reach: "61 400", leads: 22, cpl: 58, roas: "4.1x" },
-        reportWa: "Wochenreport Helvetia Motors\nReichweite 61 400 · 22 Leads · CPL CHF 58 · ROAS 4.1x\nTop: Reel Macan. 7 Probefahrten angefragt.",
-        reportEmail: "Betreff: Wochenreport Helvetia Motors\n\nReichweite 61 400, 22 Leads, 7 Probefahrten.\nNächste Woche: Stock-Posts für GLC und Model Y.",
-      },
-      {
-        id: "hotel",
-        name: "Hotel Seeburg",
-        sector: "Hotellerie · Always-on",
-        posts: {
-          ig: "Winterlicht über dem See.\nZwei Nächte, Spa inklusive.\n#Zürichsee",
-          li: "Wie ein Hotel Weekend-Anfragen ohne Nachtportier bestätigt: Angebot, Verfügbarkeit, Anzahlung.",
-          fb: "Wochenende am See: Spa-Paket und Late Check-out. Anfrage per WhatsApp.",
-        },
-        kpis: { reach: "39 800", leads: 41, cpl: 27, roas: "5.0x" },
-        reportWa: "Wochenreport Seeburg\nReichweite 39 800 · 41 Leads · CPL CHF 27 · ROAS 5.0x\nTop: Spa-Reel. 12 Direktbuchungen aus Social.",
-        reportEmail: "Betreff: Wochenreport Hotel Seeburg\n\n41 Anfragen, 12 Direktbuchungen.\nEmpfehlung: Weekend-Paket bis Sonntag verlängern.",
-      },
-    ];
-  }
-  if (lang === "it") {
-    return [
-      {
-        id: "dental",
-        name: "Studio Dentistico Aurelia",
-        sector: "Odontoiatria · Meta Ads",
-        posts: {
-          ig: "Sorriso nuovo, piano chiaro.\nQuesta settimana: prima visita orientativa.\n#dentista #Milano",
-          li: "Come uno studio non perde più le richieste dopo le 18:00: WhatsApp, preventivo e agenda nello stesso flusso.",
-          fb: "Posti liberi questa settimana per igiene e controllo. Scriveteci, rispondiamo anche la sera.",
-        },
-        kpis: { reach: "52 100", leads: 33, cpl: 28, roas: "3.6x" },
-        reportWa: "Report settimanale Aurelia\nCopertura 52 100 · 33 lead · CPL 28 € · ROAS 3.6x\nTop: reel sbiancamento. Prossima settimana: due creative nuove.",
-        reportEmail: "Oggetto: report settimanale Aurelia\n\nCopertura 52 100, 33 lead, CPL 28 €, ROAS 3.6x.\nConsiglio: tenere il budget sul reel e le richieste serali su WhatsApp.",
-      },
-      {
-        id: "auto",
-        name: "Autocentro Bellavista",
-        sector: "Concessionaria · social + lead",
-        posts: {
-          ig: "Macan S, pronta per la prova.\nSabato due slot liberi.\n#usato #Milano",
-          li: "Vendita usato con rata chiara: anticipo, durata e permuta visibili in 30 secondi.",
-          fb: "Questa settimana: prova Macan e X3. Scriveteci l’orario che preferite.",
-        },
-        kpis: { reach: "58 900", leads: 19, cpl: 41, roas: "3.9x" },
-        reportWa: "Report settimanale Bellavista\nCopertura 58 900 · 19 lead · CPL 41 € · ROAS 3.9x\nTop: reel Macan. 6 prove richieste.",
-        reportEmail: "Oggetto: report settimanale Bellavista\n\n19 lead e 6 prove su strada.\nProssima settimana: post stock per GLC e Model Y.",
-      },
-      {
-        id: "hotel",
-        name: "Hotel Bellagio",
-        sector: "Hospitality · always-on",
-        posts: {
-          ig: "Luce d’inverno sul lago.\nDue notti, spa inclusa.\n#Como",
-          li: "Come un hotel conferma il weekend senza portiere di notte: offerta, disponibilità, acconto.",
-          fb: "Weekend sul lago: pacchetto spa e late check-out. Richiesta via WhatsApp.",
-        },
-        kpis: { reach: "44 300", leads: 38, cpl: 19, roas: "4.8x" },
-        reportWa: "Report settimanale Bellagio\nCopertura 44 300 · 38 lead · CPL 19 € · ROAS 4.8x\nTop: reel spa. 11 prenotazioni dirette dai social.",
-        reportEmail: "Oggetto: report settimanale Hotel Bellagio\n\n38 richieste, 11 prenotazioni dirette.\nConsiglio: allungare il pacchetto weekend fino a domenica.",
-      },
-    ];
-  }
-  return [
-    {
-      id: "dental",
-      name: "Clínica Dental Miramar",
-      sector: "Clínica dental · Meta Ads",
-      posts: {
-        ig: "Sonrisa nueva, plan claro.\nEsta semana: primera visita orientativa.\n#clinica #Valencia",
-        li: "Cómo una clínica deja de perder consultas después de las 18:00: WhatsApp, presupuesto y agenda en el mismo flujo.",
-          fb: "Huecos esta semana para higiene y revisión. Escríbeme, respondemos también por la noche.",
-      },
-      kpis: { reach: "49 600", leads: 31, cpl: 24, roas: "3.5x" },
-      reportWa: "Informe semanal Miramar\nAlcance 49 600 · 31 leads · CPL 24 € · ROAS 3.5x\nTop: reel de blanqueamiento. La próxima semana: dos creatividades nuevas.",
-      reportEmail: "Asunto: informe semanal Miramar\n\nAlcance 49 600, 31 leads, CPL 24 €, ROAS 3.5x.\nRecomendación: mantener el presupuesto en el reel y las consultas nocturnas por WhatsApp.",
-    },
-    {
-      id: "auto",
-      name: "Automoción Mirador",
-      sector: "Concesionario · redes + leads",
-      posts: {
-        ig: "Macan S, listo para la prueba.\nEl sábado quedan dos huecos.\n#ocasion #Madrid",
-        li: "Venta de ocasión con cuota clara: entrada, plazo y tasación visibles en 30 segundos.",
-          fb: "Esta semana: prueba del Macan y del X3. Dime el horario que te va mejor.",
-      },
-      kpis: { reach: "57 200", leads: 21, cpl: 37, roas: "4.0x" },
-      reportWa: "Informe semanal Mirador\nAlcance 57 200 · 21 leads · CPL 37 € · ROAS 4.0x\nTop: reel Macan. 6 pruebas pedidas.",
-      reportEmail: "Asunto: informe semanal Mirador\n\n21 leads y 6 pruebas.\nLa próxima semana: posts de stock para GLC y Model Y.",
-    },
-    {
-      id: "hotel",
-      name: "Hotel Mirador Mar",
-      sector: "Hotel · always-on",
-      posts: {
-        ig: "Luz de invierno sobre el mar.\nDos noches, spa incluido.\n#Valencia",
-        li: "Cómo un hotel confirma el fin de semana sin recepción de noche: oferta, disponibilidad y señal.",
-        fb: "Fin de semana frente al mar: pack spa y late check-out. Consulta por WhatsApp.",
-      },
-      kpis: { reach: "42 700", leads: 35, cpl: 18, roas: "4.7x" },
-      reportWa: "Informe semanal Mirador Mar\nAlcance 42 700 · 35 leads · CPL 18 € · ROAS 4.7x\nTop: reel spa. 10 reservas directas desde redes.",
-      reportEmail: "Asunto: informe semanal Hotel Mirador Mar\n\n35 consultas, 10 reservas directas.\nRecomendación: alargar el pack de fin de semana hasta el domingo.",
-    },
-  ];
+function seed(lang) {
+  const list = clients(lang);
+  const c = copy[lang];
+  const posts = list.flatMap((client, i) => ([
+    { id: client.id + "-ig", clientId: client.id, channel: "IG", day: 3 + i, date: String(3 + i), status: i === 0 ? "review" : i === 1 ? "scheduled" : "published", version: 2, caption: client.captions.ig, comments: [{ who: c.t.clientRole, text: c.t.changeNote }] },
+    { id: client.id + "-li", clientId: client.id, channel: "LI", day: 10 + i, date: String(10 + i), status: "approved", version: 1, caption: client.captions.li, comments: [] },
+  ]));
+  return {
+    clients: list,
+    leads: [
+      { id: "lead-seed-1", name: c.prompts[0].leadName, need: c.prompts[0].need, score: c.prompts[0].score, stage: "qualified", clientId: list[0].id },
+      { id: "lead-seed-2", name: c.prompts[1].leadName, need: c.prompts[1].need, score: c.prompts[1].score, stage: "proposal", clientId: list[1].id },
+    ],
+    prospects: [
+      { name: lang === "de" ? "Praxis Nordhang" : lang === "it" ? "Studio Nord" : "Clinica Norte", stage: "proposal", note: lang === "de" ? "Angebot Social und Report" : lang === "it" ? "Proposta social e report" : "Propuesta redes e informe", next: lang === "de" ? "Follow-up Donnerstag" : lang === "it" ? "Follow-up giovedi" : "Seguimiento el jueves" },
+      { name: lang === "de" ? "Hotel am Hang" : lang === "it" ? "Hotel Collina" : "Hotel Ladera", stage: "qualified", note: lang === "de" ? "Erstgespräch erledigt" : lang === "it" ? "Primo colloquio fatto" : "Primera llamada hecha", next: lang === "de" ? "Angebot senden" : lang === "it" ? "Inviare proposta" : "Enviar propuesta" },
+    ],
+    posts,
+    chat: [],
+    lastLead: null,
+    creatives: list.slice(0, 3).map((client) => ({ id: "cr-" + client.id, clientId: client.id, kind: c.t.creative, title: client.captions.ig })),
+    tasks: [
+      { id: "t1", title: lang === "de" ? "Freigabe Hotel Seeburg" : lang === "it" ? "Approvazione Hotel Lario" : "Aprobacion Hotel Mirador", when: lang === "de" ? "Heute 16:00" : lang === "it" ? "Oggi 16:00" : "Hoy 16:00", kind: lang === "de" ? "Freigabe" : lang === "it" ? "Approvazione" : "Aprobacion", done: false },
+      { id: "t2", title: lang === "de" ? "Kundentermin Maison Liora" : lang === "it" ? "Riunione Maison Liora" : "Reunion Maison Liora", when: lang === "de" ? "Morgen 10:00" : lang === "it" ? "Domani 10:00" : "Manana 10:00", kind: lang === "de" ? "Termin" : lang === "it" ? "Riunione" : "Reunion", done: false },
+      { id: "t3", title: lang === "de" ? "Rechnungslauf prüfen" : lang === "it" ? "Controllare fatture" : "Revisar facturas", when: lang === "de" ? "Freitag" : lang === "it" ? "Venerdi" : "Viernes", kind: lang === "de" ? "Rechnung" : lang === "it" ? "Fattura" : "Factura", done: false },
+    ],
+    notifications: [
+      { id: "n1", text: lang === "de" ? "Freigabe offen: Hotel" : lang === "it" ? "Approvazione aperta: hotel" : "Aprobacion abierta: hotel", view: "approvals", read: false, at: "22:10" },
+    ],
+    calendarClient: list[0].id,
+    reportClient: list[0].id,
+  };
 }
-
-const prompts = {
-  de: [
-    {
-      id: "quote-night",
-      q: "Guten Abend, es ist 22:30. Was kostet Meta Ads und Social Media für meine Praxis?",
-      a: "Guten Abend. Für eine Praxis liegt das Beispielpaket Meta Ads + Social bei CHF 1 890 / Monat plus Media-Budget. Ich halte fest: Neukunde, Interesse Meta Ads, Abend-Anfrage. Soll ich die Offerte als Zusammenfassung bereitlegen?",
-      lead: "Lead: Neukunde · Meta Ads + Social · 22:30 · Offerte offen",
-      intent: "Preis / Neukunde",
-      score: "Hoch · Budgetfrage",
-      next: "Offerte vorbereiten",
-      capture: "Kanal WhatsApp · Zeit 22:30 · Thema Meta Ads",
-    },
-    {
-      id: "kpi",
-      q: "Können Sie mir das KPI-Update vom Monat schicken?",
-      a: "Gerne. Beispiel Seeblick: Reichweite 48 200, 36 Leads, CPL CHF 42, ROAS 3.4x. Der volle Report geht in der Demo als WhatsApp- oder E-Mail-Snapshot. Nichts wird wirklich gesendet.",
-      lead: "Lead: Bestandskunde · KPI-Update Monat · Report angefragt",
-      intent: "Reporting",
-      score: "Bestand · Service",
-      next: "Wochenreport zeigen",
-      capture: "Kunde Bestand · Wunsch KPI-Monat",
-    },
-    {
-      id: "urgent",
-      q: "Bitte die Kampagne heute noch pausieren, das Budget ist falsch.",
-      a: "Verstanden, ich markiere das als dringend. In der Demo pausiere ich die Beispielkampagne und notiere: Budgetkorrektur, heute. Im Betrieb geht der Alarm sofort an Ihr Team.",
-      lead: "Lead: dringend · Kampagne pausieren · Budgetkorrektur",
-      intent: "Kampagnenwechsel",
-      score: "Dringend",
-      next: "Team alarmieren",
-      capture: "Priorität hoch · Pause + Budget",
-    },
-  ],
-  it: [
-    {
-      id: "quote-night",
-      q: "Buonasera, sono le 22:30. Quanto costa Meta Ads e social per il mio studio?",
-      a: "Buonasera. Per uno studio il pacchetto di esempio Meta Ads + social è 1 490 € / mese più budget media. Segno: nuovo cliente, interesse Meta Ads, richiesta serale. Preparo il riepilogo del preventivo?",
-      lead: "Lead: nuovo cliente · Meta Ads + social · 22:30 · preventivo aperto",
-      intent: "Prezzo / nuovo cliente",
-      score: "Alto · domanda budget",
-      next: "Preparare preventivo",
-      capture: "Canale WhatsApp · ora 22:30 · tema Meta Ads",
-    },
-    {
-      id: "kpi",
-      q: "Mi mandate l’aggiornamento KPI del mese?",
-      a: "Certo. Esempio Aurelia: copertura 52 100, 33 lead, CPL 28 €, ROAS 3.6x. In demo il report completo è uno snapshot WhatsApp o email. Non si invia nulla.",
-      lead: "Lead: cliente attivo · aggiornamento KPI mese · report richiesto",
-      intent: "Reporting",
-      score: "Cliente · servizio",
-      next: "Mostrare report",
-      capture: "Cliente attivo · richiesta KPI mese",
-    },
-    {
-      id: "urgent",
-      q: "Mettete in pausa la campagna oggi, il budget è sbagliato.",
-      a: "Ricevuto, segno come urgente. In demo metto in pausa la campagna di esempio e annoto: correzione budget, oggi. In produzione l’alert arriva subito al team.",
-      lead: "Lead: urgente · pausa campagna · correzione budget",
-      intent: "Cambio campagna",
-      score: "Urgente",
-      next: "Allertare il team",
-      capture: "Priorità alta · pausa + budget",
-    },
-  ],
-  es: [
-    {
-      id: "quote-night",
-      q: "Buenas noches, son las 22:30. ¿Cuánto cuesta Meta Ads y redes para mi clínica?",
-      a: "Buenas noches. Para una clínica el pack de ejemplo Meta Ads + redes es 1 290 € / mes más presupuesto de medios. Anoto: cliente nuevo, interés Meta Ads, consulta nocturna. ¿Dejo listo el resumen del presupuesto?",
-      lead: "Lead: cliente nuevo · Meta Ads + redes · 22:30 · presupuesto abierto",
-      intent: "Precio / cliente nuevo",
-      score: "Alto · pregunta de presupuesto",
-      next: "Preparar presupuesto",
-      capture: "Canal WhatsApp · hora 22:30 · tema Meta Ads",
-    },
-    {
-      id: "kpi",
-      q: "¿Me pasas el update de KPI del mes?",
-      a: "Claro. Ejemplo Miramar: alcance 49 600, 31 leads, CPL 24 €, ROAS 3.5x. En la demo el informe completo es un snapshot por WhatsApp o email. No se envía nada.",
-      lead: "Lead: cliente actual · update KPI mes · informe pedido",
-      intent: "Reporting",
-      score: "Cliente · servicio",
-      next: "Mostrar informe",
-      capture: "Cliente actual · pide KPI del mes",
-    },
-    {
-      id: "urgent",
-      q: "Pausa la campaña hoy, el presupuesto está mal.",
-      a: "Entendido, lo marco como urgente. En la demo pauso la campaña de ejemplo y anoto: corrección de presupuesto, hoy. En producción el aviso llega al momento a tu equipo.",
-      lead: "Lead: urgente · pausar campaña · corrección de presupuesto",
-      intent: "Cambio de campaña",
-      score: "Urgente",
-      next: "Avisar al equipo",
-      capture: "Prioridad alta · pausa + presupuesto",
-    },
-  ],
-};
-
-const replies = {
-  de: {
-    quote: {
-      id: "typed-quote",
-      a: "Danke. Für Meta Ads und Social liegt die Beispielspanne bei CHF 1 890 / Monat plus Media. Ich habe die Anfrage als Neukunde mit Preisinteresse erfasst.",
-      lead: "Lead: freie Nachricht · Preis / Meta Ads · Offerte offen",
-      intent: "Preis / Neukunde",
-      score: "Hoch · Budgetfrage",
-      next: "Offerte vorbereiten",
-      capture: "Freitext erfasst · Thema Offerte",
-    },
-    kpi: {
-      id: "typed-kpi",
-      a: "Hier das Beispiel-KPI: Reichweite, Leads, CPL und ROAS stehen im Report unten. Ich habe die Anfrage als Bestandskunde notiert.",
-      lead: "Lead: freie Nachricht · KPI / Report",
-      intent: "Reporting",
-      score: "Bestand · Service",
-      next: "Wochenreport zeigen",
-      capture: "Freitext erfasst · Thema KPI",
-    },
-    urgent: {
-      id: "typed-urgent",
-      a: "Als dringend markiert. Kampagnenpause und Budgetkorrektur sind in der Zusammenfassung. Im Betrieb ginge der Alarm sofort raus.",
-      lead: "Lead: freie Nachricht · dringende Kampagnenänderung",
-      intent: "Kampagnenwechsel",
-      score: "Dringend",
-      next: "Team alarmieren",
-      capture: "Freitext erfasst · Priorität hoch",
-    },
-    fallback: {
-      id: "typed-fallback",
-      a: "Danke, ich habe die Nachricht erfasst. In der Demo qualifiziere ich grob und lege eine Zusammenfassung bereit. Tippen Sie eine der drei typischen Anfragen für den vollen Ablauf.",
-      lead: "Lead: freie Nachricht · noch unklar · Rückfrage offen",
-      intent: "Allgemein",
-      score: "Mittel · klären",
-      next: "Thema nachfragen",
-      capture: "Freitext erfasst · Thema offen",
-    },
-  },
-  it: {
-    quote: {
-      id: "typed-quote",
-      a: "Grazie. Per Meta Ads e social la fascia di esempio è 1 490 € / mese più media. Ho salvato la richiesta come nuovo cliente con interesse di prezzo.",
-      lead: "Lead: messaggio libero · prezzo / Meta Ads · preventivo aperto",
-      intent: "Prezzo / nuovo cliente",
-      score: "Alto · domanda budget",
-      next: "Preparare preventivo",
-      capture: "Testo libero salvato · tema preventivo",
-    },
-    kpi: {
-      id: "typed-kpi",
-      a: "Ecco il KPI di esempio: copertura, lead, CPL e ROAS sono nel report sotto. Ho segnato la richiesta come cliente attivo.",
-      lead: "Lead: messaggio libero · KPI / report",
-      intent: "Reporting",
-      score: "Cliente · servizio",
-      next: "Mostrare report",
-      capture: "Testo libero salvato · tema KPI",
-    },
-    urgent: {
-      id: "typed-urgent",
-      a: "Segnato come urgente. Pausa campagna e correzione budget sono nel riepilogo. In produzione l’alert partirebbe subito.",
-      lead: "Lead: messaggio libero · cambio campagna urgente",
-      intent: "Cambio campagna",
-      score: "Urgente",
-      next: "Allertare il team",
-      capture: "Testo libero salvato · priorità alta",
-    },
-    fallback: {
-      id: "typed-fallback",
-      a: "Grazie, ho salvato il messaggio. In demo qualifico in modo semplice e lascio un riepilogo. Tocca una delle tre richieste tipiche per il flusso completo.",
-      lead: "Lead: messaggio libero · ancora aperto · da chiarire",
-      intent: "Generale",
-      score: "Medio · da chiarire",
-      next: "Chiedere il tema",
-      capture: "Testo libero salvato · tema aperto",
-    },
-  },
-  es: {
-    quote: {
-      id: "typed-quote",
-      a: "Gracias. Para Meta Ads y redes el rango de ejemplo es 1 290 € / mes más medios. He capturado la consulta como cliente nuevo con interés de precio.",
-      lead: "Lead: mensaje libre · precio / Meta Ads · presupuesto abierto",
-      intent: "Precio / cliente nuevo",
-      score: "Alto · pregunta de presupuesto",
-      next: "Preparar presupuesto",
-      capture: "Texto libre capturado · tema presupuesto",
-    },
-    kpi: {
-      id: "typed-kpi",
-      a: "Aquí el KPI de ejemplo: alcance, leads, CPL y ROAS están en el informe de abajo. He anotado la consulta como cliente actual.",
-      lead: "Lead: mensaje libre · KPI / informe",
-      intent: "Reporting",
-      score: "Cliente · servicio",
-      next: "Mostrar informe",
-      capture: "Texto libre capturado · tema KPI",
-    },
-    urgent: {
-      id: "typed-urgent",
-      a: "Marcado como urgente. Pausa de campaña y corrección de presupuesto quedan en el resumen. En producción el aviso saldría al momento.",
-      lead: "Lead: mensaje libre · cambio de campaña urgente",
-      intent: "Cambio de campaña",
-      score: "Urgente",
-      next: "Avisar al equipo",
-      capture: "Texto libre capturado · prioridad alta",
-    },
-    fallback: {
-      id: "typed-fallback",
-      a: "Gracias, he capturado el mensaje. En la demo cualifico de forma simple y dejo un resumen. Pulsa una de las tres consultas típicas para ver el flujo completo.",
-      lead: "Lead: mensaje libre · aún abierto · por aclarar",
-      intent: "General",
-      score: "Medio · por aclarar",
-      next: "Preguntar el tema",
-      capture: "Texto libre capturado · tema abierto",
-    },
-  },
-};
-
-const seed = {
-  de: [["IG Reel"], ["LI Post"], [], ["FB Post"], ["IG Story"], [], []],
-  it: [["IG Reel"], ["LI Post"], [], ["FB Post"], ["IG Story"], [], []],
-  es: [["IG Reel"], ["LI Post"], [], ["FB Post"], ["IG Story"], [], []],
-};
 
 function page(lang) {
   const c = copy[lang];
   const pack = {
-    currency: lang === "de" ? "CHF" : "EUR",
-    locale: lang === "de" ? "de-CH" : lang === "it" ? "it-IT" : "es-ES",
-    clients: clientsFor(lang),
-    days: c.days,
-    seed: seed[lang],
-    t: c,
-    prompts: prompts[lang],
-    replies: replies[lang],
+    lang,
+    locale: c.locale,
+    agency: c.agency,
+    weekdays: c.weekdays,
+    t: c.t,
+    prompts: c.prompts,
+    fallback: c.fallback,
+    replies: c.replies,
+    clients: clients(lang),
+    seed: seed(lang),
   };
-  const langs = ["de", "it", "es"].map((l) => `<a href="../${l}/" data-keep-query ${l === lang ? 'aria-current="page"' : ""}>${l.toUpperCase()}</a>`).join("");
+  const tabs = Object.entries(c.nav).map(([id, label]) => `<a href="#${id}" data-view="${id}">${label}</a>`).join("");
   return `<!doctype html>
 <html lang="${c.htmlLang}">
 <head>
@@ -581,98 +523,49 @@ ${metrics(`/bolla-demo-marketing-pro/${lang}`, `marketing-pro demo ${lang}`)}
 </head>
 <body>
 <div class="banner">${banner[lang]}</div>
-<div class="wrap">
-  <nav class="nav"><div class="brand"><b>${c.brand}</b><span>${c.place}</span></div><div class="langs">${langs}</div></nav>
-  <section class="hero">
-    <img src="../assets/hero.webp" alt="" onerror="this.remove()">
-    <div class="copy">
-      <div class="kicker">Bolla Studio · ${lang === "de" ? "Live-Demo" : lang === "it" ? "Demo live" : "Demo en vivo"}</div>
-      <h1>${c.h1}</h1>
-      <p>${c.intro}</p>
-      <div class="cta-row"><a class="btn btn-coral" href="#assist">${c.ctaChat}</a><a class="btn btn-ghost" href="#publish">${c.ctaPub}</a><a class="btn btn-ghost" href="#report">${c.ctaRep}</a></div>
+<header class="app-top">
+  <div class="top-row">
+    <a class="brand" href="#home"><span class="mark">B</span><span><b>${c.agency}</b><span>${c.place}</span></span></a>
+    <div class="langs">
+      <a href="../de/" data-keep-query ${lang === "de" ? 'aria-current="page"' : ""}>DE</a>
+      <a href="../it/" data-keep-query ${lang === "it" ? 'aria-current="page"' : ""}>IT</a>
+      <a href="../es/" data-keep-query ${lang === "es" ? 'aria-current="page"' : ""}>ES</a>
+      <button class="icon-btn" id="noteBtn" type="button" aria-label="${c.t.notifications}">${c.t.notifications}<span class="badge" id="noteCount"></span></button>
+      <button class="icon-btn" id="resetBtn" type="button">↺</button>
     </div>
-  </section>
-  <div class="quick"><div><b>${c.q1t}</b>${c.q1}</div><div><b>${c.q2t}</b>${c.q2}</div><div><b>${c.q3t}</b>${c.q3}</div></div>
-  <section class="section" id="assist">
-    <h2>${c.assist}</h2><p class="lead">${c.assistLead}</p>
-    <div class="assist">
-      <div class="phone">
-        <div class="phone-bar"><b>${c.brand}</b><span>22:30 · WhatsApp</span></div>
-        <div class="chat" id="chat"></div>
-        <div class="chips" id="chips"></div>
-        <div class="composer"><input id="chat-input" type="text" maxlength="240" placeholder="${c.placeholder}" autocomplete="off"><button class="btn btn-coral" id="chat-send" type="button">${c.send}</button></div>
-      </div>
-      <div class="panel">
-        <h3>${c.leadTitle}</h3>
-        <div class="leadcard" id="lead">${c.leadEmpty}</div>
-        <div class="qual">
-          <div><span>${c.intent}</span><b id="q-intent">—</b></div>
-          <div><span>${c.score}</span><b id="q-score">—</b></div>
-          <div><span>${c.next}</span><b id="q-next">—</b></div>
-          <div><span>${c.capture}</span><b id="q-capture">—</b></div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="section" id="publish">
-    <h2>${c.publish}</h2><p class="lead">${c.publishLead}</p>
-    <div class="publish">
-      <div class="panel">
-        <label>${c.client}</label>
-        <select id="client"></select>
-        <div class="chan-tabs">
-          <button class="on" data-channel="ig" type="button">Instagram</button>
-          <button data-channel="li" type="button">LinkedIn</button>
-          <button data-channel="fb" type="button">Facebook</button>
-        </div>
-        <div class="cta-row">
-          <button class="btn btn-indigo" id="generate" type="button">${c.generate}</button>
-          <button class="btn btn-line" id="schedule" type="button">${c.schedule}</button>
-        </div>
-        <div class="okbox" id="schedOk"></div>
-        <h3 style="margin-top:18px">${c.calendar}</h3>
-        <div class="cal" id="calendar"></div>
-      </div>
-      <div class="panel">
-        <div class="preview">
-          <div class="ph"></div>
-          <div class="body"><div class="net" id="post-net">Instagram</div><p id="post-copy">${c.previewEmpty}</p></div>
-        </div>
-        <p class="note" style="margin-top:12px">${lang === "de" ? "Vorschau der drei Kanäle. Freigabe nur in der Demo." : lang === "it" ? "Anteprima dei tre canali. Approvazione solo in demo." : "Vista previa de los tres canales. Aprobación solo en la demo."}</p>
-      </div>
-    </div>
-  </section>
-  <section class="section" id="report">
-    <h2>${c.report}</h2><p class="lead">${c.reportLead}</p>
-    <div class="report">
-      <div class="panel">
-        <div class="report-tabs">
-          <button class="on" data-report="wa" type="button">${c.wa}</button>
-          <button data-report="email" type="button">${c.email}</button>
-        </div>
-        <label>${c.client}</label>
-        <select id="report-client"></select>
-        <p class="note" id="r-client"></p>
-        <div class="kpis">
-          <div><span>${c.reach}</span><b id="r-reach"></b></div>
-          <div><span>${c.leads}</span><b id="r-leads"></b></div>
-          <div><span>${c.cpl}</span><b id="r-cpl"></b></div>
-          <div><span>${c.roas}</span><b id="r-roas"></b></div>
-        </div>
-      </div>
-      <div class="panel"><div class="leadcard" id="r-body"></div></div>
-    </div>
-  </section>
-  <footer>${c.foot}<br><a href="https://bollastudio.com">bollastudio.com</a> · <a href="https://linkedin.com/in/marcelo-bolla-ai">linkedin.com/in/marcelo-bolla-ai</a></footer>
-</div>
-<script type="application/json" id="pack">${JSON.stringify(pack)}</script>
+  </div>
+  <nav class="tabs">${tabs}</nav>
+</header>
+<main id="app">
+  <section class="view" id="home"></section>
+  <section class="view" id="clients"></section>
+  <section class="view" id="client"></section>
+  <section class="view" id="pipeline"></section>
+  <section class="view" id="assist"><input id="chat-input" hidden></section>
+  <section class="view" id="calendar"><div id="publish"></div><button id="generate" hidden type="button"></button><button id="schedule" hidden type="button"></button></section>
+  <section class="view" id="approvals"></section>
+  <section class="view" id="studio"></section>
+  <section class="view" id="report"><select id="report-client" hidden></select></section>
+  <section class="view" id="onboarding"></section>
+  <section class="view" id="hours"></section>
+  <section class="view" id="tasks"></section>
+</main>
+<aside class="drawer" id="drawer" hidden></aside>
+<div class="toast" id="toast" hidden></div>
+<footer>BOLLA STUDIO · <a href="https://bollastudio.com">bollastudio.com</a> · <a href="https://linkedin.com/in/marcelo-bolla-ai">LinkedIn</a></footer>
+<script type="application/json" id="pack">${JSON.stringify(pack).replace(/</g, "\\u003c")}</script>
 <script src="../assets/app.js"></script>
 ${keepQuery()}
-</body></html>`;
+</body>
+</html>
+`;
 }
 
-function selectorPage() {
-  return `<!doctype html>
+write("marketing-pro/de/index.html", page("de"));
+write("marketing-pro/it/index.html", page("it"));
+write("marketing-pro/es/index.html", page("es"));
+
+write("marketing-pro/index.html", `<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -693,24 +586,21 @@ a.card b{font-size:1.3rem}
 a.card span{color:#d4b483;margin-top:6px}
 @media(max-width:720px){.grid{grid-template-columns:1fr}}
 </style>
-${metrics("/bolla-demo-marketing-pro", "marketing-pro selector")}
+${metrics("/bolla-demo-marketing-pro", "marketing-pro demo")}
 </head>
 <body>
-<div class="banner">Demo interactiva de Bolla Studio — adaptamos esta solución a tu agencia. Demo interattiva di Bolla Studio. Interaktive Demo von Bolla Studio. <a href="https://bollastudio.com">bollastudio.com</a> · <a href="https://linkedin.com/in/marcelo-bolla-ai">LinkedIn</a></div>
+<div class="banner">Live demo by <a href="https://bollastudio.com">Bolla Studio</a>. <a href="https://linkedin.com/in/marcelo-bolla-ai">LinkedIn</a>.</div>
 <main>
-  <div class="kicker">Marketing agency</div>
-  <h1>Elige el idioma del prospecto</h1>
-  <p>Enlaces directos para cold email. Cada demo responde por WhatsApp, genera posts y muestra el informe semanal en 20 segundos.</p>
+  <div class="kicker">BOLLA STUDIO</div>
+  <h1>Marketing Pro</h1>
+  <p>Choose the language of the agency demo. Campaign links keep their query string.</p>
   <div class="grid">
-    <a class="card" href="it/" data-keep-query><b>Italiano</b><span>Studio Lumen · EUR</span></a>
-    <a class="card" href="es/" data-keep-query><b>Español</b><span>Agencia Brújula · EUR</span></a>
-    <a class="card" href="de/" data-keep-query><b>Deutsch (CH)</b><span>Atelier Nordlicht · CHF</span></a>
+    <a class="card" href="de/" data-keep-query><b>Deutsch</b><span>Schweiz · Atelier Nordlicht</span></a>
+    <a class="card" href="it/" data-keep-query><b>Italiano</b><span>Studio Lumen</span></a>
+    <a class="card" href="es/" data-keep-query><b>Español</b><span>Agencia Brújula</span></a>
   </div>
 </main>
 ${keepQuery()}
-</body></html>`;
-}
-
-write("marketing-pro/index.html", selectorPage());
-for (const lang of ["de", "it", "es"]) write(`marketing-pro/${lang}/index.html`, page(lang));
-console.log("wrote marketing-pro");
+</body>
+</html>
+`);

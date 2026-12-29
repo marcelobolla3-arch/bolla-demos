@@ -19,16 +19,17 @@ a.card b{font-size:1.3rem}
 a.card span{color:#d4b483;margin-top:6px}
 @media(max-width:720px){.grid{grid-template-columns:1fr}}
 </style>
-<!-- GoatCounter (BOLLA STUDIO): page /bolla-demo-marketing-pro/?p=<tag>; events under /bolla-demo-marketing-pro/...; ?internal=1 -> localStorage skipgc=t, nothing counted or loaded (?internal=0 resets) -->
+<!-- GoatCounter (BOLLA STUDIO): page /bolla-demo-marketing-pro/?p=<tag>; events under /bolla-demo-marketing-pro/...; ?internal=1 or ?owner=1 -> localStorage skipgc=t, nothing counted or loaded (?internal=0 resets) -->
 <script>
 (function(){
  var BASE='/bolla-demo-marketing-pro';
  var m=(location.search+location.hash).match(/[?&#]internal=([01])/);
  var mo=(location.search+location.hash).match(/[?&#]interno=([01])/);
+ var mw=(location.search+location.hash).match(/[?&#]owner=([01])/);
  var bollaOff=false;
  function bollaCookie(on){try{var secure="";try{if(location.protocol==="https:")secure="; Secure";}catch(e){}document.cookie=on?"bolla_internal=1; Path=/; Max-Age=34560000; SameSite=Lax"+secure:"bolla_internal=; Path=/; Max-Age=0; SameSite=Lax";}catch(e){}}
  function bollaStore(on){try{if(on)localStorage.setItem("skipgc","t");else localStorage.removeItem("skipgc");}catch(e){}bollaCookie(on);}
- try{var qh=location.search+location.hash;var ia=m?qh.lastIndexOf("internal="):-1;var io=mo?qh.lastIndexOf("interno="):-1;if(ia>=0||io>=0){var bollaOn=(io>ia?mo[1]:m[1])==="1";bollaOff=!bollaOn;bollaStore(bollaOn);}}catch(e){}
+ try{var qh=location.search+location.hash;var ia=m?qh.lastIndexOf("internal="):-1;var io=mo?qh.lastIndexOf("interno="):-1;var iw=mw?qh.lastIndexOf("owner="):-1;if(ia>=0||io>=0||iw>=0){var pick=m;var at=ia;if(io>at){pick=mo;at=io;}if(iw>at){pick=mw;at=iw;}var bollaOn=pick[1]==="1";bollaOff=!bollaOn;bollaStore(bollaOn);}}catch(e){}
  var internal=false;try{internal=localStorage.getItem("skipgc")==="t";}catch(e){}
  try{if(!internal&&/(?:^|; )bolla_internal=1(?:;|$)/.test(document.cookie||"")){internal=true;try{localStorage.setItem("skipgc","t");}catch(e){}}else if(internal)bollaCookie(true);}catch(e){}
  var bollaAudit="";try{var bollaPm=location.search.match(/[?&]p=([^&#]*)/)||location.search.match(/[?&]link_id=([^&#]*)/);if(bollaPm)bollaAudit=decodeURIComponent(bollaPm[1]).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60);}catch(e){}if(bollaAudit.indexOf("bmaudit-")===0){internal=true;if(!bollaOff)bollaStore(true);}
@@ -40,22 +41,22 @@ a.card span{color:#d4b483;margin-top:6px}
  window.goatcounter={no_onload:true};
  var s=document.createElement("script"); s.async=true; s.src="https://gc.zgo.at/count.js";
  s.setAttribute("data-goatcounter","https://bollastudio.goatcounter.com/count");
- s.onload=function(){ try{ window.goatcounter.count({path:BASE+'/'+(tag?'?p='+tag:''),title:'marketing-pro selector'});
+ s.onload=function(){ try{ window.goatcounter.count({path:BASE+'/'+(tag?'?p='+tag:''),title:'marketing-pro demo'});
    q.forEach(function(e){window.goatcounter.count({path:e[0],title:e[1],event:true});}); q=[]; }catch(e){} };
  document.head.appendChild(s);
 })();
 </script>
 </head>
 <body>
-<div class="banner">Demo interactiva de Bolla Studio — adaptamos esta solución a tu agencia. Demo interattiva di Bolla Studio. Interaktive Demo von Bolla Studio. <a href="https://bollastudio.com">bollastudio.com</a> · <a href="https://linkedin.com/in/marcelo-bolla-ai">LinkedIn</a></div>
+<div class="banner">Live demo by <a href="https://bollastudio.com">Bolla Studio</a>. <a href="https://linkedin.com/in/marcelo-bolla-ai">LinkedIn</a>.</div>
 <main>
-  <div class="kicker">Marketing agency</div>
-  <h1>Elige el idioma del prospecto</h1>
-  <p>Enlaces directos para cold email. Cada demo responde por WhatsApp, genera posts y muestra el informe semanal en 20 segundos.</p>
+  <div class="kicker">BOLLA STUDIO</div>
+  <h1>Marketing Pro</h1>
+  <p>Choose the language of the agency demo. Campaign links keep their query string.</p>
   <div class="grid">
-    <a class="card" href="it/" data-keep-query><b>Italiano</b><span>Studio Lumen · EUR</span></a>
-    <a class="card" href="es/" data-keep-query><b>Español</b><span>Agencia Brújula · EUR</span></a>
-    <a class="card" href="de/" data-keep-query><b>Deutsch (CH)</b><span>Atelier Nordlicht · CHF</span></a>
+    <a class="card" href="de/" data-keep-query><b>Deutsch</b><span>Schweiz · Atelier Nordlicht</span></a>
+    <a class="card" href="it/" data-keep-query><b>Italiano</b><span>Studio Lumen</span></a>
+    <a class="card" href="es/" data-keep-query><b>Español</b><span>Agencia Brújula</span></a>
   </div>
 </main>
 <script>
@@ -63,4 +64,5 @@ document.querySelectorAll("[data-keep-query]").forEach(function(a){
   try{var u=new URL(a.getAttribute("href"),location.href);a.href=u.pathname+location.search+location.hash;}catch(e){}
 });
 </script>
-</body></html>
+</body>
+</html>
