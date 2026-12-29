@@ -39,6 +39,9 @@ test("language pages expose the connected agency modules", () => {
     assert.equal(typeof pack.replies.quote.a, "string");
     assert.equal(pack.seed.leads.length >= 2, true);
     assert.equal(pack.seed.prospects.length >= 2, true);
+    assert.equal(pack.clients.every((c) => c.mark && c.tone && c.fonts), true, lang);
+    assert.equal(pack.seed.creatives.some((item) => item.video), true, lang);
+    assert.match(html, /moda-ia|app\.js/);
     assert.doesNotMatch(html, /undefined/);
     assert.match(html, /data-keep-query/);
     assert.doesNotMatch(html, /€\s?\d|CHF\s?\d|\d[\d'.]*\s?(€|CHF)/);

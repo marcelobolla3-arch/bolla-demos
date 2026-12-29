@@ -1,7 +1,7 @@
 (function () {
   const pack = JSON.parse(document.getElementById("pack").textContent);
   const t = pack.t;
-  const KEY = "bolla-marketing-pro-" + pack.lang;
+  const KEY = "bolla-marketing-pro-v2-" + pack.lang;
   const app = document.getElementById("app");
   const drawer = document.getElementById("drawer");
   const toastEl = document.getElementById("toast");
@@ -33,6 +33,11 @@
   }
   function clientById(id) {
     return state.clients.find((c) => c.id === id) || state.clients[0];
+  }
+  function logoSvg(client) {
+    const bg = client.colors[0];
+    const fg = client.colors[1] || "#1c1915";
+    return `<svg class="logo-mark" viewBox="0 0 64 64" role="img" aria-label="${client.name}"><rect width="64" height="64" rx="16" fill="${bg}"></rect><text x="32" y="40" text-anchor="middle" font-size="20" font-family="Palatino, Georgia, serif" fill="${fg}">${client.mark}</text></svg>`;
   }
   function notify(text, view) {
     state.notifications.unshift({ id: "n" + Date.now(), text, view: view || "home", read: false, at: nowLabel() });
@@ -122,7 +127,7 @@
       <div class="grid g2">${state.clients.map((c) => `
         <a class="card client-card" href="#client/${c.id}">
           <img src="../assets/img/${c.image}" alt="">
-          <div><b>${c.name}</b><div class="small muted">${c.sector}</div><div class="row" style="margin-top:8px">${c.colors.map((color) => `<i class="swatch" style="background:${color}"></i>`).join("")}</div></div>
+          <div><b>${c.name}</b><div class="small muted">${c.sector}</div><div class="row" style="margin-top:8px">${logoSvg(c)}${c.colors.map((color) => `<i class="swatch" style="background:${color}"></i>`).join("")}</div><p class="small">${c.tone}</p></div>
         </a>`).join("")}</div></div>`;
     el.classList.add("on");
   }
@@ -134,7 +139,7 @@
     el.innerHTML = `
       <div class="card">
         <div class="row"><img class="thumb" src="../assets/img/${c.image}" alt=""><div><h2>${c.name}</h2><div class="muted">${c.sector} · ${c.contact}</div></div>
-        <span class="logo-tile" style="background:${c.colors[0]}">${c.mark}</span></div>
+        ${logoSvg(c)}</div>
         <div class="grid g3" style="margin-top:14px">
           <div><b>${t.channels}</b><p>${c.channels.join(" · ")}</p></div>
           <div><b>${t.tone}</b><p>${c.tone}</p></div>
@@ -158,8 +163,7 @@
       <p class="muted">${t.pipelineLead}</p>
       <div class="kanban">${stages.map((stage) => `<div class="col"><h3>${t.stages[stage]}</h3>${state.leads.filter((l) => l.stage === stage).map(leadCard).join("") || `<p class="small muted">${t.empty}</p>`}</div>`).join("")}</div></div>
       <div class="card" style="margin-top:12px"><h2>${t.bizTitle}</h2><p class="muted">${t.bizLead}</p>
-        <table><thead><tr><th>${t.prospect}</th><th>${t.stage}</th><th>${t.next}</th></tr></thead>
-        <tbody>${state.prospects.map((p) => `<tr><td>${p.name}<div class="small muted">${p.note}</div></td><td>${t.stages[p.stage] || p.stage}</td><td>${p.next}</td></tr>`).join("")}</tbody></table>
+        <div class="kanban">${["qualified", "proposal", "followup", "won", "lost"].map((stage) => `<div class="col"><h3>${(t.bizStages && t.bizStages[stage]) || t.stages[stage]}</h3>${state.prospects.filter((p) => p.stage === stage).map((p) => `<article class="lead"><b>${p.name}</b><div class="small muted">${p.note}</div><div class="small">${p.next}</div><button class="btn ghost" data-follow="${p.id}">${t.followUp}</button></article>`).join("") || `<p class="small muted">${t.empty}</p>`}</div>`).join("")}</div>
       </div>`;
     el.classList.add("on");
   }
@@ -200,13 +204,25 @@
     const el = document.getElementById("calendar");
     const clientId = state.calendarClient || state.clients[0].id;
     const posts = state.posts.filter((p) => p.clientId === clientId);
+    const week = state.calendarView === "week";
+    const open = state.openPost ? state.posts.find((p) => p.id === state.openPost) : null;
     el.innerHTML = `<div class="card"><div class="row" style="justify-content:space-between"><h2>${t.calendarTitle}</h2>
       <select id="calendar-client">${state.clients.map((c) => `<option value="${c.id}" ${c.id === clientId ? "selected" : ""}>${c.name}</option>`).join("")}</select></div>
       <p class="muted">${t.calendarLead}</p>
-      <div class="row no-print"><button class="btn" id="generate" type="button">${t.generate}</button><button class="btn ghost" id="schedule" type="button">${t.schedule}</button></div>
-      <div class="cal" id="calendar-grid">${monthCells(posts)}</div></div>
+      <div class="row no-print"><button class="btn ghost ${week ? "" : "on"}" data-cal-view="month">${t.monthView}</button><button class="btn ghost ${week ? "on" : ""}" data-cal-view="week">${t.weekView}</button><button class="btn" id="generate" type="button">${t.generate}</button><button class="btn ghost" id="schedule" type="button">${t.schedule}</button></div>
+      <div class="cal ${week ? "week" : ""}" id="calendar-grid">${week ? weekCells(posts) : monthCells(posts)}</div></div>
+      ${open ? `<div class="card" style="margin-top:12px">${postPreview(open)}<p class="small">${(open.comments || []).map((c) => `<b>${c.who}</b>: ${c.text}`).join("<br>")}</p><div class="row"><button class="btn" data-approve="${open.id}">${t.approve}</button><button class="btn ghost" data-changes="${open.id}">${t.requestChanges}</button></div></div>` : ""}
       <div class="grid g3" style="margin-top:12px">${posts.slice(0, 3).map(postPreview).join("")}</div>`;
     el.classList.add("on");
+  }
+
+  function weekCells(posts) {
+    const days = pack.weekdays;
+    return days.map((label, i) => {
+      const day = i + 1;
+      const dayPosts = posts.filter((p) => p.day === day);
+      return `<div class="day"><b>${label} ${day}</b>${dayPosts.map((p) => `<button class="slot" data-post="${p.id}">${p.channel} · ${statusLabel(p.status)}</button>`).join("")}</div>`;
+    }).join("");
   }
 
   function monthCells(posts) {
@@ -245,7 +261,7 @@
       <a class="btn ghost" href="${moda}" target="_blank" rel="noreferrer">${t.modaLink}</a></div>
       <div class="grid g3" style="margin-top:12px">${state.creatives.map((item) => {
         const c = clientById(item.clientId);
-        return `<article class="preview"><img src="../assets/img/${c.image}" alt=""><div class="body"><span class="pill">${item.kind}</span><p>${item.title}</p><p class="small muted">${c.name}</p></div></article>`;
+        return `<article class="preview ${item.video ? "video" : ""}"><img src="../assets/img/${c.image}" alt="">${item.video ? `<span class="play">▶ 0:12</span>` : ""}<div class="body"><span class="pill">${item.kind}</span><p>${item.title}</p><p class="small muted">${c.name}</p></div></article>`;
       }).join("")}</div></div>`;
     el.classList.add("on");
   }
@@ -396,6 +412,21 @@
   document.getElementById("play-night")?.addEventListener("click", () => {});
   document.body.addEventListener("click", (event) => {
     if (event.target.id === "play-night") qualify(pack.prompts[0]);
+    const calView = event.target.closest("[data-cal-view]");
+    if (calView) { state.calendarView = calView.dataset.calView; save(); render(); }
+    const postBtn = event.target.closest("[data-post]");
+    if (postBtn) { state.openPost = postBtn.dataset.post; save(); render(); }
+    const follow = event.target.closest("[data-follow]");
+    if (follow) {
+      const prospect = state.prospects.find((p) => p.id === follow.dataset.follow);
+      if (prospect) {
+        prospect.stage = "followup";
+        state.tasks.unshift({ id: "task-" + Date.now(), title: prospect.name, when: prospect.next, kind: t.followUp, done: false });
+        notify(t.followUp + ": " + prospect.name, "tasks");
+        save();
+        render();
+      }
+    }
     if (event.target.id === "generate") {
       const clientId = state.calendarClient || state.clients[0].id;
       const c = clientById(clientId);
@@ -431,6 +462,7 @@
         clientId,
         kind: event.target.id === "make-video" ? t.video : t.creative,
         title: event.target.id === "make-video" ? c.videoTitle : c.captions.ig,
+        video: event.target.id === "make-video",
       });
       save();
       track("studio");
