@@ -71,7 +71,10 @@ export function initCinema({ reduced = false, getCopy } = {}) {
   const canvas = document.querySelector("[data-cinema-canvas]");
   const frameImg = document.querySelector("[data-cinema-frame]");
   const poster = document.querySelector("[data-cinema-poster]");
+  const stillsRoot = document.querySelector("[data-cinema-stills]");
   const touchCinema = isTouchCinema();
+  const STILL_FRAMES = [1, 80, 120, 200, 230];
+  let activeStill = -1;
   const caption = document.querySelector("[data-cinema-caption]");
   const kicker = document.querySelector("[data-cinema-kicker]");
   const title = document.querySelector("[data-cinema-title]");
@@ -154,7 +157,6 @@ export function initCinema({ reduced = false, getCopy } = {}) {
     if (cinemaArmed) return;
     cinemaArmed = true;
     loader?.classList.add("is-done");
-    document.documentElement.classList.remove("cinema-wait");
     try {
       localStorage.setItem("bolla_inmobiliaria_frames", "1");
     } catch {}
@@ -323,7 +325,11 @@ export function initCinema({ reduced = false, getCopy } = {}) {
       }
       lastCaptionKey = captionKey;
     }
-    if (caption) caption.style.opacity = String(Math.max(opacity, progress < 0.02 ? 1 : opacity));
+    const captionOpacity = String(Math.max(opacity, progress < 0.02 ? 1 : opacity));
+    if (caption && caption.dataset.opacity !== captionOpacity) {
+      caption.dataset.opacity = captionOpacity;
+      caption.style.opacity = captionOpacity;
+    }
     if (fill) fill.style.transform = `scaleX(${progress})`;
     if (vertical) vertical.style.transform = `scaleY(${progress})`;
     const stage = activeStage();
@@ -372,7 +378,7 @@ export function initCinema({ reduced = false, getCopy } = {}) {
   }
 
   let cinemaVisible = true;
-  if ("IntersectionObserver" in window) {
+  if (!touchCinema && "IntersectionObserver" in window) {
     const visibility = new IntersectionObserver(
       (entries) => {
         cinemaVisible = entries.some((entry) => entry.isIntersecting);
@@ -399,13 +405,13 @@ export function initCinema({ reduced = false, getCopy } = {}) {
       progress = cinemaProgress();
       target = progress * (FRAME_COUNT - 1);
       current = target;
-      paintFrame();
-      const frame = Math.round(current);
-      if (frame !== lastPumpedFrame) {
-        lastPumpedFrame = frame;
-        section.dataset.frame = String(frame + 1).padStart(4, "0");
-        paintCaptions();
-        pumpMobile();
+      syncTouchStill();
+      const stage = activeStage();
+      if (stage.id !== lastStageId) paintCaptions();
+      const progressKey = progress.toFixed(3);
+      if (fill && fill.dataset.progress !== progressKey) {
+        fill.dataset.progress = progressKey;
+        fill.style.transform = `scaleX(${progressKey})`;
       }
       lastTs = 0;
       return;
@@ -739,13 +745,13 @@ export function initCinema({ reduced = false, getCopy } = {}) {
   }
 
   function markScrolling() {
+    if (touchCinema) return;
     scrolling = true;
     window.clearTimeout(scrollIdle);
     scrollIdle = window.setTimeout(() => {
       scrolling = false;
       failed.clear();
-      if (touchCinema) pumpMobile();
-      else pump();
+      pump();
     }, 280);
   }
 
@@ -797,6 +803,11 @@ export function initCinema({ reduced = false, getCopy } = {}) {
     if (!btn) return;
     const stage = STAGES.find((item) => item.id === btn.dataset.stage);
     if (!stage) return;
+    if (touchCinema) {
+      scrollToStage(stage.jump);
+      window.dispatchEvent(new CustomEvent("cimera:track", { detail: { kind: "usage", event: "stage", stage: stage.id } }));
+      return;
+    }
     const index = Math.round(stage.jump * (FRAME_COUNT - 1));
     decodeFrame(index).finally(() => scrollToStage(stage.jump));
     window.dispatchEvent(new CustomEvent("cimera:track", { detail: { kind: "usage", event: "stage", stage: stage.id } }));
@@ -823,19 +834,106 @@ export function initCinema({ reduced = false, getCopy } = {}) {
     if (touring) stopTour();
   };
   window.addEventListener("wheel", pauseTour, { passive: true });
-  window.addEventListener("touchstart", () => {
-    pauseTour();
-    markScrolling();
-  }, { passive: true });
-  window.addEventListener("touchmove", markScrolling, { passive: true });
+  if (!touchCinema) {
+    window.addEventListener("touchstart", () => {
+      pauseTour();
+      markScrolling();
+    }, { passive: true });
+    window.addEventListener("touchmove", markScrolling, { passive: true });
+  }
   window.addEventListener("keydown", (event) => {
     if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(event.key)) pauseTour();
   });
 
-  window.addEventListener("scroll", () => {
-    markScrolling();
-    requestRender();
-  }, { passive: true });
+  function stillIndexFor(progressValue) {
+    const frame = Math.round(progressValue * (FRAME_COUNT - 1)) + 1;
+    let index = 0;
+    for (let i = 0; i < STILL_FRAMES.length; i += 1) {
+      if (frame >= STILL_FRAMES[i]) index = i;
+    }
+    return index;
+  }
+
+  let stillImages = [];
+
+  function syncTouchStill() {
+    if (!stillsRoot) return;
+    const next = stillIndexFor(progress);
+    if (next === activeStill) return;
+    const images = stillImages.length ? stillImages : [...stillsRoot.querySelectorAll("img")];
+    const target = images[next];
+    if (target && !target.complete) return;
+    const previous = activeStill;
+    activeStill = next;
+    images.forEach((img, index) => {
+      img.classList.toggle("is-active", index === next);
+      img.classList.toggle("is-prev", index === previous && previous !== next);
+    });
+    window.clearTimeout(syncTouchStill.timer);
+    syncTouchStill.timer = window.setTimeout(() => {
+      images.forEach((img) => img.classList.remove("is-prev"));
+    }, 600);
+  }
+
+  function stillSrc(frame) {
+    const base = import.meta.env.BASE_URL || "/inmobiliaria/";
+    return `${base}scroll-frames/frame_${String(frame).padStart(4, "0")}.webp`;
+  }
+
+  function armTouchStills() {
+    if (!stillsRoot) return;
+    stillsRoot.hidden = false;
+    stillsRoot.innerHTML = STILL_FRAMES.map((frame, index) => {
+      return `<img src="${stillSrc(frame)}" data-still="${frame}" alt="" width="960" height="540" decoding="async" class="${index === 0 ? "is-active" : ""}" />`;
+    }).join("");
+    if (canvas) canvas.hidden = true;
+    if (frameImg) frameImg.hidden = true;
+    const images = [...stillsRoot.querySelectorAll("img")];
+    stillImages = images;
+    const reveal = () => {
+      if (poster) poster.hidden = true;
+      armCinema();
+      syncTouchStill();
+    };
+    window.addEventListener("cimera:scroll-ready", () => {
+      document.documentElement.classList.remove("cinema-wait");
+    }, { once: true });
+    const decodeNext = (index) => {
+      const img = images[index];
+      if (!img) {
+        reveal();
+        return;
+      }
+      if (loaderFill) loaderFill.style.width = `${Math.round(((index + 1) / images.length) * 100)}%`;
+      const next = () => decodeNext(index + 1);
+      if (img.decode) img.decode().then(next).catch(next);
+      else next();
+    };
+    decodeNext(0);
+    window.setTimeout(reveal, 4200);
+    window.setTimeout(() => {
+      document.documentElement.classList.remove("cinema-wait");
+    }, 5200);
+  }
+
+  if (touchCinema) {
+    const syncTouchCinema = () => {
+      if (!cinemaVisible) return;
+      const nextProgress = cinemaProgress();
+      const nextStill = stillIndexFor(nextProgress);
+      progress = nextProgress;
+      if (nextStill !== activeStill) syncTouchStill();
+      const stage = activeStage();
+      if (stage.id !== lastStageId) paintCaptions();
+    };
+    window.addEventListener("scroll", syncTouchCinema, { passive: true });
+    syncTouchCinema();
+  } else {
+    window.addEventListener("scroll", () => {
+      markScrolling();
+      requestRender();
+    }, { passive: true });
+  }
   window.addEventListener("resize", () => {
     measureSection();
     needsDraw = true;
@@ -845,29 +943,21 @@ export function initCinema({ reduced = false, getCopy } = {}) {
   measureSection();
   if (touchCinema) {
     if (frameImg) frameImg.hidden = true;
-    canvas.hidden = true;
-    canvas.width = 960;
-    canvas.height = 540;
+    if (canvas) canvas.hidden = true;
     if (poster) {
-      poster.src = frameSrc(0);
+      poster.src = `${import.meta.env.BASE_URL || "/inmobiliaria/"}scroll-frames/frame_0001.webp`;
       poster.width = 960;
       poster.height = 540;
+      poster.decoding = "async";
     }
-    try {
-      warmCache = localStorage.getItem("bolla_inmobiliaria_frames") === "1";
-    } catch {
-      warmCache = false;
-    }
-    if (warmCache) armCinema();
-    else document.documentElement.classList.add("cinema-wait");
-    window.setTimeout(() => armCinema(), 2500);
-    loadMobileFrame(0).finally(() => pumpMobile());
+    document.documentElement.classList.add("cinema-wait");
+    armTouchStills();
   } else {
     if (frameImg) frameImg.hidden = true;
     resize();
     decodeFrame(0).finally(() => pump());
+    requestRender();
   }
-  requestRender();
 
   return {
     refreshCopy() {

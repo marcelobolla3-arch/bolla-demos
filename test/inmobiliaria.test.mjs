@@ -25,7 +25,7 @@ test("inmobiliaria public demo is self-contained, branded, and countable", () =>
   assert.match(html, /name="twitter:image" content="https:\/\/demo\.bollastudio\.com\/inmobiliaria\/og\.jpg"/);
   assert.match(html, /\/inmobiliaria\/assets\//);
   assert.match(html, /\/inmobiliaria\/scroll-frames\/frame_0001\.webp/);
-  assert.match(html, /scroll-frames-m\/frame_0001\.webp/);
+  assert.match(html, /data-cinema-stills/);
   assert.match(html, /image\/avif/);
   assert.match(html, /id="cinema-loader"/);
   assert.match(html, /No es el sitio oficial de Argencons/);
@@ -35,8 +35,7 @@ test("inmobiliaria public demo is self-contained, branded, and countable", () =>
   assert.equal(existsSync(new URL("inmobiliaria/og.jpg", root)), true);
   assert.equal(existsSync(new URL("inmobiliaria/scroll-frames/frame_0001.webp", root)), true);
   assert.equal(existsSync(new URL("inmobiliaria/scroll-frames/frame_0240.webp", root)), true);
-  assert.equal(existsSync(new URL("inmobiliaria/scroll-frames-m/frame_0001.webp", root)), true);
-  assert.equal(existsSync(new URL("inmobiliaria/scroll-frames-m/frame_0240.webp", root)), true);
+  assert.equal(existsSync(new URL("inmobiliaria/scroll-frames/frame_0080.webp", root)), true);
   assert.equal(existsSync(new URL("inmobiliaria/arch-kit/responsive/kf_03_living_fireplace-1600.avif", root)), true);
   assert.equal(existsSync(new URL("inmobiliaria/arch-kit/tipo_3b.jpg", root)), true);
   assert.equal(existsSync(new URL("inmobiliaria/es/index.html", root)), true);
@@ -56,9 +55,14 @@ test("inmobiliaria source keeps campaign tags, owner skip, and base-prefixed ass
   assert.match(track, /query\.get\("ref"\)/);
   assert.match(track, /window\.bsTrack/);
   assert.match(cinema, /import\.meta\.env\.BASE_URL/);
-  assert.match(cinema, /scroll-frames-m/);
+  assert.match(cinema, /syncTouchStill/);
   assert.match(cinema, /cinemaArmed/);
   assert.match(cinema, /createImageBitmap/);
+  assert.match(cinema, /if \(touchCinema\) return;/);
+  assert.match(cinema, /cinema-wait/);
+  assert.match(main, /cimera:scroll-ready/);
+  assert.match(read("inmobiliaria/index.html"), /kf_02_cutaway-800\.avif/);
+  assert.match(cinema, /if \(touchCinema\) return;/);
   assert.match(main, /api\/lead/);
   assert.match(main, /response\.status !== 404/);
   assert.match(i18n, /\$\{base\}\$\{lang\}\//);
