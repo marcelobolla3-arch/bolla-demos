@@ -122,6 +122,8 @@ export function initCinema({ reduced = false, getCopy } = {}) {
   const loader = document.getElementById("cinema-loader");
   const loaderFill = document.getElementById("cinema-loader-fill");
   let cinemaArmed = !touchCinema;
+  let lastCaptionProgress = -1;
+  let lastPumpedFrame = -1;
   let warmCache = false;
   const FIRST_SEGMENT = 27;
 
@@ -234,13 +236,14 @@ export function initCinema({ reduced = false, getCopy } = {}) {
       needsDraw = false;
       return;
     }
-    if (canvas.width !== 960 || canvas.height !== 540) {
-      canvas.width = 960;
-      canvas.height = 540;
+    const size = sourceSize(image);
+    if (canvas.width !== size.width || canvas.height !== size.height) {
+      canvas.width = size.width;
+      canvas.height = size.height;
     }
     const key = String(index);
     if (!needsDraw && key === drawnKey) return;
-    ctx.drawImage(image, 0, 0, 960, 540);
+    ctx.drawImage(image, 0, 0, size.width, size.height);
     canvas.hidden = false;
     canvas.dataset.frameIndex = key;
     if (frameImg) frameImg.hidden = true;
@@ -368,10 +371,45 @@ export function initCinema({ reduced = false, getCopy } = {}) {
     return Math.abs(nextZoom - 1.01) > 0.002 || velocity > 0.01;
   }
 
+  let cinemaVisible = true;
+  if ("IntersectionObserver" in window) {
+    const visibility = new IntersectionObserver(
+      (entries) => {
+        cinemaVisible = entries.some((entry) => entry.isIntersecting);
+        if (cinemaVisible) requestRender();
+      },
+      { rootMargin: "20% 0px" }
+    );
+    visibility.observe(section);
+  }
+
+  function cinemaOnScreen() {
+    return cinemaVisible;
+  }
+
   function render(ts) {
     raf = 0;
+    if (!cinemaOnScreen()) {
+      lastTs = 0;
+      return;
+    }
     const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
     lastTs = ts;
+    if (touchCinema) {
+      progress = cinemaProgress();
+      target = progress * (FRAME_COUNT - 1);
+      current = target;
+      paintFrame();
+      const frame = Math.round(current);
+      if (frame !== lastPumpedFrame) {
+        lastPumpedFrame = frame;
+        section.dataset.frame = String(frame + 1).padStart(4, "0");
+        paintCaptions();
+        pumpMobile();
+      }
+      lastTs = 0;
+      return;
+    }
     progress = cinemaProgress();
     const holding = pinned != null && Math.abs(progress - pinned) < 0.004;
     if (holding) progress = pinned;
@@ -383,15 +421,22 @@ export function initCinema({ reduced = false, getCopy } = {}) {
     if (target > current + 0.2) direction = 1;
     else if (target < current - 0.2) direction = -1;
     paintFrame();
-    paintCaptions();
-    paintRadar();
+    if (!touchCinema || Math.abs(progress - lastCaptionProgress) > 0.02) {
+      lastCaptionProgress = progress;
+      paintCaptions();
+      if (!touchCinema) paintRadar();
+    }
     section.dataset.progress = progress.toFixed(4);
     section.dataset.frame = String(Math.floor(current) + 1).padStart(4, "0");
     section.dataset.cinemaStage = activeStage().id;
     const zooming = reduced ? false : applyZoom(dt);
     const moving = Math.abs(target - current) >= 0.01;
-    if (touchCinema) pumpMobile();
-    else pump();
+    if (touchCinema) {
+      if (!scrolling || Math.round(current) !== lastPumpedFrame) {
+        lastPumpedFrame = Math.round(current);
+        pumpMobile();
+      }
+    } else pump();
     if (moving || zooming || touring) raf = requestAnimationFrame(render);
     else lastTs = 0;
   }
@@ -503,7 +548,7 @@ export function initCinema({ reduced = false, getCopy } = {}) {
     mobileWaiters.set(index, task);
     const finish = (image) => finishLoad?.(image);
     {
-      const activeWorker = ensureWorker();
+      const activeWorker = touchCinema ? null : ensureWorker();
       if (activeWorker && !workerFailed) {
         loading.add(index);
         const id = ++jobId;
@@ -562,20 +607,20 @@ export function initCinema({ reduced = false, getCopy } = {}) {
 
   function pumpMobile() {
     const center = Math.max(0, Math.min(FRAME_COUNT - 1, Math.round(current)));
-    const limit = scrolling || touring ? 4 : 3;
+    const limit = scrolling || touring ? 3 : 4;
     const order = [];
     if (!cinemaArmed) {
       const need = Math.min(FRAME_COUNT - 1, warmCache ? 11 : FIRST_SEGMENT);
       for (let index = 0; index <= need; index += 1) order.push(index);
     }
     order.push(center);
-    const ahead = scrolling || touring ? 16 : 8;
+    const ahead = scrolling || touring ? 20 : 10;
     for (let distance = 1; distance <= ahead; distance += 1) {
       order.push(center + direction * distance);
       if (!scrolling && !touring) order.push(center - direction * distance);
     }
     if (!scrolling && !touring) {
-      for (let index = 0; index < FRAME_COUNT; index += 8) order.push(index);
+      for (let index = 0; index < FRAME_COUNT; index += 4) order.push(index);
       order.push(FRAME_COUNT - 1);
     }
     for (const index of order) {
@@ -789,7 +834,6 @@ export function initCinema({ reduced = false, getCopy } = {}) {
 
   window.addEventListener("scroll", () => {
     markScrolling();
-    if (touchCinema) pumpMobile();
     requestRender();
   }, { passive: true });
   window.addEventListener("resize", () => {
@@ -802,12 +846,12 @@ export function initCinema({ reduced = false, getCopy } = {}) {
   if (touchCinema) {
     if (frameImg) frameImg.hidden = true;
     canvas.hidden = true;
-    canvas.width = 560;
-    canvas.height = 316;
+    canvas.width = 960;
+    canvas.height = 540;
     if (poster) {
       poster.src = frameSrc(0);
-      poster.width = 560;
-      poster.height = 316;
+      poster.width = 960;
+      poster.height = 540;
     }
     try {
       warmCache = localStorage.getItem("bolla_inmobiliaria_frames") === "1";

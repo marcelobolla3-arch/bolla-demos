@@ -1,7 +1,12 @@
 const KIT = `${import.meta.env.BASE_URL || "/inmobiliaria/"}arch-kit`;
 
-function render(file) {
-  return { jpg: `${KIT}/${file}` };
+function photo(stem, jpg, wide = 1600) {
+  const base = `${KIT}/responsive/${stem}`;
+  return {
+    jpg: `${KIT}/${jpg}`,
+    avif: `${base}-800.avif 800w, ${base}-${wide}.avif ${wide}w`,
+    webp: `${base}-800.webp 800w, ${base}-${wide}.webp ${wide}w`,
+  };
 }
 
 function plan(file) {
@@ -9,14 +14,23 @@ function plan(file) {
 }
 
 export const MEDIA = {
-  elevation: render("tower_elevation_9x16.jpg"),
-  tower: render("kf_01_tower.jpg"),
-  cutaway: render("kf_02_cutaway.jpg"),
-  living: render("kf_03_living_fireplace.jpg"),
-  spa: render("kf_04_spa_bathroom.jpg"),
-  terrace: render("kf_05_terrace.jpg"),
-  rooftop: render("kf_06_rooftop.jpg"),
-  facade: render("kf_07_facade.jpg"),
+  elevation: {
+    jpg: `${KIT}/tower_elevation_9x16.jpg`,
+    avif: `${KIT}/responsive/tower_elevation_9x16-720.avif`,
+    webp: `${KIT}/responsive/tower_elevation_9x16-720.webp`,
+  },
+  tower: photo("kf_01_tower", "kf_01_tower.jpg"),
+  cutaway: photo("kf_02_cutaway", "kf_02_cutaway.jpg"),
+  living: photo("kf_03_living_fireplace", "kf_03_living_fireplace.jpg"),
+  spa: photo("kf_04_spa_bathroom", "kf_04_spa_bathroom.jpg"),
+  terrace: photo("kf_05_terrace", "kf_05_terrace.jpg"),
+  rooftop: photo("kf_06_rooftop", "kf_06_rooftop.jpg"),
+  facade: photo("kf_07_facade", "kf_07_facade.jpg"),
+  tipo4a: photo("tipo_4a", "tipo_4a.jpg"),
+  tipo3b: photo("tipo_3b", "tipo_3b.jpg"),
+  tipo3a: photo("tipo_3a", "tipo_3a.jpg"),
+  tipo2a: photo("tipo_2a", "tipo_2a.jpg"),
+  tipoE: photo("tipo_e", "tipo_e.jpg"),
   plan2a: plan("floorplan_2a.svg"),
   plan2a137: plan("floorplan_2a_137.svg"),
   plan3a: plan("floorplan_3a.svg"),
@@ -39,7 +53,7 @@ function unitFor(floor) {
       view: "viewRooftop",
       orientation: "S",
       interior: MEDIA.rooftop,
-      cutaway: MEDIA.rooftop,
+      cutaway: MEDIA.tower,
       cadImage: MEDIA.rooftopPlan,
     };
   }
@@ -51,7 +65,7 @@ function unitFor(floor) {
       layout: "layout3",
       view: "viewLiving",
       orientation: "S",
-      interior: MEDIA.living,
+      interior: MEDIA.tipo3b,
       cutaway: MEDIA.facade,
       cadImage: MEDIA.plan3b,
     };
@@ -64,8 +78,8 @@ function unitFor(floor) {
       layout: "layout2a",
       view: "viewTerrace",
       orientation: "S",
-      interior: MEDIA.terrace,
-      cutaway: MEDIA.cutaway,
+      interior: MEDIA.tipo2a,
+      cutaway: MEDIA.terrace,
       cadImage: MEDIA.plan2a,
     };
   }
@@ -78,7 +92,7 @@ function unitFor(floor) {
       view: "viewTerrace",
       orientation: "SW",
       interior: MEDIA.terrace,
-      cutaway: MEDIA.cutaway,
+      cutaway: MEDIA.facade,
       cadImage: MEDIA.plan4a195,
     };
   }
@@ -103,7 +117,7 @@ function unitFor(floor) {
       layout: "layout4aDep",
       view: "viewLiving",
       orientation: "SW",
-      interior: MEDIA.living,
+      interior: MEDIA.tipo4a,
       cutaway: MEDIA.cutaway,
       cadImage: MEDIA.plan4a272,
     };
@@ -117,7 +131,7 @@ function unitFor(floor) {
       view: "viewLiving",
       orientation: "SW",
       interior: MEDIA.living,
-      cutaway: MEDIA.cutaway,
+      cutaway: MEDIA.spa,
       cadImage: MEDIA.plan4a305,
     };
   }
@@ -130,7 +144,7 @@ function unitFor(floor) {
       layout: "layout3",
       view: "viewCutaway",
       orientation: "SE",
-      interior: MEDIA.cutaway,
+      interior: MEDIA.tipo3a,
       cutaway: MEDIA.facade,
       cadImage: MEDIA.plan3a,
     };
@@ -143,8 +157,8 @@ function unitFor(floor) {
       layout: "layout3",
       view: "viewLiving",
       orientation: "S",
-      interior: MEDIA.living,
-      cutaway: MEDIA.facade,
+      interior: MEDIA.tipoE,
+      cutaway: MEDIA.spa,
       cadImage: MEDIA.planE138,
     };
   }
@@ -155,7 +169,7 @@ function unitFor(floor) {
     layout: "layout3",
     view: "viewLiving",
     orientation: "S",
-    interior: MEDIA.living,
+    interior: MEDIA.tipo3b,
     cutaway: MEDIA.facade,
     cadImage: MEDIA.plan3b,
   };

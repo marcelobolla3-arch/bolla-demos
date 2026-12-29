@@ -26,6 +26,7 @@ test("inmobiliaria public demo is self-contained, branded, and countable", () =>
   assert.match(html, /\/inmobiliaria\/assets\//);
   assert.match(html, /\/inmobiliaria\/scroll-frames\/frame_0001\.webp/);
   assert.match(html, /scroll-frames-m\/frame_0001\.webp/);
+  assert.match(html, /image\/avif/);
   assert.match(html, /id="cinema-loader"/);
   assert.match(html, /No es el sitio oficial de Argencons/);
   assert.doesNotMatch(html, /cimera-residences\.apps\.grok\.bot/);
@@ -36,6 +37,8 @@ test("inmobiliaria public demo is self-contained, branded, and countable", () =>
   assert.equal(existsSync(new URL("inmobiliaria/scroll-frames/frame_0240.webp", root)), true);
   assert.equal(existsSync(new URL("inmobiliaria/scroll-frames-m/frame_0001.webp", root)), true);
   assert.equal(existsSync(new URL("inmobiliaria/scroll-frames-m/frame_0240.webp", root)), true);
+  assert.equal(existsSync(new URL("inmobiliaria/arch-kit/responsive/kf_03_living_fireplace-1600.avif", root)), true);
+  assert.equal(existsSync(new URL("inmobiliaria/arch-kit/tipo_3b.jpg", root)), true);
   assert.equal(existsSync(new URL("inmobiliaria/es/index.html", root)), true);
   assert.equal(existsSync(new URL("inmobiliaria/it/index.html", root)), true);
   assert.equal(existsSync(new URL("inmobiliaria/de/index.html", root)), true);
