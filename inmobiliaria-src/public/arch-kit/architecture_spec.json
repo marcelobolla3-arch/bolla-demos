@@ -1,0 +1,40 @@
+{
+  "project": "CIMERA RESIDENCES — BOLLA Studio conceptual demo",
+  "disclaimer": "Conceptual demo by BOLLA Studio. Reference case: Quartier Brava 30 by Argencons. Not the official Argencons site.",
+  "real_reference_building": {
+    "name": "Quartier Brava 30",
+    "developer": "Argencons",
+    "architect": "Camps – Tiscornia Arquitectos",
+    "builder": "Ceaosa",
+    "location": "Parada 30, Playa Brava, Punta del Este, Uruguay",
+    "towers": 2,
+    "storeys": 24,
+    "units": 150,
+    "site_m2": 14950,
+    "sources": [
+      "https://quartierbrava30.com",
+      "https://luxurypunta.com/desarrollos/quartier-brava-30",
+      "https://uruguaylink.com/d/61926"
+    ]
+  },
+  "published_units": {
+    "floors_1_16": {
+      "B_x01_m2": 157,
+      "E_x02_x03_m2": 138,
+      "B1_x04_m2": 165,
+      "suites": 3
+    },
+    "floor_17": { "1703_m2": 305, "suites": 4, "staff": true },
+    "floors_18_19": { "x03_m2": 272, "suites": 4, "staff": true },
+    "floor_20": { "2003_m2": 269, "suites": 4, "2002_m2": 137, "2002_suites": 2 },
+    "floors_21_23": { "x03_m2": 195, "suites": 4, "x02_m2": 123, "x02_suites": 2 },
+    "floor_24": "Lounge and terraces. No published residence area."
+  },
+  "amenities": [
+    "Wellness Center on basement 1: gym, dry and wet sauna, heated indoor pool",
+    "Lounge and rooftop on floor 24",
+    "Outdoor pools, one per tower",
+    "Quinchos with grill, padel courts, children's play",
+    "Nursery / Kids Club on the ground floor"
+  ]
+}
