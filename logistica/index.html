@@ -39,7 +39,8 @@
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="preload" as="image" href="/logistica/scroll-frames/frame_0001.webp" />
+    <link rel="preload" as="image" href="/logistica/scroll-frames/frame_0001.webp" media="(min-width: 769px)" />
+    <link rel="preload" as="image" href="/logistica/scroll-frames-m/frame_0001.webp" media="(max-width: 768px)" />
     <!-- GoatCounter (BOLLA STUDIO): page /bolla-demo-logistica/?p=<tag>; events under /bolla-demo-logistica/...; ?internal=1 or ?owner=1 -> localStorage skipgc=t, nothing counted or loaded (?internal=0 resets). Campaign tag also accepts ?ref=. -->
     <script>
     (function(){
@@ -68,8 +69,8 @@
      document.head.appendChild(s);
     })();
     </script>
-    <script type="module" crossorigin src="/logistica/assets/index-C8KpDpMR.js"></script>
-    <link rel="stylesheet" crossorigin href="/logistica/assets/index-jy8w3S7l.css">
+    <script type="module" crossorigin src="/logistica/assets/index--BWvDHV_.js"></script>
+    <link rel="stylesheet" crossorigin href="/logistica/assets/index-CbVej4ei.css">
   </head>
   <body>
     <header class="site-header" id="top">
@@ -107,6 +108,13 @@
               fetchpriority="high"
             />
             <canvas id="cinema-canvas" aria-hidden="true"></canvas>
+            <div class="cinema-loader" id="cinema-loader" aria-live="polite">
+              <div class="cinema-loader-card">
+                <span class="cinema-loader-mark" aria-hidden="true"></span>
+                <p>BOLLA STUDIO</p>
+                <span class="cinema-loader-track"><span id="cinema-loader-fill"></span></span>
+              </div>
+            </div>
           </div>
           <div class="cinema-copy">
             <p class="kicker" id="cinema-kicker">01 · Carga de contenedor</p>

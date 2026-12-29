@@ -30,6 +30,10 @@ test("logistica public demo is self-contained, branded, and countable", () => {
   assert.equal(existsSync(new URL("logistica/og.jpg", root)), true);
   assert.equal(existsSync(new URL("logistica/scroll-frames/frame_0001.webp", root)), true);
   assert.equal(existsSync(new URL("logistica/scroll-frames/frame_0240.webp", root)), true);
+  assert.equal(existsSync(new URL("logistica/scroll-frames-m/frame_0001.webp", root)), true);
+  assert.equal(existsSync(new URL("logistica/scroll-frames-m/frame_0240.webp", root)), true);
+  assert.match(html, /scroll-frames-m\/frame_0001\.webp/);
+  assert.match(html, /id="cinema-loader"/);
 });
 
 test("logistica source keeps campaign tags, owner skip, and base-prefixed assets", () => {
@@ -41,6 +45,8 @@ test("logistica source keeps campaign tags, owner skip, and base-prefixed assets
   assert.match(track, /query\.get\("ref"\)/);
   assert.match(track, /window\.bsTrack/);
   assert.match(showcase, /import\.meta\.env\.BASE_URL/);
+  assert.match(showcase, /scroll-frames-m/);
+  assert.match(showcase, /cinemaArmed/);
   assert.match(main, /apiUrl\("lead"\)/);
   assert.doesNotMatch(track, /BOLLA_STATS_PASSWORD/);
   assert.doesNotMatch(main, /fetch\("\/api\/lead"/);
