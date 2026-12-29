@@ -66,6 +66,11 @@ a {
 }
 
 @media (pointer: coarse), (max-width: 768px) {
+  html,
+  body {
+    letter-spacing: 0;
+  }
+
   .grain {
     display: none;
   }
@@ -74,6 +79,40 @@ a {
     backdrop-filter: none;
     background: rgba(244, 239, 230, 0.96);
   }
+}
+
+.statement,
+.residences,
+.concierge,
+.lead,
+.site-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+  .cinema-stage,
+  .flight-stage {
+    transform: translateZ(0);
+  }
+
+  .shot,
+  .flight-copy,
+  .floor-band,
+  .floor-callout,
+  .cinema-stills img {
+    transition: none;
+  }
+
+  .site-header {
+    transition: none;
+  }
+
+  .statement { contain-intrinsic-size: auto 388px; }
+  .residences { contain-intrinsic-size: auto 2675px; }
+  .concierge { contain-intrinsic-size: auto 773px; }
+  .lead { contain-intrinsic-size: auto 635px; }
+  .site-footer { contain-intrinsic-size: auto 246px; }
 }
 
 .site-header {
@@ -89,7 +128,7 @@ a {
   align-items: center;
   color: var(--obsidian);
   background: color-mix(in srgb, var(--stone) 86%, transparent);
-  backdrop-filter: blur(16px);
+  backdrop-filter: none;
   transition: color 0.35s ease, background 0.35s ease;
 }
 
@@ -189,6 +228,35 @@ body.on-cinema .site-header {
   contain: layout paint;
 }
 
+
+.cinema-stills {
+  position: absolute;
+  inset: 0;
+}
+
+.cinema-stills[hidden] {
+  display: none;
+}
+
+.cinema-stills img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cinema-stills img.is-active,
+.cinema-stills img.is-prev {
+  visibility: visible;
+}
+
+.cinema-stills img.is-active {
+  opacity: 1;
+}
 
 .cinema-poster,
 .cinema-stage canvas,
@@ -1478,6 +1546,8 @@ html.cinema-desktop .residence figure {
 
   .cinema-poster,
   .cinema-frame,
+  .cinema-stills,
+  .cinema-stills img,
   .cinema-stage canvas {
     inset: auto;
     top: 168px;
@@ -1705,9 +1775,8 @@ html.reveals-on .concierge,
 html.reveals-on .lead,
 html.reveals-on .site-footer {
   opacity: 0.001;
-  transform: translateY(22px);
-  clip-path: inset(6% 0 0 0);
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), clip-path 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(18px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html.reveals-on .statement.is-revealed,
@@ -1717,13 +1786,29 @@ html.reveals-on .lead.is-revealed,
 html.reveals-on .site-footer.is-revealed {
   opacity: 1;
   transform: none;
-  clip-path: inset(0 0 0 0);
 }
 
 .residence img,
 .shot img,
 .preview-photo img {
   transition: opacity 0.45s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+  html.reveals-on .statement,
+  html.reveals-on .residences,
+  html.reveals-on .concierge,
+  html.reveals-on .lead,
+  html.reveals-on .site-footer {
+    transform: none;
+    transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .residence img,
+  .shot img,
+  .preview-photo img {
+    transition: opacity 0.35s ease;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1734,7 +1819,8 @@ html.reveals-on .site-footer.is-revealed {
   .site-footer,
   .residence img,
   .shot img,
-  .preview-photo img {
+  .preview-photo img,
+  .cinema-stills img {
     opacity: 1;
     transform: none;
     clip-path: none;

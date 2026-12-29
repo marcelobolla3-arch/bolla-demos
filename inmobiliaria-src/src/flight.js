@@ -10,9 +10,17 @@ export function span(progress, start, end) {
   return clamp((progress - start) / (end - start));
 }
 
+let flightTop = 0;
+let flightSpan = 1;
+
+export function measureFlight(section) {
+  flightTop = section.offsetTop;
+  flightSpan = Math.max(1, section.offsetHeight - window.innerHeight);
+}
+
 export function nativeFlightProgress(section) {
-  const total = Math.max(1, section.offsetHeight - window.innerHeight);
-  return clamp(-section.getBoundingClientRect().top / total);
+  if (!flightSpan || flightSpan === 1) measureFlight(section);
+  return clamp((window.scrollY - flightTop) / flightSpan);
 }
 
 // Measured balcony bands on tower_elevation_9x16.jpg (percent from the top).
@@ -56,6 +64,17 @@ export function photoZoom(progress, start, end) {
   return 1 + span(progress, start, end) * 0.05;
 }
 
+export function bindTouchProgress(section, onProgress) {
+  measureFlight(section);
+  const onScroll = () => onProgress(nativeFlightProgress(section));
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", () => {
+    measureFlight(section);
+    onScroll();
+  }, { passive: true });
+  onScroll();
+}
+
 export function bindNativeProgress(section, onProgress) {
   let raf = 0;
   let last = -1;
@@ -72,8 +91,12 @@ export function bindNativeProgress(section, onProgress) {
     if (!raf) raf = requestAnimationFrame(tick);
   };
 
+  measureFlight(section);
   window.addEventListener("scroll", request, { passive: true });
-  window.addEventListener("resize", request);
+  window.addEventListener("resize", () => {
+    measureFlight(section);
+    request();
+  }, { passive: true });
   request();
 
   return () => {

@@ -1,7 +1,18 @@
 const KIT = `${import.meta.env.BASE_URL || "/inmobiliaria/"}arch-kit`;
 
+function touchViewport() {
+  return window.matchMedia("(pointer: coarse)").matches || window.innerWidth <= 768;
+}
+
 function photo(stem, jpg, wide = 1600) {
   const base = `${KIT}/responsive/${stem}`;
+  if (touchViewport()) {
+    return {
+      jpg: `${KIT}/${jpg}`,
+      avif: `${base}-800.avif`,
+      webp: `${base}-800.webp`,
+    };
+  }
   return {
     jpg: `${KIT}/${jpg}`,
     avif: `${base}-800.avif 800w, ${base}-${wide}.avif ${wide}w`,

@@ -8,6 +8,7 @@ import { initCinema } from "./cinema.js";
 import { bootTracking, track } from "./track.js";
 import {
   bindNativeProgress,
+  bindTouchProgress,
   floorBandHeight,
   floorBandTop,
   floorFromTowerY,
@@ -15,7 +16,9 @@ import {
   span,
 } from "./flight.js";
 
-gsap.registerPlugin(ScrollTrigger);
+if (window.matchMedia("(pointer: fine)").matches && window.innerWidth >= 1024) {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 const state = {
   lang: detectLang(),
@@ -53,7 +56,9 @@ function setShot(img, media, alt) {
     else webp.removeAttribute("srcset");
   }
   img.src = media.svg || media.jpg;
-  if (media.webp && !media.svg) img.sizes = "(max-width: 768px) 92vw, 720px";
+  img.loading = "eager";
+  img.decoding = "async";
+  if (media.webp && !media.svg) img.sizes = "(max-width: 768px) 100vw, 720px";
   else img.removeAttribute("sizes");
   if (alt) img.alt = alt;
 }
@@ -107,9 +112,9 @@ function renderResidences() {
       <article class="residence">
         <figure>
           <picture>
-            <source type="image/avif" srcset="${floor.interior.avif || ""}" sizes="(max-width: 768px) 92vw, 420px" />
-            <source type="image/webp" srcset="${floor.interior.webp || ""}" sizes="(max-width: 768px) 92vw, 420px" />
-            <img src="${floor.interior.jpg}" alt="${name}" loading="lazy" decoding="async" />
+            <source type="image/avif" srcset="${floor.interior.avif || ""}" sizes="(max-width: 768px) 100vw, 420px" />
+            <source type="image/webp" srcset="${floor.interior.webp || ""}" sizes="(max-width: 768px) 100vw, 420px" />
+            <img src="${floor.interior.jpg}" alt="${name}" decoding="async" width="800" height="450" />
           </picture>
         </figure>
         <div class="residence-meta">
@@ -269,9 +274,17 @@ function placeBand() {
   callout.style.top = desktopCinema ? `${top}%` : `calc(${top}% - 46px)`;
 }
 
+let lastTouchBeat = "";
+
 function noteScroll(progress) {
   if (state.floorLocked && Math.abs(progress - state.lockProgress) > 0.08) {
     state.floorLocked = false;
+  }
+  if (!desktopCinema) {
+    const beat = progress < 0.46 ? "facade" : progress < 0.74 ? "plan" : "inside";
+    const onFlight = progress > 0.001 && progress < 0.999;
+    if (beat === lastTouchBeat && document.body.classList.contains("on-flight") === onFlight) return;
+    lastTouchBeat = beat;
   }
   paintFlight(progress);
 }
@@ -291,27 +304,66 @@ function paintFlight(progress) {
   const band = flightEl("band", "[data-floor-band]");
   const callout = flightEl("callout", "[data-floor-callout]");
 
+  const touch = !desktopCinema;
+  if (touch) {
+    const section = flightEl("section", ".flight");
+    const beat = progress < 0.46 ? "facade" : progress < 0.74 ? "plan" : "inside";
+    const onFlight = progress > 0.001 && progress < 0.999;
+    if (document.body.classList.contains("on-flight") !== onFlight) {
+      document.body.classList.toggle("on-flight", onFlight);
+    }
+    if (section.dataset.beat === beat) return;
+    section.dataset.beat = beat;
+    const show = (node, on) => {
+      if (!node) return;
+      node.style.opacity = on ? "1" : "0";
+      node.style.visibility = "visible";
+    };
+    show(facade, beat === "facade");
+    show(plan, beat === "plan");
+    show(inside, beat === "inside");
+    show(band, beat === "facade");
+    show(callout, beat === "facade");
+    show(flightEl("facadeCopy", ".facade-copy"), beat === "facade");
+    show(flightEl("planCopy", ".plan-copy"), beat === "plan");
+    show(flightEl("insideCopy", ".inside-copy"), beat === "inside");
+    facade.classList.toggle("is-interactive", beat === "facade");
+    plan.classList.toggle("is-interactive", beat === "plan");
+    flightEl("readout", ".floor-readout").classList.toggle("is-on", beat !== "inside");
+    flightEl("rail", ".floor-rail").classList.toggle("is-on", beat === "facade");
+    document.body.classList.toggle("facade-beat", beat === "facade");
+    return;
+  }
+
   const facadeOut = span(progress, 0.4, 0.52);
   const planIn = span(progress, 0.42, 0.54);
   const planOut = span(progress, 0.68, 0.78);
   const insideIn = span(progress, 0.76, 0.9);
 
   const facadeOpacity = 1 - facadeOut;
-  facade.style.opacity = String(facadeOpacity);
+  const planOpacity = planIn * (1 - planOut);
+  const setOpacity = (node, value) => {
+    if (!node) return;
+    const stepped = touch ? Math.round(value * 20) / 20 : value;
+    const next = stepped.toFixed(3);
+    if (node.dataset.opacity === next) return;
+    node.dataset.opacity = next;
+    node.style.opacity = next;
+  };
+  setOpacity(facade, facadeOpacity);
   facade.classList.toggle("is-interactive", facadeOpacity > 0.55);
-  plan.classList.toggle("is-interactive", planIn * (1 - planOut) > 0.55);
+  plan.classList.toggle("is-interactive", planOpacity > 0.55);
   const explorerOn = progress < 0.46;
   const showFloorUi = progress < 0.78;
   flightEl("readout", ".floor-readout").classList.toggle("is-on", showFloorUi);
   flightEl("rail", ".floor-rail").classList.toggle("is-on", explorerOn);
   document.body.classList.toggle("facade-beat", explorerOn);
-  band.style.opacity = String(facadeOpacity);
-  callout.style.opacity = String(facadeOpacity);
-  placeBand();
+  setOpacity(band, facadeOpacity);
+  setOpacity(callout, facadeOpacity);
 
-  plan.style.opacity = String(planIn * (1 - planOut));
-  inside.style.opacity = String(insideIn);
-  if (!reduced) {
+  setOpacity(plan, planOpacity);
+  setOpacity(inside, insideIn);
+  if (!reduced && !touch) {
     const planClip = `${Math.round((1 - planIn) * 14)}%`;
     const insideClip = `${Math.round((1 - insideIn) * 16)}%`;
     if (plan.dataset.clip !== planClip) {
@@ -323,15 +375,14 @@ function paintFlight(progress) {
       inside.style.clipPath = `inset(${insideClip} ${Math.round((1 - insideIn) * 10)}% ${insideClip} ${Math.round((1 - insideIn) * 10)}%)`;
     }
   }
-  flightEl("facadeCopy", ".facade-copy").style.opacity = String(facadeOpacity);
-  flightEl("planCopy", ".plan-copy").style.opacity = String(planIn * (1 - planOut));
-  flightEl("insideCopy", ".inside-copy").style.opacity = String(insideIn);
+  setOpacity(flightEl("facadeCopy", ".facade-copy"), facadeOpacity);
+  setOpacity(flightEl("planCopy", ".plan-copy"), planOpacity);
+  setOpacity(flightEl("insideCopy", ".inside-copy"), insideIn);
 
-  const section = flightEl("section", ".flight");
-  const top = section.offsetTop - window.scrollY;
-  const bottom = top + section.offsetHeight;
-  const onFlight = top < window.innerHeight * 0.4 && bottom > window.innerHeight * 0.35;
-  document.body.classList.toggle("on-flight", onFlight);
+  const onFlight = progress > 0.001 && progress < 0.999;
+  if (document.body.classList.contains("on-flight") !== onFlight) {
+    document.body.classList.toggle("on-flight", onFlight);
+  }
 }
 
 function splitLines(el) {
@@ -385,6 +436,25 @@ function animateSplits({ immediate = false } = {}) {
   }
   document.querySelectorAll("[data-split]").forEach((el) => {
     const inners = el.querySelectorAll(".line-inner");
+    const play = () => {
+      gsap.fromTo(
+        inners,
+        { yPercent: 110 },
+        { yPercent: 0, duration: 1, stagger: 0.08, ease: "power3.out" }
+      );
+    };
+    if (!desktopCinema && "IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          observer.disconnect();
+          play();
+        },
+        { rootMargin: "0px 0px -8% 0px", threshold: 0.15 }
+      );
+      observer.observe(el);
+      return;
+    }
     gsap.fromTo(
       inners,
       { yPercent: 110 },
@@ -441,7 +511,7 @@ function initMagnetic() {
 
 function initReveals() {
   const nodes = document.querySelectorAll(".statement, .residences, .concierge, .lead, .site-footer");
-  if (reduced || !("IntersectionObserver" in window)) {
+  if (reduced || !desktopCinema || !("IntersectionObserver" in window)) {
     nodes.forEach((node) => node.classList.add("is-revealed"));
     return;
   }
@@ -461,7 +531,8 @@ function initReveals() {
 
 function initFlight() {
   const section = document.querySelector(".flight");
-  bindNativeProgress(section, noteScroll);
+  if (desktopCinema) bindNativeProgress(section, noteScroll);
+  else bindTouchProgress(section, noteScroll);
   paintFlight(0);
   initReveals();
 }
@@ -606,7 +677,7 @@ function bindUI() {
       prepareSplits();
       animateSplits({ immediate: true });
       if (!document.querySelector("[data-modal]").hidden) openModal(state.floor);
-      ScrollTrigger.refresh();
+      if (desktopCinema) ScrollTrigger.refresh();
     });
   });
 
@@ -652,6 +723,31 @@ function bindUI() {
   });
 }
 
+async function decodeScrollImages() {
+  const images = [...document.querySelectorAll("img")].filter((img) => {
+    if (!img.getAttribute("src") && !img.currentSrc) return false;
+    if (img.closest("[data-modal], [hidden]")) return false;
+    return true;
+  });
+  for (const img of images) {
+    try {
+      if (!img.decode) continue;
+      await Promise.race([
+        img.decode(),
+        new Promise((resolve) => window.setTimeout(resolve, 700)),
+      ]);
+    } catch {}
+  }
+  const deferred = [...document.querySelectorAll(".statement, .residences, .concierge, .lead, .site-footer")];
+  deferred.forEach((node) => {
+    node.style.contentVisibility = "visible";
+  });
+  document.body.offsetHeight;
+  deferred.forEach((node) => {
+    node.style.contentVisibility = "";
+  });
+}
+
 async function boot() {
   bootTracking(() => state.lang);
   document.documentElement.classList.toggle("cinema-desktop", desktopCinema && !reduced);
@@ -674,7 +770,12 @@ async function boot() {
     document.querySelector("[data-cad-frame]")
   );
   renderFloor(11, { fromScroll: true });
-  ScrollTrigger.refresh();
+  if (desktopCinema) ScrollTrigger.refresh();
+  if (!desktopCinema) {
+    await decodeScrollImages();
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    window.dispatchEvent(new Event("cimera:scroll-ready"));
+  }
 }
 
 boot();
