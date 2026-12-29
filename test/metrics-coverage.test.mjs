@@ -7,7 +7,7 @@ const root = new URL("..", import.meta.url);
 
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
-    if (name.startsWith(".") || name === "logistica-src" || name === "node_modules") continue;
+    if (name.startsWith(".") || name === "logistica-src" || name === "inmobiliaria-src" || name === "node_modules") continue;
     const path = join(dir, name);
     const st = statSync(path);
     if (st.isDirectory()) walk(path, out);
