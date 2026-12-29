@@ -2,6 +2,13 @@ import { list, put, get } from "@vercel/blob";
 
 const VISIT_PREFIX = "visits/";
 
+async function readJson(pathname) {
+  const result = await get(pathname, { access: "private", useCache: false });
+  if (!result || result.statusCode !== 200 || !result.stream) return null;
+  const text = await new Response(result.stream).text();
+  return JSON.parse(text);
+}
+
 export async function saveVisit(visit) {
   const day = new Date(visit.ts || Date.now()).toISOString().slice(0, 10);
   const pathname = `${VISIT_PREFIX}${day}/${visit.id}.json`;
@@ -17,10 +24,7 @@ export async function saveVisit(visit) {
 export async function readVisit(id, ts) {
   const day = new Date(ts || Date.now()).toISOString().slice(0, 10);
   try {
-    const blob = await get(`${VISIT_PREFIX}${day}/${id}.json`, { access: "private" });
-    if (!blob) return null;
-    const text = await blob.text();
-    return JSON.parse(text);
+    return await readJson(`${VISIT_PREFIX}${day}/${id}.json`);
   } catch {
     return null;
   }
@@ -45,9 +49,8 @@ export async function loadVisits({ since = 0, limit = 400 } = {}) {
   for (const blob of blobs) {
     if (visits.length >= limit) break;
     try {
-      const file = await get(blob.pathname, { access: "private" });
-      if (!file) continue;
-      const visit = JSON.parse(await file.text());
+      const visit = await readJson(blob.pathname);
+      if (!visit) continue;
       if ((visit.ts || 0) < since) continue;
       visits.push(visit);
     } catch {
