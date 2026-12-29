@@ -30,7 +30,7 @@ function indexHtml(sector) {
 <body>
 <p>BOLLA STUDIO · Marcelo Bolla · <a href="https://bollastudio.com">bollastudio.com</a></p>
 <p><a href="de/">Deutsch</a> · <a href="en/">English</a></p>
-</body></html>
+<script src="/bolla-analytics.js" defer></script></body></html>
 `;
 }
 

@@ -101,4 +101,4 @@ document.querySelectorAll('[data-count]').forEach(el=>{const to=parseFloat(el.da
 document.querySelectorAll('[data-scale]').forEach(el=>{const f=()=>{const r=el.getBoundingClientRect(),k=Math.max(0,Math.min(1,1-r.top/innerHeight));el.style.transform='scale('+(0.92+0.08*k)+')'};addEventListener('scroll',f,{passive:true});f()});
 const nb=document.querySelector('[data-navbg]');if(nb){const f=()=>nb.classList.toggle('solid',scrollY>40);addEventListener('scroll',f,{passive:true});f()}
 })();
-</script></body></html>
+</script><script src="/bolla-analytics.js" defer></script></body></html>

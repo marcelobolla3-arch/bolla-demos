@@ -610,7 +610,7 @@ ${metrics(`/bolla-demo-marketing-pro/${lang}`, `marketing-pro demo ${lang}`)}
 <script type="application/json" id="pack">${JSON.stringify(pack).replace(/</g, "\\u003c")}</script>
 <script src="../assets/app.js"></script>
 ${keepQuery()}
-</body>
+<script src="/bolla-analytics.js" defer></script></body>
 </html>
 `;
 }
@@ -662,6 +662,6 @@ ${metrics("/bolla-demo-marketing-pro", "marketing-pro demo")}
   </div>
 </main>
 ${keepQuery()}
-</body>
+<script src="/bolla-analytics.js" defer></script></body>
 </html>
 `);

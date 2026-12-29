@@ -1,6 +1,8 @@
 # Contador de demos
 
-Las visitas y el uso se envían al GoatCounter que ya está en las páginas: `https://bollastudio.goatcounter.com/count`. El panel es `https://bollastudio.goatcounter.com`. La API está documentada en `https://www.goatcounter.com/help/api` y el esquema en `https://www.goatcounter.com/api.json`. No hay otra cuenta, otro alojamiento ni una clave en este repositorio.
+Las visitas y el uso se envían al GoatCounter que ya está en las páginas: `https://bollastudio.goatcounter.com/count`. El panel es `https://bollastudio.goatcounter.com`. La API está documentada en `https://www.goatcounter.com/help/api` y el esquema en `https://www.goatcounter.com/api.json`. GoatCounter se queda como respaldo.
+
+Además, cada página publicada carga `/bolla-analytics.js`. Ese script envía la visita a `https://bolla-demo-analytics.vercel.app/api/collect`. El panel privado está en `https://bolla-demo-analytics.vercel.app`. La contraseña vive en la variable `DASHBOARD_PASSWORD` del proyecto Vercel `bolla-demo-analytics`. El resumen para el asistente es `GET /api/summary?since=` con el token `SUMMARY_TOKEN`. No se guarda la IP completa: solo un hash corto. `?p=` y `?ref=` siguen igual. `?owner=1` o `?internal=1` marcan la visita como interna y el panel puede ocultarla.
 
 ## Visita y uso
 

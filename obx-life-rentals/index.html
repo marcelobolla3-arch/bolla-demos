@@ -99,4 +99,4 @@ function fill(k){slots.innerHTML='';sSel=null;(D.slots||['10:00','11:30','13:00'
 document.getElementById('cta').onclick=function(){var ok=document.getElementById('ok');if(!dSel||!sSel){ok.style.display='block';ok.textContent='Pick a day and a time first.';return}
  ok.style.display='block';ok.textContent='✅ Demo confirmation: '+sel.value+' · '+dSel+' · '+sSel+'. In the real version this is saved in your calendar and a WhatsApp confirmation + reminder is sent automatically.';window.bsTrack&&bsTrack('/booking/confirm','Demo booking')};
 </script>
-</body></html>
+<script src="/bolla-analytics.js" defer></script></body></html>

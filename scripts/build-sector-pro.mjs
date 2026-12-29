@@ -352,7 +352,7 @@ ${metrics(`/bolla-demo-charter-pro/${lang}`, `charter-pro demo ${lang}`)}
 <script type="application/json" id="pack">${JSON.stringify(pack)}</script>
 <script src="../assets/app.js"></script>
 ${keepQuery()}
-</body></html>`;
+<script src="/bolla-analytics.js" defer></script></body></html>`;
 }
 
 function selectorPage({ slug, title, kicker, h1, lead, cards, base, metricTitle }) {
@@ -390,7 +390,7 @@ ${metrics(base, metricTitle)}
   </div>
 </main>
 ${keepQuery()}
-</body></html>`;
+<script src="/bolla-analytics.js" defer></script></body></html>`;
 }
 
 write("charter-pro/index.html", selectorPage({
@@ -682,7 +682,7 @@ ${metrics(`/bolla-demo-auto-pro/${lang}`, `auto-pro demo ${lang}`)}
 <script type="application/json" id="pack">${JSON.stringify(pack)}</script>
 <script src="../assets/app.js"></script>
 ${keepQuery()}
-</body></html>`;
+<script src="/bolla-analytics.js" defer></script></body></html>`;
 }
 
 write("auto-pro/index.html", selectorPage({
@@ -911,7 +911,7 @@ ${metrics(`/bolla-demo-dental-pro/${lang}`, `dental-pro demo ${lang}`)}
 <script type="application/json" id="pack">${JSON.stringify(pack)}</script>
 <script src="../assets/app.js"></script>
 ${keepQuery()}
-</body></html>`;
+<script src="/bolla-analytics.js" defer></script></body></html>`;
 }
 
 write("dental-pro/index.html", selectorPage({

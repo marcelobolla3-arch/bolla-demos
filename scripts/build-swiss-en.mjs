@@ -57,8 +57,8 @@ for (const page of swissEnPages) {
       html = html.replace(needle, "\n" + nav(page.slug, code) + "</div>\n<header>");
     }
     if (!html.includes('id="bolla-lang-links"')) {
-      if (!html.includes("</body></html>")) throw new Error("body close missing in " + file);
-      html = html.replace("</body></html>", LANG_SCRIPT + "</body></html>");
+      if (!html.includes("</body>")) throw new Error("body close missing in " + file);
+      html = html.replace("</body>", LANG_SCRIPT + "</body>");
     }
     writeFileSync(file, html);
     console.log("linked", page.slug + "/" + code);

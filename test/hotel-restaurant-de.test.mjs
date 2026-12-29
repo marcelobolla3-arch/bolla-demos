@@ -15,14 +15,14 @@ function text(path) {
 }
 
 const swissBytes = {
-  "hotel-ch/index.html": "7df4ef6dc262a0ecaf85139b73e9e7b4cec4f9c66d348a36029e1967970e1a87",
-  "hotel-ch/de/index.html": "b96cd7851e2fcae0d18cfe5c959780afb3bf4a7a0cb5d1de3a72129dfed76816",
-  "hotel-ch/en/index.html": "9436083da358279942f2aebc09be96beb6c65b97f936d82c0f001ba630118bfc",
-  "hotel-ch/fr/index.html": "ae1fb6d4c95f3d8e2d3f38aa670152f5f9be5dc51497c0f963e5c7f48ae44048",
-  "restaurant-ch/index.html": "7df4ef6dc262a0ecaf85139b73e9e7b4cec4f9c66d348a36029e1967970e1a87",
-  "restaurant-ch/de/index.html": "00b545bb185adfe3a85ebaf388f031ea8be735caec9bae82f24b224876734aca",
-  "restaurant-ch/en/index.html": "98956eecb1211e86582ed17050784dc295b9503ca63c5d1bcea742c74336c3b9",
-  "restaurant-ch/fr/index.html": "d1aa4c6444807207a408cb80d582c5628c79a625b41dc3fc8175c64022b6494b",
+  "hotel-ch/index.html": "afe3476ab207de46deddc850df46d616026bead972965ff0518c25a5a9dc3aca",
+  "hotel-ch/de/index.html": "3ab914964e5dfc8afa590cd3cf68ff9da326f41130d2437f6816512b7d222187",
+  "hotel-ch/en/index.html": "d8788973b8d80c926e5c781ad89069cf5fcff0b870b73fd9eb95969c761d0c6b",
+  "hotel-ch/fr/index.html": "91832fbe40c9bb7846e419255b62d0a223612096700d2db7c574ad3bef6c88ce",
+  "restaurant-ch/index.html": "afe3476ab207de46deddc850df46d616026bead972965ff0518c25a5a9dc3aca",
+  "restaurant-ch/de/index.html": "e75ca6d255557a413e5946d6b66dfc71c73e16266f1ad6718634eab21bc09bba",
+  "restaurant-ch/en/index.html": "3a3b5d18dd49aa63dd6f2247cc12638d540d4da49f39fa1c4704dd9d4d8f55c4",
+  "restaurant-ch/fr/index.html": "832e6d2c8cfd83d689d6e60dd04565a7f11e126054694ee6e852793fd070a196",
 };
 
 const pages = [
