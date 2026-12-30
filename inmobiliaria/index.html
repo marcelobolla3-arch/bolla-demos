@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="es">
   <head>
-    <meta charset="UTF-8" />
     <meta name="robots" content="noindex" />
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#080807" />
     <meta
       name="description"
-      content="CIMERA Residences — demo conceptual de BOLLA Studio. Caso de referencia: Quartier Brava 30, Punta del Este."
+      content="CIMERA Residences — demo interactiva de BOLLA Studio para agencias y promotoras."
     />
     <title>CIMERA Residences — Demo by BOLLA Studio</title>
     <link rel="canonical" href="https://demo.bollastudio.com/inmobiliaria/" />
@@ -16,33 +16,34 @@
     <meta property="og:title" content="CIMERA Residences — Demo by BOLLA Studio" />
     <meta
       property="og:description"
-      content="CIMERA Residences — demo conceptual de BOLLA Studio. Caso de referencia: Quartier Brava 30, Punta del Este."
+      content="CIMERA Residences — demo interactiva de BOLLA Studio para agencias y promotoras."
     />
     <meta property="og:url" content="https://demo.bollastudio.com/inmobiliaria/" />
     <meta property="og:image" content="https://demo.bollastudio.com/inmobiliaria/og.jpg" />
-    <meta property="og:image:secure_url" content="https://demo.bollastudio.com/inmobiliaria/og.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="CIMERA Residences, dos torres frente al mar, demo de BOLLA Studio" />
+    <meta property="og:image:alt" content="CIMERA Residences, torre junto al lago, por BOLLA Studio" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="CIMERA Residences — Demo by BOLLA Studio" />
     <meta
       name="twitter:description"
-      content="CIMERA Residences — demo conceptual de BOLLA Studio. Caso de referencia: Quartier Brava 30, Punta del Este."
+      content="CIMERA Residences — demo interactiva de BOLLA Studio para agencias y promotoras."
     />
     <meta name="twitter:image" content="https://demo.bollastudio.com/inmobiliaria/og.jpg" />
     <link rel="icon" href="/inmobiliaria/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/inmobiliaria/og.jpg" />
-    <link rel="preload" as="image" href="/inmobiliaria/scroll-frames/frame_0001.webp" type="image/webp" media="(min-width: 769px)" />
-    <link rel="preload" as="image" href="/inmobiliaria/scroll-frames/frame_0001.webp" type="image/webp" media="(max-width: 768px)" />
+    <link rel="preload" as="image" href="/inmobiliaria/scroll-frames/frame_0001.webp" type="image/webp" />
+    <link rel="preload" as="image" href="/inmobiliaria/scroll-frames-m/frame_0001.webp" type="image/webp" media="(max-width: 768px)" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500&display=swap"
       rel="stylesheet"
     />
-    <!-- GoatCounter (BOLLA STUDIO): page /bolla-demo-inmobiliaria/?p=<tag>; events under /bolla-demo-inmobiliaria/...; ?internal=1 or ?owner=1 -> localStorage skipgc=t, nothing counted or loaded (?internal=0 resets). Campaign tag also accepts ?ref=. -->
+    <script type="module" crossorigin src="/inmobiliaria/assets/index-CcbbpHZs.js"></script>
+    <link rel="stylesheet" crossorigin href="/inmobiliaria/assets/index-LHmICf50.css">
+  <!-- GoatCounter (BOLLA STUDIO): page /bolla-demo-inmobiliaria/?p=<tag>; events under /bolla-demo-inmobiliaria/...; ?internal=1 or ?owner=1 -> localStorage skipgc=t, nothing counted or loaded (?internal=0 resets). Campaign tag also accepts ?ref=. -->
     <script>
     (function(){
      var BASE='/bolla-demo-inmobiliaria';
@@ -72,8 +73,6 @@
      else window.addEventListener("load",function(){ setTimeout(startCount,400); },{once:true});
     })();
     </script>
-    <script type="module" crossorigin src="/inmobiliaria/assets/index-wOxqFoII.js"></script>
-    <link rel="stylesheet" crossorigin href="/inmobiliaria/assets/index-CAWhejBv.css">
   </head>
   <body class="on-cinema">
     <div class="grain" aria-hidden="true"></div>
@@ -106,38 +105,29 @@
             width="960"
             height="540"
             fetchpriority="high"
-            decoding="async"
           />
           <canvas data-cinema-canvas aria-hidden="true"></canvas>
           <img class="cinema-frame" data-cinema-frame alt="" width="960" height="540" decoding="async" hidden />
-          <div class="cinema-stills" data-cinema-stills hidden></div>
-          <div class="cinema-loader" id="cinema-loader" aria-live="polite">
-            <div class="cinema-loader-card">
-              <span class="cinema-loader-mark" aria-hidden="true"></span>
-              <p>BOLLA STUDIO</p>
-              <span class="cinema-loader-track"><span id="cinema-loader-fill"></span></span>
-            </div>
-          </div>
           <div class="cinema-vignette" aria-hidden="true"></div>
           <div class="cinema-toolbar">
             <div class="cinema-stages" data-cinema-stages role="group" aria-label="Recorrido">
-              <button type="button" data-stage="tower" aria-pressed="true">01 TORRES</button>
-              <button type="button" data-stage="cutaway" aria-pressed="false">02 FACHADA</button>
-              <button type="button" data-stage="living" aria-pressed="false">03 LIVING</button>
-              <button type="button" data-stage="gallery" aria-pressed="false">04 SPA</button>
-              <button type="button" data-stage="spa" aria-pressed="false">05 LOUNGE</button>
+              <button type="button" data-stage="tower" aria-pressed="true">01 · TORRE</button>
+              <button type="button" data-stage="cutaway" aria-pressed="false">02 · CORTE 3D</button>
+              <button type="button" data-stage="living" aria-pressed="false">03 · LIVING</button>
+              <button type="button" data-stage="gallery" aria-pressed="false">04 · GALERÍA</button>
+              <button type="button" data-stage="spa" aria-pressed="false">05 · SPA</button>
             </div>
             <button class="cinema-tour" type="button" data-cinema-tour aria-pressed="false">▶ Recorrido</button>
           </div>
           <div class="cinema-caption" data-cinema-caption>
             <p class="eyebrow" data-cinema-kicker>La llegada</p>
-            <h1 class="display" data-cinema-title>Dos torres de 24 pisos entre pinos.</h1>
-            <p data-cinema-line>Caso de referencia: Quartier Brava 30, Parada 30 de Playa Brava.</p>
+            <h1 class="display" data-cinema-title>CIMERA — 12 plantas. Una sola luz.</h1>
+            <p data-cinema-line>Aproximación a la torre sobre el lago.</p>
           </div>
           <aside class="cinema-radar" data-cinema-radar>
-            <p class="cinema-radar-kicker" data-i18n="radarTitle">Plano en vivo · 3B</p>
+            <p class="cinema-radar-kicker" data-i18n="radarTitle">Plano en vivo · 11B</p>
             <div class="cinema-radar-plan">
-              <img src="/inmobiliaria/arch-kit/floorplan_3b.svg" alt="" width="1200" height="900" />
+              <img src="/inmobiliaria/arch-kit/floorplan_master.svg" alt="" width="1200" height="900" />
               <span class="radar-cone" data-radar-cone aria-hidden="true"></span>
               <span class="radar-beacon" data-radar-beacon aria-hidden="true"></span>
             </div>
@@ -156,11 +146,7 @@
             <div class="tower-explorer">
               <div class="tower-frame">
                 <div class="tower-photo" data-tower-photo>
-                  <picture>
-                    <source type="image/avif" srcset="/inmobiliaria/arch-kit/responsive/tower_elevation_9x16-720.avif" />
-                    <source type="image/webp" srcset="/inmobiliaria/arch-kit/responsive/tower_elevation_9x16-720.webp" />
-                    <img src="/inmobiliaria/arch-kit/tower_elevation_9x16.jpg" alt="" data-elevation-img width="720" height="1280" decoding="async" />
-                  </picture>
+                  <img src="/inmobiliaria/arch-kit/tower_elevation_9x16.jpg" alt="" data-elevation-img width="720" height="1280" decoding="async" />
                   <div class="floor-hits" data-floor-hits></div>
                   <div class="floor-band" data-floor-band aria-hidden="true"></div>
                   <p class="floor-callout" data-floor-callout></p>
@@ -172,17 +158,11 @@
           <div class="shot shot-plan" data-shot="plan">
             <div class="plan-stage">
               <figure class="plan-view" data-plan-3d>
-                  <picture>
-                    <source media="(max-width: 768px), (pointer: coarse)" type="image/avif" srcset="/inmobiliaria/arch-kit/responsive/kf_02_cutaway-800.avif" />
-                    <source media="(max-width: 768px), (pointer: coarse)" type="image/webp" srcset="/inmobiliaria/arch-kit/responsive/kf_02_cutaway-800.webp" />
-                    <source type="image/avif" srcset="/inmobiliaria/arch-kit/responsive/kf_02_cutaway-800.avif 800w, /inmobiliaria/arch-kit/responsive/kf_02_cutaway-1600.avif 1600w" sizes="720px" />
-                    <source type="image/webp" srcset="/inmobiliaria/arch-kit/responsive/kf_02_cutaway-800.webp 800w, /inmobiliaria/arch-kit/responsive/kf_02_cutaway-1600.webp 1600w" sizes="720px" />
-                    <img data-plan-3d-img src="/inmobiliaria/arch-kit/kf_02_cutaway.jpg" alt="" decoding="async" />
-                  </picture>
+                  <img data-plan-3d-img src="/inmobiliaria/arch-kit/kf_02_cutaway.jpg" alt="" decoding="async" loading="lazy" />
               </figure>
               <figure class="plan-view cad-view" data-plan-cad>
                 <div class="cad-frame">
-                  <img data-plan-cad-img src="/inmobiliaria/arch-kit/floorplan_3b.svg" alt="" />
+                  <img data-plan-cad-img src="/inmobiliaria/arch-kit/floorplan_master.svg" alt="" />
                   <div class="cad-pins" data-plan-pins></div>
                 </div>
               </figure>
@@ -190,13 +170,7 @@
           </div>
 
           <div class="shot shot-inside" data-shot="inside">
-            <picture>
-              <source media="(max-width: 768px), (pointer: coarse)" type="image/avif" srcset="/inmobiliaria/arch-kit/responsive/kf_03_living_fireplace-800.avif" />
-              <source media="(max-width: 768px), (pointer: coarse)" type="image/webp" srcset="/inmobiliaria/arch-kit/responsive/kf_03_living_fireplace-800.webp" />
-              <source type="image/avif" srcset="/inmobiliaria/arch-kit/responsive/kf_03_living_fireplace-800.avif 800w, /inmobiliaria/arch-kit/responsive/kf_03_living_fireplace-1600.avif 1600w" sizes="720px" />
-              <source type="image/webp" srcset="/inmobiliaria/arch-kit/responsive/kf_03_living_fireplace-800.webp 800w, /inmobiliaria/arch-kit/responsive/kf_03_living_fireplace-1600.webp 1600w" sizes="720px" />
-              <img data-inside-img src="/inmobiliaria/arch-kit/kf_03_living_fireplace.jpg" alt="" decoding="async" />
-            </picture>
+            <img data-inside-img src="/inmobiliaria/arch-kit/kf_03_living_fireplace.jpg" alt="" decoding="async" loading="lazy" />
           </div>
 
           <div class="flight-copy facade-copy">
@@ -222,26 +196,21 @@
 
           <aside class="floor-readout apartment-preview" aria-live="polite">
             <figure class="preview-photo">
-              <picture>
-                <source media="(max-width: 768px), (pointer: coarse)" type="image/avif" srcset="/inmobiliaria/arch-kit/responsive/kf_03_living_fireplace-800.avif" />
-                <source media="(max-width: 768px), (pointer: coarse)" type="image/webp" srcset="/inmobiliaria/arch-kit/responsive/kf_03_living_fireplace-800.webp" />
-                <source type="image/avif" srcset="/inmobiliaria/arch-kit/responsive/kf_03_living_fireplace-800.avif 800w, /inmobiliaria/arch-kit/responsive/kf_03_living_fireplace-1600.avif 1600w" sizes="280px" />
-                <source type="image/webp" srcset="/inmobiliaria/arch-kit/responsive/kf_03_living_fireplace-800.webp 800w, /inmobiliaria/arch-kit/responsive/kf_03_living_fireplace-1600.webp 1600w" sizes="280px" />
-                <img data-preview-photo src="/inmobiliaria/arch-kit/kf_03_living_fireplace.jpg" alt="" decoding="async" />
-              </picture>
+              <img data-preview-photo src="/inmobiliaria/arch-kit/kf_03_living_fireplace.jpg" alt="" decoding="async" loading="lazy" />
             </figure>
             <button class="preview-cad" type="button" data-preview-cad>
-              <img data-preview-cad-img src="/inmobiliaria/arch-kit/floorplan_3b.svg" alt="" />
+              <img data-preview-cad-img src="/inmobiliaria/arch-kit/floorplan_master.svg" alt="" />
             </button>
             <div class="preview-copy">
               <p class="readout-kicker"><span data-i18n="floor">Planta</span> <span data-floor-n>11</span></p>
-              <h3 data-floor-name>Tipología 3B</h3>
-              <p class="preview-typology"><span data-i18n="typology">Tipología</span> <strong data-floor-typology>Tipología 3B</strong></p>
+              <h3 data-floor-name>Planta Tipo</h3>
+              <p class="preview-typology"><span data-i18n="typology">Tipología</span> <strong data-floor-typology>Panorama Suite</strong></p>
               <dl>
                 <div><dt data-i18n="floor">Planta</dt><dd data-floor-n-spec>11</dd></div>
-                <div><dt data-i18n="area">Superficie</dt><dd data-floor-m2>157 m²</dd></div>
-                <div><dt data-i18n="terraceArea">Terraza</dt><dd data-floor-terrace>Terraza propia</dd></div>
-                <div><dt data-i18n="orientation">Orientación</dt><dd data-floor-ori>Sureste</dd></div>
+                <div><dt data-i18n="area">Superficie</dt><dd data-floor-m2>222 m²</dd></div>
+                <div><dt data-i18n="terraceArea">Loggia</dt><dd data-floor-terrace>44 m²</dd></div>
+                <div><dt data-i18n="orientation">Orientación</dt><dd data-floor-ori>Suroeste</dd></div>
+                <div><dt data-i18n="price">Precio</dt><dd data-floor-price></dd></div>
               </dl>
               <button class="btn magnetic preview-cta" type="button" data-open-floor data-i18n="viewCadInterior">Ver plano CAD e interior</button>
             </div>
@@ -252,8 +221,7 @@
       </section>
 
       <section class="statement">
-        <h2 class="display statement-title" data-split data-i18n="statement">La Brava decide cada planta.</h2>
-        <p class="lede" data-i18n="projectFacts">Dos torres de 24 pisos, 150 unidades, terreno de 14.950 m². Arquitectura Camps – Tiscornia. Obra Ceaosa. Frente al Parador Amex.</p>
+        <h2 class="display statement-title" data-split data-i18n="statement">La luz decide cada planta.</h2>
       </section>
 
       <section class="residences" id="residencias">
@@ -328,7 +296,7 @@
 
     <footer class="site-footer">
       <p class="display footer-brand">CIMERA</p>
-      <p data-i18n="footerLine">Demo conceptual de BOLLA Studio. Caso de referencia: Quartier Brava 30, Argencons, Punta del Este. No es el sitio oficial de Argencons.</p>
+      <p data-i18n="footerLine"></p>
       <p class="footer-links">
         <a href="https://bollastudio.com" target="_blank" rel="noreferrer" data-outbound="bollastudio">bollastudio.com</a>
         <a href="https://linkedin.com/in/marcelo-bolla-ai" target="_blank" rel="noreferrer" data-outbound="linkedin">LinkedIn</a>
@@ -351,7 +319,7 @@
             </div>
             <div class="cad-viewport" data-cad-viewport>
               <div class="cad-frame" data-cad-frame>
-                <img data-modal-cad src="/inmobiliaria/arch-kit/floorplan_3b.svg" alt="" />
+                <img data-modal-cad src="/inmobiliaria/arch-kit/floorplan_master.svg" alt="" />
                 <div class="cad-pins" data-modal-pins></div>
               </div>
             </div>
@@ -369,8 +337,9 @@
           <dl>
             <div><dt data-i18n="area">Superficie</dt><dd data-modal-m2></dd></div>
             <div><dt data-i18n="terraceArea">Terraza</dt><dd data-modal-terrace></dd></div>
-            <div><dt data-i18n="rooms">Distribución</dt><dd data-modal-rooms></dd></div>
+            <div><dt data-i18n="rooms">Dormitorios</dt><dd data-modal-rooms></dd></div>
             <div><dt data-i18n="orientation">Orientación</dt><dd data-modal-ori></dd></div>
+            <div><dt data-i18n="price">Precio</dt><dd data-modal-price></dd></div>
           </dl>
           <button class="btn magnetic" type="button" data-inquire data-i18n="inquire">Consultar esta planta</button>
         </div>
