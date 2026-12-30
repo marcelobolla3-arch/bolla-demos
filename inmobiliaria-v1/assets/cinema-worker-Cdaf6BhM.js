@@ -1,0 +1,1 @@
+self.onmessage=async e=>{let{id:t,src:n}=e.data||{};try{let e=await fetch(n);if(!e.ok){self.postMessage({id:t,error:!0});return}let r=await e.blob(),i=await createImageBitmap(r);self.postMessage({id:t,bitmap:i},[i])}catch{self.postMessage({id:t,error:!0})}};
