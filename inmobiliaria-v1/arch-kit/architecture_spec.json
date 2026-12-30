@@ -1,0 +1,279 @@
+{
+  "project": "CIMERA RESIDENCES — BOLLA Studio Architectural Coherent Kit",
+  "real_reference_building": {
+    "name": "Max Towers (Turm 3 — 4-Spänner structural system)",
+    "architect": "Max Dudler",
+    "location": "Aesch / Basel, Switzerland",
+    "year": 2024,
+    "height_m": 40,
+    "storeys": 13,
+    "structural_system": "Tectonic cast-stone / honed travertine perimeter colonnade of round columns on a 3.50m structural grid with continuous 2.0m wrap-around cantilevered loggias and recessed dark-bronze anodized floor-to-ceiling glazing",
+    "sources": [
+      "https://www.archdaily.com/1030845/max-towers-max-dudler",
+      "https://hicarquitectura.com/2025/06/max-dudler-max-towers-aesch/"
+    ]
+  },
+  "material_palette": {
+    "exterior_stone": "Honed Roman travertine / warm light cast stone (#D8CFC2)",
+    "glazing_mullions": "Dark bronze anodized aluminum floor-to-ceiling frames (#2B241D)",
+    "interior_walls": "Monolithic honed Roman travertine slabs & warm lime plaster (#EAE3D7)",
+    "flooring": "Smoked European oak wide-plank herringbone & honed travertine in wet zones (#5C4938)",
+    "fireplace": "Sculptural monolithic dark-bronze & honed Nero Marquina / travertine linear hearth with real warm flame",
+    "lighting": "2700K architectural recessed bronze wall-washers against deep blue-hour alpine twilight"
+  },
+  "master_residence": {
+    "unit_id": "11B",
+    "name": "Residence 11B — Panoramic Corner Suite",
+    "floor": 11,
+    "interior_area_m2": 178,
+    "loggia_area_m2": 44,
+    "total_area_m2": 222,
+    "svg_viewBox": {
+      "width": 1200,
+      "height": 900,
+      "scale_px_per_m": 32,
+      "origin_x": 140,
+      "origin_y": 110
+    },
+    "rooms": [
+      {
+        "id": "loggia_sw",
+        "name": "Wrap-Around Panoramic Loggia",
+        "area_m2": 44,
+        "bounds_m": {
+          "x": 0,
+          "y": 0,
+          "w": 2,
+          "h": 21
+        },
+        "notes": "Continuous 2.0m cantilevered stone loggia along West, South & North corners with round travertine columns every 3.5m"
+      },
+      {
+        "id": "foyer",
+        "name": "Private Foyer & Powder Room",
+        "area_m2": 18,
+        "bounds_m": {
+          "x": 12.5,
+          "y": 11.5,
+          "w": 3.5,
+          "h": 5
+        },
+        "notes": "Direct access from dual core elevators"
+      },
+      {
+        "id": "living_dining",
+        "name": "Grand Corner Living & Dining",
+        "area_m2": 64,
+        "bounds_m": {
+          "x": 2,
+          "y": 12.5,
+          "w": 10.5,
+          "h": 6.5
+        },
+        "notes": "Floor-to-ceiling bronze glazing on South & West; sculptural lit fireplace on North interior wall (x=4.5..7.5m, y=12.5m) directly facing the South panoramic glass"
+      },
+      {
+        "id": "kitchen",
+        "name": "Sculptural Travertine Kitchen",
+        "area_m2": 18,
+        "bounds_m": {
+          "x": 9.5,
+          "y": 12.5,
+          "w": 3,
+          "h": 6.5
+        },
+        "notes": "Monolithic travertine island parallel to East core wall"
+      },
+      {
+        "id": "gallery_corridor",
+        "name": "Travertine Gallery Corridor",
+        "area_m2": 16,
+        "bounds_m": {
+          "x": 2,
+          "y": 6,
+          "w": 2.5,
+          "h": 6.5
+        },
+        "notes": "Panoramic West glass wall along loggia; honed travertine & smoked-oak flush doors on East wall"
+      },
+      {
+        "id": "dressing_study",
+        "name": "Master Dressing & Private Study",
+        "area_m2": 32,
+        "bounds_m": {
+          "x": 4.5,
+          "y": 6,
+          "w": 8,
+          "h": 6.5
+        },
+        "notes": "Walk-in smoked-oak wardrobe + private study tucked between living & master wing"
+      },
+      {
+        "id": "master_bedroom",
+        "name": "Master Suite Bedroom",
+        "area_m2": 26,
+        "bounds_m": {
+          "x": 7.5,
+          "y": 2,
+          "w": 5,
+          "h": 4
+        },
+        "notes": "North panoramic loggia views"
+      },
+      {
+        "id": "spa_bathroom",
+        "name": "Panoramic Corner Spa Bathroom",
+        "area_m2": 22,
+        "bounds_m": {
+          "x": 2,
+          "y": 2,
+          "w": 5.5,
+          "h": 4
+        },
+        "notes": "Freestanding monolithic carved travertine soaking tub positioned right beside the NW corner floor-to-ceiling bronze glazing (x=3.4m, y=3.2m)"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "id": "planta_tipo",
+      "file": "floorplan_master.svg",
+      "label": "Planta Tipo — Residence 11B",
+      "floor": "Pisos 4–11",
+      "interior_m2": 178,
+      "loggia_m2": 44,
+      "total_m2": 222
+    },
+    {
+      "id": "duplex",
+      "file": "floorplan_duplex.svg",
+      "label": "Sky Duplex — Residence 12A",
+      "floor": "Piso 12",
+      "interior_m2": 245,
+      "loggia_m2": 62,
+      "total_m2": 307
+    },
+    {
+      "id": "penthouse",
+      "file": "floorplan_penthouse.svg",
+      "label": "Crown Penthouse — Residence 13PH",
+      "floor": "Piso 13",
+      "interior_m2": 360,
+      "loggia_m2": 118,
+      "total_m2": 478
+    }
+  ],
+  "scroll_breakpoints": [
+    {
+      "id": "tower_approach",
+      "label": "Torre & Fachada",
+      "scroll_start": 0,
+      "scroll_end": 0.18,
+      "clip": 1,
+      "frame_start": 1,
+      "frame_end": 43
+    },
+    {
+      "id": "cutaway_reveal",
+      "label": "Corte 3D — Planta 11B",
+      "scroll_start": 0.18,
+      "scroll_end": 0.33,
+      "clip": 1,
+      "frame_start": 44,
+      "frame_end": 80
+    },
+    {
+      "id": "living_fireplace",
+      "label": "Living & Chimenea",
+      "scroll_start": 0.33,
+      "scroll_end": 0.67,
+      "clip": 2,
+      "frame_start": 81,
+      "frame_end": 160
+    },
+    {
+      "id": "gallery_corridor",
+      "label": "Galería de Travertino",
+      "scroll_start": 0.67,
+      "scroll_end": 0.84,
+      "clip": 3,
+      "frame_start": 161,
+      "frame_end": 202
+    },
+    {
+      "id": "spa_bathroom",
+      "label": "Spa Panorámico",
+      "scroll_start": 0.84,
+      "scroll_end": 1,
+      "clip": 3,
+      "frame_start": 203,
+      "frame_end": 240
+    }
+  ],
+  "camera_path_normalized": [
+    {
+      "scroll": 0,
+      "zone": "tower_approach",
+      "x": 0.0847,
+      "y": 0.9116,
+      "look_deg": -45,
+      "label": "Aproximación aérea SW"
+    },
+    {
+      "scroll": 0.25,
+      "zone": "cutaway_reveal",
+      "x": 0.13,
+      "y": 0.8511,
+      "look_deg": -42,
+      "label": "Corte isométrico 11B"
+    },
+    {
+      "scroll": 0.42,
+      "zone": "living_fireplace",
+      "x": 0.202,
+      "y": 0.748,
+      "look_deg": -58,
+      "label": "Ingreso al Living SW"
+    },
+    {
+      "scroll": 0.62,
+      "zone": "living_fireplace",
+      "x": 0.2553,
+      "y": 0.6769,
+      "look_deg": -85,
+      "label": "Living & Chimenea encendida"
+    },
+    {
+      "scroll": 0.72,
+      "zone": "gallery_corridor",
+      "x": 0.2033,
+      "y": 0.5418,
+      "look_deg": -90,
+      "label": "Inicio Galería Travertino"
+    },
+    {
+      "scroll": 0.84,
+      "zone": "gallery_corridor",
+      "x": 0.2033,
+      "y": 0.3782,
+      "look_deg": -95,
+      "label": "Recorrido Galería Oeste"
+    },
+    {
+      "scroll": 0.92,
+      "zone": "spa_bathroom",
+      "x": 0.2287,
+      "y": 0.2929,
+      "look_deg": -135,
+      "label": "Acceso Spa Panorámico"
+    },
+    {
+      "scroll": 1,
+      "zone": "spa_bathroom",
+      "x": 0.2393,
+      "y": 0.2716,
+      "look_deg": -145,
+      "label": "Bañera monolítica vista lago"
+    }
+  ]
+}
