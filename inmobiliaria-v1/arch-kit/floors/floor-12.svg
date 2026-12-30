@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <pattern id="gridMinor" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#E5DFD5" stroke-width="0.6"/>
+    </pattern>
+    <pattern id="hatchCore" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#9C958B" stroke-width="1"/>
+    </pattern>
+    <pattern id="woodFloor" width="12" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 0 0 L 12 0 M 0 12 L 12 12 M 6 0 L 6 12 M 0 12 L 0 24" fill="none" stroke="#E6DEC8" stroke-width="0.6"/>
+    </pattern>
+    <pattern id="stoneTile" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#DFD7CA" stroke-width="0.7"/>
+    </pattern>
+    <marker id="arrowBronze" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A67C52"/>
+    </marker>
+  </defs>
+
+  <!-- Architectural Paper Background -->
+  <rect width="1200" height="900" fill="#F8F6F1"/>
+  <rect x="30" y="30" width="1140" height="840" fill="none" stroke="#2C2825" stroke-width="1.4"/>
+  <rect x="36" y="36" width="1128" height="828" fill="none" stroke="#B8AFA3" stroke-width="0.6"/>
+
+  <!-- Subtle 1m Structural Grid inside Drawing Area -->
+  <rect x="140" y="110" width="704" height="672" fill="url(#gridMinor)"/>
+
+  <!-- Continuous 2.0m Wrap-Around Loggia Slab (Turm 3 signature) -->
+  <rect x="140" y="110" width="704" height="672" fill="#EFECE4" stroke="#2C2825" stroke-width="1.5"/>
+  <!-- Outer railing dashed line -->
+  <rect x="146.4" y="116.4" width="691.2" height="659.2" fill="none" stroke="#8C8378" stroke-width="0.8" stroke-dasharray="6,4"/>
+
+  <!-- Interior Residence 11B Floor Fills -->
+  <!-- Living + Dining + Kitchen (Smoked Oak) -->
+  <rect x="204" y="510" width="336" height="208" fill="#FBF9F4"/>
+  <rect x="204" y="510" width="336" height="208" fill="url(#woodFloor)" opacity="0.65"/>
+  <!-- Gallery Corridor (Honed Travertine) -->
+  <rect x="204" y="302" width="80" height="208" fill="#F4EFE6"/>
+  <rect x="204" y="302" width="80" height="208" fill="url(#stoneTile)"/>
+  <!-- Dressing & Study -->
+  <rect x="284" y="302" width="256" height="208" fill="#FBF9F4"/>
+  <!-- Master Bedroom -->
+  <rect x="380" y="174" width="160" height="128" fill="#FBF9F4"/>
+  <rect x="380" y="174" width="160" height="128" fill="url(#woodFloor)" opacity="0.5"/>
+  <!-- Panoramic Corner Spa Bathroom (Honed Travertine) -->
+  <rect x="204" y="174" width="176" height="128" fill="#F2ECE2"/>
+  <rect x="204" y="174" width="176" height="128" fill="url(#stoneTile)"/>
+  <!-- Foyer & Powder Room -->
+  <rect x="540" y="510" width="112" height="144" fill="#F4EFE6"/>
+  <!-- Full-Floor Penthouse East Wing: Private Gallery, Wine Salon & Guest Suite -->
+  <rect x="540" y="174" width="240" height="336" fill="#FBF9F4"/>
+  <rect x="652" y="510" width="128" height="208" fill="#FBF9F4"/>
+    <text x="716" y="562" text-anchor="middle" font-family="Inter,Helvetica,sans-serif" font-size="10" font-weight="700" fill="#1C1917">PRIVATE GALLERY</text>
+    <text x="716" y="596.4" text-anchor="middle" font-family="Inter,Helvetica,sans-serif" font-size="10" font-weight="700" fill="#1C1917">WINE SALON</text>
+    <text x="716" y="610.8" text-anchor="middle" font-family="Inter,Helvetica,sans-serif" font-size="9" fill="#6E665E">48 m²</text>
+    <text x="658.4" y="212.4" text-anchor="middle" font-family="Inter,Helvetica,sans-serif" font-size="10" font-weight="700" fill="#1C1917">GUEST SUITE · 38 m²</text>
+
+  <!-- CENTRAL STRUCTURAL CORE (Max Dudler Turm 3 Dual Elevators + Scissor Stairs) -->
+  <rect x="562.4" y="286" width="192" height="217.6" fill="url(#hatchCore)" stroke="#1C1917" stroke-width="5"/>
+  <!-- Elevator Shaft 1 & 2 -->
+  <rect x="572" y="295.6" width="76.8" height="76.8" fill="#F8F6F1" stroke="#1C1917" stroke-width="1.6"/>
+  <line x1="572" y1="295.6" x2="648.8" y2="372.4" stroke="#5A544E" stroke-width="0.9"/>
+  <line x1="648.8" y1="295.6" x2="572" y2="372.4" stroke="#5A544E" stroke-width="0.9"/>
+  <rect x="572" y="385.2" width="76.8" height="76.8" fill="#F8F6F1" stroke="#1C1917" stroke-width="1.6"/>
+  <line x1="572" y1="385.2" x2="648.8" y2="462" stroke="#5A544E" stroke-width="0.9"/>
+  <line x1="648.8" y1="385.2" x2="572" y2="462" stroke="#5A544E" stroke-width="0.9"/>
+  <!-- Scissor Staircase -->
+  <rect x="661.6" y="295.6" width="83.2" height="198.4" fill="#F8F6F1" stroke="#1C1917" stroke-width="1.6"/>
+  <line x1="661.6" y1="308.4" x2="744.8" y2="308.4" stroke="#4A453F" stroke-width="0.9"/>
+<line x1="661.6" y1="322.8" x2="744.8" y2="322.8" stroke="#4A453F" stroke-width="0.9"/>
+<line x1="661.6" y1="337.2" x2="744.8" y2="337.2" stroke="#4A453F" stroke-width="0.9"/>
+<line x1="661.6" y1="351.6" x2="744.8" y2="351.6" stroke="#4A453F" stroke-width="0.9"/>
+<line x1="661.6" y1="366" x2="744.8" y2="366" stroke="#4A453F" stroke-width="0.9"/>
+<line x1="661.6" y1="380.4" x2="744.8" y2="380.4" stroke="#4A453F" stroke-width="0.9"/>
+<line x1="661.6" y1="394.8" x2="744.8" y2="394.8" stroke="#4A453F" stroke-width="0.9"/>
+<line x1="661.6" y1="409.2" x2="744.8" y2="409.2" stroke="#4A453F" stroke-width="0.9"/>
+<line x1="661.6" y1="423.6" x2="744.8" y2="423.6" stroke="#4A453F" stroke-width="0.9"/>
+<line x1="661.6" y1="438" x2="744.8" y2="438" stroke="#4A453F" stroke-width="0.9"/>
+<line x1="661.6" y1="452.4" x2="744.8" y2="452.4" stroke="#4A453F" stroke-width="0.9"/>
+<line x1="661.6" y1="466.8" x2="744.8" y2="466.8" stroke="#4A453F" stroke-width="0.9"/>
+  <line x1="703.2" y1="302" x2="703.2" y2="487.6" stroke="#1C1917" stroke-width="1.2"/>
+
+  <!-- STRUCTURAL & PARTITION WALLS (Residence 11B) -->
+  <!-- East Party Wall separating Residence 11B from Core -->
+  <line x1="540" y1="174" x2="540" y2="564.4" stroke="#1C1917" stroke-width="6"/>
+  <line x1="540" y1="609.2" x2="540" y2="718" stroke="#1C1917" stroke-width="6"/>
+  <!-- North Structural Wall of Living Room (HOLDS THE SCULPTURAL LIT FIREPLACE!) -->
+  <line x1="284" y1="510" x2="540" y2="510" stroke="#1C1917" stroke-width="6"/>
+  <!-- Gallery Corridor East Wall (Travertine panels with flush doors) -->
+  <line x1="284" y1="302" x2="284" y2="366" stroke="#1C1917" stroke-width="3.5"/>
+  <line x1="284" y1="401.2" x2="284" y2="510" stroke="#1C1917" stroke-width="3.5"/>
+  <!-- Partition between Spa Bathroom & Master Bedroom -->
+  <line x1="380" y1="174" x2="380" y2="250.8" stroke="#1C1917" stroke-width="3.5"/>
+  <line x1="380" y1="282.8" x2="380" y2="302" stroke="#1C1917" stroke-width="3.5"/>
+  <!-- South Wall of Spa Bathroom & Master Bedroom (with wide portal from Gallery Corridor) -->
+  <line x1="204" y1="302" x2="223.2" y2="302" stroke="#1C1917" stroke-width="3.5"/>
+  <line x1="268" y1="302" x2="412" y2="302" stroke="#1C1917" stroke-width="3.5"/>
+  <line x1="447.2" y1="302" x2="540" y2="302" stroke="#1C1917" stroke-width="3.5"/>
+  <!-- Partition between Dressing & Study -->
+  <line x1="405.6" y1="302" x2="405.6" y2="510" stroke="#1C1917" stroke-width="2.5"/>
+  <!-- Foyer Enclosure -->
+  <line x1="540" y1="510" x2="652" y2="510" stroke="#1C1917" stroke-width="4"/>
+  <line x1="652" y1="510" x2="652" y2="654" stroke="#1C1917" stroke-width="4"/>
+  <line x1="540" y1="654" x2="652" y2="654" stroke="#1C1917" stroke-width="4"/>
+
+  <!-- FLOOR-TO-CEILING DARK-BRONZE GLAZING ENVELOPE (Double-line CAD glazing with mullions) -->
+  <!-- West Panoramic Glazing (x=2.0, y=2.0..19.0) -->
+  <line x1="204" y1="174" x2="204" y2="718" stroke="#3B2F23" stroke-width="4.5"/>
+  <line x1="204" y1="174" x2="204" y2="718" stroke="#EAE3D7" stroke-width="1.5"/>
+  <!-- South Panoramic Glazing (y=19.0, x=2.0..20.0) -->
+  <line x1="204" y1="718" x2="780" y2="718" stroke="#3B2F23" stroke-width="4.5"/>
+  <line x1="204" y1="718" x2="780" y2="718" stroke="#EAE3D7" stroke-width="1.5"/>
+  <!-- North Panoramic Glazing (y=2.0, x=2.0..20.0) -->
+  <line x1="204" y1="174" x2="780" y2="174" stroke="#3B2F23" stroke-width="4.5"/>
+  <line x1="204" y1="174" x2="780" y2="174" stroke="#EAE3D7" stroke-width="1.5"/>
+  <!-- East Perimeter Glazing (x=20.0, y=2.0..19.0) -->
+  <line x1="780" y1="174" x2="780" y2="718" stroke="#5A544E" stroke-width="3"/>
+
+  <!-- Glazing Mullion Ticks every 1.75m -->
+  <line x1="199.2" y1="174" x2="208.8" y2="174" stroke="#2C241C" stroke-width="2"/>
+<line x1="199.2" y1="230" x2="208.8" y2="230" stroke="#2C241C" stroke-width="2"/>
+<line x1="199.2" y1="286" x2="208.8" y2="286" stroke="#2C241C" stroke-width="2"/>
+<line x1="199.2" y1="342" x2="208.8" y2="342" stroke="#2C241C" stroke-width="2"/>
+<line x1="199.2" y1="398" x2="208.8" y2="398" stroke="#2C241C" stroke-width="2"/>
+<line x1="199.2" y1="454" x2="208.8" y2="454" stroke="#2C241C" stroke-width="2"/>
+<line x1="199.2" y1="510" x2="208.8" y2="510" stroke="#2C241C" stroke-width="2"/>
+<line x1="199.2" y1="566" x2="208.8" y2="566" stroke="#2C241C" stroke-width="2"/>
+<line x1="199.2" y1="622" x2="208.8" y2="622" stroke="#2C241C" stroke-width="2"/>
+<line x1="199.2" y1="678" x2="208.8" y2="678" stroke="#2C241C" stroke-width="2"/>
+  <line x1="204" y1="713.2" x2="204" y2="722.8" stroke="#2C241C" stroke-width="2"/>
+<line x1="260" y1="713.2" x2="260" y2="722.8" stroke="#2C241C" stroke-width="2"/>
+<line x1="316" y1="713.2" x2="316" y2="722.8" stroke="#2C241C" stroke-width="2"/>
+<line x1="372" y1="713.2" x2="372" y2="722.8" stroke="#2C241C" stroke-width="2"/>
+<line x1="428" y1="713.2" x2="428" y2="722.8" stroke="#2C241C" stroke-width="2"/>
+<line x1="484" y1="713.2" x2="484" y2="722.8" stroke="#2C241C" stroke-width="2"/>
+<line x1="540" y1="713.2" x2="540" y2="722.8" stroke="#2C241C" stroke-width="2"/>
+<line x1="596" y1="713.2" x2="596" y2="722.8" stroke="#2C241C" stroke-width="2"/>
+<line x1="652" y1="713.2" x2="652" y2="722.8" stroke="#2C241C" stroke-width="2"/>
+<line x1="708" y1="713.2" x2="708" y2="722.8" stroke="#2C241C" stroke-width="2"/>
+<line x1="764" y1="713.2" x2="764" y2="722.8" stroke="#2C241C" stroke-width="2"/>
+  <line x1="204" y1="169.2" x2="204" y2="178.8" stroke="#2C241C" stroke-width="2"/>
+<line x1="260" y1="169.2" x2="260" y2="178.8" stroke="#2C241C" stroke-width="2"/>
+<line x1="316" y1="169.2" x2="316" y2="178.8" stroke="#2C241C" stroke-width="2"/>
+<line x1="372" y1="169.2" x2="372" y2="178.8" stroke="#2C241C" stroke-width="2"/>
+<line x1="428" y1="169.2" x2="428" y2="178.8" stroke="#2C241C" stroke-width="2"/>
+<line x1="484" y1="169.2" x2="484" y2="178.8" stroke="#2C241C" stroke-width="2"/>
+<line x1="540" y1="169.2" x2="540" y2="178.8" stroke="#2C241C" stroke-width="2"/>
+<line x1="596" y1="169.2" x2="596" y2="178.8" stroke="#2C241C" stroke-width="2"/>
+<line x1="652" y1="169.2" x2="652" y2="178.8" stroke="#2C241C" stroke-width="2"/>
+<line x1="708" y1="169.2" x2="708" y2="178.8" stroke="#2C241C" stroke-width="2"/>
+<line x1="764" y1="169.2" x2="764" y2="178.8" stroke="#2C241C" stroke-width="2"/>
+
+  <!-- DOOR SWINGS (CAD 90° arcs) -->
+  <!-- Foyer Entry to Living -->
+  <path d="M 540 564.4 L 501.6 564.4 A 38 38 0 0 0 540 602.8" fill="none" stroke="#6E665E" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="540" y1="564.4" x2="501.6" y2="564.4" stroke="#1C1917" stroke-width="1.6"/>
+  <!-- Dressing Door -->
+  <path d="M 284 366 L 319.2 366 A 35 35 0 0 1 284 401.2" fill="none" stroke="#6E665E" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="284" y1="366" x2="319.2" y2="366" stroke="#1C1917" stroke-width="1.6"/>
+  <!-- Master Bedroom Door -->
+  <path d="M 412 302 L 412 266.8 A 35 35 0 0 1 447.2 302" fill="none" stroke="#6E665E" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="412" y1="302" x2="412" y2="266.8" stroke="#1C1917" stroke-width="1.6"/>
+  <!-- Spa to Master Pocket Door -->
+  <path d="M 380 250.8 L 412 250.8 A 32 32 0 0 1 380 282.8" fill="none" stroke="#6E665E" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="380" y1="250.8" x2="412" y2="250.8" stroke="#1C1917" stroke-width="1.6"/>
+
+  <!-- ARCHITECTURAL FURNITURE & FIXTURES (True CAD Symbols) -->
+  <!-- 1. SCULPTURAL LIT FIREPLACE on North Living Wall (x=4.8..7.8, y=12.5..13.2) -->
+  <rect x="293.6" y="511.6" width="96" height="20.8" fill="#2C241C" stroke="#1C1917" stroke-width="1.5"/>
+  <rect x="306.4" y="518" width="70.4" height="8.96" fill="#D97B38" stroke="#A6531E" stroke-width="1"/>
+  <text x="341.6" y="543.6" text-anchor="middle" font-family="Inter,Helvetica,sans-serif" font-size="8.5" font-weight="600" fill="#8A5226" letter-spacing="0.8">HEARTH / FIREPLACE</text>
+
+  <!-- 2. LIVING ROOM L-SOFA & LOW MONOLITHIC COFFEE TABLE -->
+  <path d="M 236 596.4 L 383.2 596.4 L 383.2 679.6 L 344.8 679.6 L 344.8 631.6 L 236 631.6 Z" fill="#EFEAE0" stroke="#3A3530" stroke-width="1.2"/>
+  <rect x="255.2" y="644.4" width="70.4" height="35.2" rx="2" fill="#E4DDD0" stroke="#3A3530" stroke-width="1"/>
+  <!-- Accent Lounge Chair -->
+  <rect x="236" y="551.6" width="28.8" height="28.8" rx="3" fill="#EFEAE0" stroke="#3A3530" stroke-width="1"/>
+
+  <!-- 3. DINING TABLE FOR 8 (South-East bay) -->
+  <rect x="408.8" y="622" width="89.6" height="36.8" fill="#EFEAE0" stroke="#3A3530" stroke-width="1.2"/>
+  
+    <rect x="413.6" y="607.6" width="12.8" height="11.2" fill="none" stroke="#5A544E" stroke-width="0.9"/>
+    <rect x="413.6" y="662" width="12.8" height="11.2" fill="none" stroke="#5A544E" stroke-width="0.9"/>
+  
+
+    <rect x="436" y="607.6" width="12.8" height="11.2" fill="none" stroke="#5A544E" stroke-width="0.9"/>
+    <rect x="436" y="662" width="12.8" height="11.2" fill="none" stroke="#5A544E" stroke-width="0.9"/>
+  
+
+    <rect x="458.4" y="607.6" width="12.8" height="11.2" fill="none" stroke="#5A544E" stroke-width="0.9"/>
+    <rect x="458.4" y="662" width="12.8" height="11.2" fill="none" stroke="#5A544E" stroke-width="0.9"/>
+  
+
+    <rect x="480.8" y="607.6" width="12.8" height="11.2" fill="none" stroke="#5A544E" stroke-width="0.9"/>
+    <rect x="480.8" y="662" width="12.8" height="11.2" fill="none" stroke="#5A544E" stroke-width="0.9"/>
+  
+
+  <!-- 4. SCULPTURAL TRAVERTINE KITCHEN ISLAND & BACK WALL -->
+  <rect x="511.2" y="519.6" width="25.6" height="102.4" fill="#E6DFD3" stroke="#3A3530" stroke-width="1.1"/>
+  <rect x="447.2" y="526" width="32" height="80" fill="#E6DFD3" stroke="#3A3530" stroke-width="1.3"/>
+  <rect x="453.6" y="538.8" width="19.2" height="20.8" fill="none" stroke="#5A544E" stroke-width="0.9"/>
+  <circle cx="463.2" cy="580.4" r="4" fill="none" stroke="#5A544E" stroke-width="0.9"/>
+  <circle cx="463.2" cy="593.2" r="4" fill="none" stroke="#5A544E" stroke-width="0.9"/>
+
+  <!-- 5. PANORAMIC CORNER SPA BATHROOM (NW CORNER!) -->
+  <!-- Freestanding Monolithic Carved Travertine Soaking Tub right beside NW corner panoramic glass! -->
+  <rect x="218.4" y="188.4" width="67.2" height="33.6" rx="16" ry="16" fill="#FAF8F3" stroke="#2C241C" stroke-width="1.8"/>
+  <rect x="224.8" y="193.8" width="54.4" height="22.4" rx="11" ry="11" fill="none" stroke="#7A7065" stroke-width="1"/>
+  <circle cx="252" cy="205" r="2.2" fill="#2C241C"/>
+  <!-- Double Floating Vanity along East Partition -->
+  <rect x="351.2" y="180.4" width="25.6" height="67.2" fill="#E6DFD3" stroke="#3A3530" stroke-width="1.1"/>
+  <rect x="356" y="188.4" width="16" height="20.8" rx="3" fill="#FAF8F3" stroke="#5A544E" stroke-width="0.9"/>
+  <rect x="356" y="218.8" width="16" height="20.8" rx="3" fill="#FAF8F3" stroke="#5A544E" stroke-width="0.9"/>
+  <!-- Walk-in Bronze-Glass Rain Shower -->
+  <rect x="293.6" y="260.4" width="54.4" height="38.4" fill="#EAE3D7" stroke="#3A3530" stroke-width="1.1"/>
+  <line x1="293.6" y1="260.4" x2="348" y2="298.8" stroke="#9A9085" stroke-width="0.7"/>
+  <line x1="348" y1="260.4" x2="293.6" y2="298.8" stroke="#9A9085" stroke-width="0.7"/>
+
+  <!-- 6. MASTER BEDROOM KING BED & NIGHTSTANDS -->
+  <rect x="421.6" y="190" width="70.4" height="67.2" fill="#EFEAE0" stroke="#3A3530" stroke-width="1.2"/>
+  <rect x="426.4" y="194.8" width="27.2" height="14.4" fill="#FAF8F3" stroke="#6E665E" stroke-width="0.8"/>
+  <rect x="460" y="194.8" width="27.2" height="14.4" fill="#FAF8F3" stroke="#6E665E" stroke-width="0.8"/>
+  <rect x="402.4" y="190" width="16" height="16" fill="#E6DFD3" stroke="#5A544E" stroke-width="0.9"/>
+  <rect x="495.2" y="190" width="16" height="16" fill="#E6DFD3" stroke="#5A544E" stroke-width="0.9"/>
+
+  <!-- 7. WALK-IN DRESSING WARDROBES & STUDY DESK -->
+  <rect x="290.4" y="308.4" width="20.8" height="185.6" fill="#E6DFD3" stroke="#5A544E" stroke-width="0.9"/>
+  <rect x="378.4" y="308.4" width="20.8" height="185.6" fill="#E6DFD3" stroke="#5A544E" stroke-width="0.9"/>
+  <rect x="434.4" y="366" width="67.2" height="28.8" fill="#EFEAE0" stroke="#3A3530" stroke-width="1"/>
+
+  <!-- PERIMETER ROUND TRAVERTINE COLUMNS (Max Dudler 3.50m Colonnade) -->
+  <circle cx="151.2" cy="121.2" r="6.5" fill="#1C1917" stroke="#1C1917" stroke-width="1"/>
+     <circle cx="151.2" cy="121.2" r="3.2" fill="#E8DFD3"/>
+<circle cx="151.2" cy="229.4" r="6.5" fill="#1C1917" stroke="#1C1917" stroke-width="1"/>
+     <circle cx="151.2" cy="229.4" r="3.2" fill="#E8DFD3"/>
+<circle cx="151.2" cy="337.5" r="6.5" fill="#1C1917" stroke="#1C1917" stroke-width="1"/>
+     <circle cx="151.2" cy="337.5" r="3.2" fill="#E8DFD3"/>
+<circle cx="151.2" cy="445.7" r="6.5" fill="#1C1917" stroke="#1C1917" stroke-width="1"/>
+     <circle cx="151.2" cy="445.7" r="3.2" fill="#E8DFD3"/>
+<circle cx="151.2" cy="553.8" r="6.5" fill="#1C1917" stroke="#1C1917" stroke-width="1"/>
+     <circle cx="151.2" cy="553.8" r="3.2" fill="#E8DFD3"/>
+<circle cx="151.2" cy="662" r="6.5" fill="#1C1917" stroke="#1C1917" stroke-width="1"/>
+     <circle cx="151.2" cy="662" r="3.2" fill="#E8DFD3"/>
+<circle cx="151.2" cy="770.2" r="6.5" fill="#1C1917" stroke="#1C1917" stroke-width="1"/>
+     <circle cx="151.2" cy="770.2" r="3.2" fill="#E8DFD3"/>
+<circle cx="259.4" cy="121.2" r="6.5" fill="#1C1917" stroke="#1C1917" stroke-width="1"/>
+     <circle cx="259.4" cy="121.2" r="3.2" fill="#E8DFD3"/>
+<circle cx="259.4" cy="770.8" r="6.5" fill="#1C1917" stroke="#1C1917" stroke-width="1"/>
+     <circle cx="259.4" cy="770.8" r="3.2" fill="#E8DFD3"/>
+<circle cx="371.4" cy="121.2" r="6.5" fill="#1C1917" stroke="#1C1917" stroke-width="1"/>
+     <circle cx="371.4" cy="121.2" r="3.2" fill="#E8DFD3"/>
+<circle cx="371.4" cy="770.8" r="6.5" fill="#1C1917" stroke="#1C1917" stroke-width="1"/>
+     <circle cx="371.4" cy="770.8" r="3.2" fill="#E8DFD3"/>
+<circle cx="483.4" cy="121.2" r="6.5" fill="#1C1917" stroke="#1C1917" stroke-width="1"/>
+     <circle cx="483.4" cy="121.2" r="3.2" fill="#E8DFD3"/>
+<circle cx="483.4" cy="770.8" r="6.5" fill="#1C1917" stroke="#1C1917" stroke-width="1"/>
+     <circle cx="483.4" cy="770.8" r="3.2" fill="#E8DFD3"/>
+<circle cx="595.4" cy="121.2" r="6.5" fill="#1C1917" stroke="#1C1917" stroke-width="1"/>
+     <circle cx="595.4" cy="121.2" r="3.2" fill="#E8DFD3"/>
+<circle cx="595.4" cy="770.8" r="6.5" fill="#1C1917" stroke="#1C1917" stroke-width="1"/>
+     <circle cx="595.4" cy="770.8" r="3.2" fill="#E8DFD3"/>
+<circle cx="707.4" cy="121.2" r="6.5" fill="#1C1917" stroke="#1C1917" stroke-width="1"/>
+     <circle cx="707.4" cy="121.2" r="3.2" fill="#E8DFD3"/>
+<circle cx="707.4" cy="770.8" r="6.5" fill="#1C1917" stroke="#1C1917" stroke-width="1"/>
+     <circle cx="707.4" cy="770.8" r="3.2" fill="#E8DFD3"/>
+<circle cx="819.4" cy="121.2" r="6.5" fill="#1C1917" stroke="#1C1917" stroke-width="1"/>
+     <circle cx="819.4" cy="121.2" r="3.2" fill="#E8DFD3"/>
+<circle cx="819.4" cy="770.8" r="6.5" fill="#1C1917" stroke="#1C1917" stroke-width="1"/>
+     <circle cx="819.4" cy="770.8" r="3.2" fill="#E8DFD3"/>
+<circle cx="832.8" cy="229.4" r="6.5" fill="#1C1917" stroke="#1C1917" stroke-width="1"/>
+     <circle cx="832.8" cy="229.4" r="3.2" fill="#E8DFD3"/>
+<circle cx="832.8" cy="337.5" r="6.5" fill="#1C1917" stroke="#1C1917" stroke-width="1"/>
+     <circle cx="832.8" cy="337.5" r="3.2" fill="#E8DFD3"/>
+<circle cx="832.8" cy="445.7" r="6.5" fill="#1C1917" stroke="#1C1917" stroke-width="1"/>
+     <circle cx="832.8" cy="445.7" r="3.2" fill="#E8DFD3"/>
+<circle cx="832.8" cy="553.8" r="6.5" fill="#1C1917" stroke="#1C1917" stroke-width="1"/>
+     <circle cx="832.8" cy="553.8" r="3.2" fill="#E8DFD3"/>
+<circle cx="832.8" cy="662" r="6.5" fill="#1C1917" stroke="#1C1917" stroke-width="1"/>
+     <circle cx="832.8" cy="662" r="3.2" fill="#E8DFD3"/>
+
+  <!-- SCROLL CAMERA FLIGHT PATH OVERLAY -->
+  <polyline points="156.0,766.0 242.4,673.2 306.4,609.2 244.0,487.6 244.0,340.4 274.4,263.6 287.2,244.4" fill="none" stroke="#A67C52" stroke-width="2.4" stroke-dasharray="7,4" marker-end="url(#arrowBronze)"/>
+  
+      <circle cx="156.0" cy="766.0" r="6" fill="#A67C52" stroke="#F8F6F1" stroke-width="2"/>
+      <text x="166.0" y="770.0" font-family="Inter,Helvetica,sans-serif" font-size="9" font-weight="600" fill="#8A623B">C1</text>
+    
+
+      <circle cx="306.4" cy="609.2" r="6" fill="#A67C52" stroke="#F8F6F1" stroke-width="2"/>
+      <text x="316.4" y="613.2" font-family="Inter,Helvetica,sans-serif" font-size="9" font-weight="600" fill="#8A623B">C2</text>
+    
+
+      <circle cx="244.0" cy="340.4" r="6" fill="#A67C52" stroke="#F8F6F1" stroke-width="2"/>
+      <text x="254.0" y="344.4" font-family="Inter,Helvetica,sans-serif" font-size="9" font-weight="600" fill="#8A623B">C3</text>
+    
+
+      <circle cx="287.2" cy="244.4" r="6" fill="#A67C52" stroke="#F8F6F1" stroke-width="2"/>
+      <text x="297.2" y="248.4" font-family="Inter,Helvetica,sans-serif" font-size="9" font-weight="600" fill="#8A623B">C4</text>
+    
+
+  <!-- ROOM LABELS & EXACT AREAS -->
+  <g font-family="Inter,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#1C1917">
+    <text x="319.2" y="574" font-size="12" font-weight="700" letter-spacing="1.2">LIVING &amp; DINING</text>
+    <text x="319.2" y="588.4" font-size="10" fill="#6E665E">64.0 m²</text>
+
+    <text x="485.6" y="686" font-size="10.5" font-weight="700" letter-spacing="1">KITCHEN</text>
+    <text x="485.6" y="698.8" font-size="9.5" fill="#6E665E">18.0 m²</text>
+
+    <text x="221.6" y="407.6" font-size="9.5" font-weight="700" letter-spacing="1" transform="rotate(-90 221.6 407.6)">TRAVERTINE GALLERY · 16.0 m²</text>
+
+    <text x="306.4" y="226.8" font-size="11" font-weight="700" letter-spacing="1">PANORAMIC SPA</text>
+    <text x="306.4" y="240.2" font-size="9.5" fill="#6E665E">22.0 m²</text>
+
+    <text x="474.4" y="274.8" font-size="11" font-weight="700" letter-spacing="1">MASTER SUITE</text>
+    <text x="474.4" y="288.2" font-size="9.5" fill="#6E665E">26.0 m²</text>
+
+    <text x="344.8" y="404.4" font-size="10" font-weight="600" letter-spacing="0.8">DRESSING</text>
+    <text x="344.8" y="417.2" font-size="9" fill="#6E665E">12.0 m²</text>
+
+    <text x="469.6" y="423.6" font-size="10" font-weight="600" letter-spacing="0.8">PRIVATE STUDY</text>
+    <text x="469.6" y="436.4" font-size="9" fill="#6E665E">20.0 m²</text>
+
+    <text x="596" y="583.6" font-size="10" font-weight="600" letter-spacing="0.8">FOYER</text>
+    <text x="596" y="596.4" font-size="9" fill="#6E665E">18.0 m²</text>
+
+    <text x="658.4" y="247.6" font-size="9.5" font-weight="600" fill="#6E665E" letter-spacing="1">STRUCTURAL CORE</text>
+
+    <text x="508" y="754.8" font-size="9.5" font-weight="600" fill="#5A544E" letter-spacing="1.4">WRAP-AROUND CANTILEVERED LOGGIA · 118.0 m² (ALPINE LAKE VISTA)</text>
+  </g>
+
+  <!-- ARCHITECTURAL DIMENSION LINES (Outer Grid) -->
+  <g stroke="#5A544E" stroke-width="0.8" font-family="Inter,Helvetica,sans-serif" font-size="9.5" fill="#4A453F">
+    <!-- Top total width -->
+    <line x1="140" y1="74.8" x2="844" y2="74.8"/>
+    <line x1="140" y1="66.8" x2="140" y2="82.8"/>
+    <line x1="844" y1="66.8" x2="844" y2="82.8"/>
+    <text x="492" y="66.8" text-anchor="middle" stroke="none">22.00 m (GRID MODULE 3.50 m · TURM 3)</text>
+    <!-- Left total height -->
+    <line x1="104.8" y1="110" x2="104.8" y2="782"/>
+    <line x1="96.8" y1="110" x2="112.8" y2="110"/>
+    <line x1="96.8" y1="782" x2="112.8" y2="782"/>
+    <text x="93.6" y="446" text-anchor="middle" stroke="none" transform="rotate(-90 93.6 446)">21.00 m</text>
+  </g>
+
+  <!-- RIGHT SIDE ARCHITECTURAL TITLE BLOCK & LEGEND -->
+  <g transform="translate(880, 110)" font-family="Inter,Helvetica,Arial,sans-serif">
+    <rect x="0" y="0" width="260" height="672" fill="#F4F0E8" stroke="#2C2825" stroke-width="1.2"/>
+    <line x1="0" y1="95" x2="260" y2="95" stroke="#2C2825" stroke-width="1"/>
+    <text x="20" y="36" font-size="11" font-weight="700" letter-spacing="2.5" fill="#8A623B">CIMERA RESIDENCES</text>
+    <text x="20" y="60" font-size="19" font-weight="700" fill="#1C1917">RESIDENCE 13PH</text>
+    <text x="20" y="80" font-size="10.5" fill="#5A544E">Crown Penthouse · Full-Floor 360°</text>
+
+    <!-- Key Metrics -->
+    <text x="20" y="128" font-size="9.5" font-weight="700" letter-spacing="1.5" fill="#6E665E">SUPERFICIES</text>
+    <text x="20" y="152" font-size="11" fill="#2C2825">Interior Neto</text>
+    <text x="240" y="152" font-size="11" font-weight="700" text-anchor="end" fill="#1C1917">360.0 m²</text>
+    <text x="20" y="174" font-size="11" fill="#2C2825">Loggia Perimetral</text>
+    <text x="240" y="174" font-size="11" font-weight="700" text-anchor="end" fill="#1C1917">44.0 m²</text>
+    <line x1="20" y1="188" x2="240" y2="188" stroke="#C9C0B3" stroke-width="0.8"/>
+    <text x="20" y="208" font-size="12" font-weight="700" fill="#1C1917">Total Residencia</text>
+    <text x="240" y="208" font-size="12" font-weight="700" text-anchor="end" fill="#8A623B">478.0 m²</text>
+
+    <!-- Camera Path Legend -->
+    <line x1="0" y1="232" x2="260" y2="232" stroke="#C9C0B3" stroke-width="0.9"/>
+    <text x="20" y="260" font-size="9.5" font-weight="700" letter-spacing="1.5" fill="#6E665E">RECORRIDO 3D (CAM PATH)</text>
+    <text x="20" y="286" font-size="10.5" fill="#2C2825"><tspan font-weight="700" fill="#8A623B">C1</tspan>  Corte Isométrico SW</text>
+    <text x="20" y="308" font-size="10.5" fill="#2C2825"><tspan font-weight="700" fill="#8A623B">C2</tspan>  Living &amp; Chimenea</text>
+    <text x="20" y="330" font-size="10.5" fill="#2C2825"><tspan font-weight="700" fill="#8A623B">C3</tspan>  Galería Travertino Oeste</text>
+    <text x="20" y="352" font-size="10.5" fill="#2C2825"><tspan font-weight="700" fill="#8A623B">C4</tspan>  Spa Panorámico NW</text>
+
+    <!-- Architectural Reference -->
+    <line x1="0" y1="382" x2="260" y2="382" stroke="#C9C0B3" stroke-width="0.9"/>
+    <text x="20" y="410" font-size="9.5" font-weight="700" letter-spacing="1.5" fill="#6E665E">REFERENCIA ESTRUCTURAL</text>
+    <text x="20" y="432" font-size="10" fill="#3A3530">Basado en sistema tectónico</text>
+    <text x="20" y="448" font-size="10" font-weight="600" fill="#1C1917">Max Towers (Turm 3)</text>
+    <text x="20" y="464" font-size="10" fill="#5A544E">Max Dudler · Aesch, CH (2024)</text>
+    <text x="20" y="484" font-size="9.5" fill="#5A544E">Módulo estructural: 3.50 m</text>
+    <text x="20" y="500" font-size="9.5" fill="#5A544E">Materiales: Travertino Romano,</text>
+    <text x="20" y="514" font-size="9.5" fill="#5A544E">bronce oscuro y roble ahumado.</text>
+
+    <!-- North Arrow -->
+    <line x1="0" y1="538" x2="260" y2="538" stroke="#C9C0B3" stroke-width="0.9"/>
+    <g transform="translate(55, 590)">
+      <circle cx="0" cy="0" r="24" fill="none" stroke="#2C2825" stroke-width="1"/>
+      <polygon points="0,-20 6,8 0,2 -6,8" fill="#1C1917"/>
+      <text x="0" y="-28" text-anchor="middle" font-size="10" font-weight="700" fill="#1C1917">N</text>
+    </g>
+
+    <!-- Scale Bar -->
+    <g transform="translate(115, 585)">
+      <text x="0" y="-10" font-size="9" font-weight="600" fill="#5A544E" letter-spacing="1">ESCALA 1:100</text>
+      <rect x="0" y="0" width="32" height="6" fill="#1C1917"/>
+      <rect x="32" y="0" width="32" height="6" fill="#F8F6F1" stroke="#1C1917" stroke-width="0.8"/>
+      <rect x="64" y="0" width="32" height="6" fill="#1C1917"/>
+      <text x="0" y="18" font-size="8.5" fill="#4A453F">0</text>
+      <text x="32" y="18" font-size="8.5" text-anchor="middle" fill="#4A453F">1</text>
+      <text x="64" y="18" font-size="8.5" text-anchor="middle" fill="#4A453F">2</text>
+      <text x="96" y="18" font-size="8.5" text-anchor="middle" fill="#4A453F">3 m</text>
+    </g>
+
+    <text x="20" y="654" font-size="8.5" fill="#7A7065" letter-spacing="1">BOLLA STUDIO · BOLLA STUDIO · CAD PENTHOUSE 03</text>
+  </g>
+
+  <g id="floor-mark">
+    <rect x="430" y="390" width="340" height="120" fill="#F7F4EE" stroke="#1c1915" stroke-width="2"/>
+    <text x="455" y="445" fill="#1c1915" font-family="Georgia, serif" font-size="42">PLANTA 12</text>
+    <text x="455" y="485" fill="#A67C52" font-family="Georgia, serif" font-size="22">PENTHOUSE · 118 m2</text>
+    <line x1="472" y1="220" x2="472" y2="640" stroke="#A67C52" stroke-width="4"/>
+  </g>
+</svg>
