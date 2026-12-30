@@ -19,10 +19,13 @@ test("inmobiliaria-v1 is the lake-tower Cimera demo, public, and countable", () 
   assert.match(html, /bollastudio\.goatcounter\.com\/count/);
   assert.match(html, /\/bolla-demo-inmobiliaria-v1/);
   assert.match(html, /\/inmobiliaria-v1\/scroll-frames\/frame_0001\.webp/);
+  assert.match(html, /\/inmobiliaria-v1\/scroll-frames-m\/frame_0001\.webp/);
   assert.equal(existsSync(new URL("inmobiliaria-v1/og.jpg", root)), true);
   assert.equal(existsSync(new URL("inmobiliaria-v1/scroll-frames/frame_0240.webp", root)), true);
+  assert.equal(existsSync(new URL("inmobiliaria-v1/scroll-frames-m/frame_0240.webp", root)), true);
   const current = read("inmobiliaria/index.html");
   assert.match(current, /https:\/\/demo\.bollastudio\.com\/inmobiliaria\//);
+  assert.match(current, /12 plantas/);
   assert.doesNotMatch(current, /inmobiliaria-v1/);
   const v2 = read("inmobiliaria-v2/index.html");
   assert.match(v2, /Quartier Brava 30/);
