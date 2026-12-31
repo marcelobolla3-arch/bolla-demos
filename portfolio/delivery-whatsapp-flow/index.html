@@ -60,7 +60,9 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{padding:9px 8px
 .cta{background:var(--n);color:#fff;border-radius:16px;padding:22px;margin:22px 0 0;display:flex;gap:16px;align-items:center;flex-wrap:wrap}.cta p{margin:0;flex:1;min-width:240px;color:#d3e0ee}.cta b{color:#fff;font-size:17px;display:block}
 .btn{display:inline-block;background:#fff;color:var(--n);font-weight:700;text-decoration:none;border-radius:999px;padding:10px 18px;font-size:14px}.btn.o{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
 footer{max-width:1080px;margin:auto;padding:18px 20px 34px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
-.mock{font-size:12px;background:#fff8e0;border:1px solid #f0dca0;border-radius:10px;padding:8px 12px;color:#6b5a1f;margin-bottom:14px}
+.mock{font-size:12.5px;background:#fff8e0;border:1px solid #f0dca0;border-radius:10px;padding:10px 12px;color:#6b5a1f;margin-bottom:14px;line-height:1.5}
+.mock b{display:block;margin-bottom:4px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 </style>
 <script id="bolla-metrics">(function(){
 var m=(location.search+location.hash).match(/[?&#]internal=([01])/);
@@ -81,19 +83,29 @@ var s=document.createElement("script");s.async=true;s.src="https://gc.zgo.at/cou
 s.setAttribute("data-goatcounter","https://bollastudio.goatcounter.com/count");
 document.head.appendChild(s);
 })();</script>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script></head>
+</head>
 <body><div class="bar"><div class="in"><a class="brand" href="https://bollastudio.com" data-k="brand">BOLLA STUDIO</a><a class="l" href="/portfolio/">&larr; All projects</a><span class="sp"></span><a class="l" href="https://bollastudio.com" data-k="web">bollastudio.com</a><a class="l" href="https://linkedin.com/in/marcelo-bolla-ai" data-k="linkedin" target="_blank" rel="noopener">LinkedIn</a></div></div><div class="hero"><div class="in"><div class="eyebrow">Portfolio project 10</div><h1>Automated WhatsApp Delivery-Location Flow</h1><p class="sub">When a package is scanned, the customer automatically gets a WhatsApp message asking for their exact GPS location. Run the whole flow below: scan, message, location, delivery.</p><div class="chips"><span class="chip">WhatsApp Business</span><span class="chip">Logistics</span><span class="chip">GPS location</span><span class="chip">Automation</span></div></div></div><main><style>.dgrid{display:grid;grid-template-columns:300px 330px 1fr;gap:18px}@media(max-width:1000px){.dgrid{grid-template-columns:1fr 1fr}}@media(max-width:700px){.dgrid{grid-template-columns:1fr}}
 .scan{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}.bar-code{height:64px;border-radius:6px;margin:10px 0;background:repeating-linear-gradient(90deg,#111 0 2px,#fff 2px 5px,#111 5px 6px,#fff 6px 10px,#111 10px 13px,#fff 13px 15px);position:relative;overflow:hidden}
 .bar-code.sc2::after{content:"";position:absolute;left:0;right:0;height:3px;background:#e11;box-shadow:0 0 8px #e11;animation:sc 1.1s ease-in-out 2}@keyframes sc{0%{top:0}50%{top:60px}100%{top:0}}
 .pbtn{display:block;width:100%;border:0;border-radius:10px;padding:11px;font-weight:700;font-size:14.5px;cursor:pointer;background:var(--b);color:#fff;font-family:inherit}.pbtn[disabled]{background:#b9c5d3;cursor:default}.pbtn.g{background:#128c7e}
+.pbtn.sec{background:#fff;color:var(--b);border:1px solid var(--b);margin-top:8px}.pbtn.sec[disabled]{background:#eef2f6;color:#8a97a5;border-color:#cdd8e3}
 .tl{list-style:none;margin:12px 0 0;padding:0}.tl li{position:relative;padding:5px 0 5px 26px;font-size:13.5px;color:#8a97a5}.tl li::before{content:"";position:absolute;left:4px;top:9px;width:11px;height:11px;border-radius:50%;border:2px solid #b9c5d3;background:#fff}.tl li.done{color:var(--ink)}.tl li.done::before{background:#2e8b57;border-color:#2e8b57}.tl li small{display:block;color:var(--mut)}
-#map{height:360px;border-radius:14px;border:1px solid var(--line)}.loc{background:#fff;border:1px solid #ccd;border-radius:8px;padding:6px;margin-top:4px;font-size:12.5px}.loc .mini{height:60px;border-radius:6px;background:linear-gradient(135deg,#cfe3d1,#b8d4e8);display:flex;align-items:center;justify-content:center;font-size:22px}
-.ub{border:1px solid var(--b);color:var(--b);background:#fff;border-radius:10px;padding:8px;text-align:center;font-weight:600;font-size:14px;margin-top:6px;cursor:pointer}.ub[disabled]{opacity:.4}</style><div class="mock">Interactive simulation. Nothing is sent: the customer, phone number and parcel are fictional, and the location you choose never leaves your browser.</div><div class="dgrid">
-<div><div class="scan"><b>1 &middot; Warehouse scanner</b><div class="note" style="margin-top:4px">Parcel PKG-48213 &middot; customer Anna R. &middot; +00 000 000 000</div><div class="bar-code" id="bc"></div><button class="pbtn" id="scanbtn">Scan the package</button></div>
+#map{height:360px;border-radius:14px;border:1px solid var(--line);margin-top:10px}#map[hidden]{display:none}
+.mapph{margin-top:10px;border:1px dashed #c5d0dc;border-radius:14px;padding:16px;background:#f7fafc;color:var(--mut);font-size:13.5px}
+.mapmsg{margin-top:8px;font-size:13px;color:#6b5a1f;background:#fff8e0;border:1px solid #f0dca0;border-radius:10px;padding:8px 10px}
+.loc{background:#fff;border:1px solid #ccd;border-radius:8px;padding:6px;margin-top:4px;font-size:12.5px}.loc .mini{height:60px;border-radius:6px;background:linear-gradient(135deg,#cfe3d1,#b8d4e8);display:flex;align-items:center;justify-content:center;font-size:22px}
+.ub{border:1px solid var(--b);color:var(--b);background:#fff;border-radius:10px;padding:8px;text-align:center;font-weight:600;font-size:14px;margin-top:6px;cursor:pointer}.ub[disabled]{opacity:.4}</style><div class="mock" role="note"><b>Simulation and privacy</b>This page is a simulation. It does not send a WhatsApp message and it does not arrange a real delivery. Do not enter a personal home address. This page measures visits and clicks (analytics). The map is optional: if you open it, the browser loads map scripts and map tiles from third-party CDNs. If you later open an external map link, that site receives the point you chose on the map.</div><div class="dgrid">
+<div><div class="scan"><b>1 &middot; Warehouse scanner</b><div class="note" style="margin-top:4px">Parcel PKG-48213 &middot; customer Anna R. &middot; +00 000 000 000</div><div class="bar-code" id="bc"></div><button class="pbtn" id="scanbtn" type="button">Scan the package</button></div>
 <div class="scan" style="margin-top:14px"><b>Status</b><ul class="tl" id="tl"><li id="s1">Package scanned</li><li id="s2">WhatsApp message sent</li><li id="s3">Customer location received</li><li id="s4">Courier notified with exact point</li><li id="s5">Out for delivery</li><li id="s6">Delivered</li></ul></div></div>
 <div><div class="phone" style="height:520px"><div class="ph-h"><div class="av">PS</div><div><b>Example Parcel Service</b><small>WhatsApp Business</small></div></div><div class="msgs" id="msgs"><div class="m sys">Scan the package to start. The customer then receives the message here.</div></div><div class="opts" id="opts"><span class="hint">2 &middot; Customer&rsquo;s phone</span></div></div></div>
-<div><div class="card" style="margin-top:0"><b>3 &middot; Customer picks the exact spot</b><div class="note" style="margin-top:4px" id="mapnote">After tapping &ldquo;Share location&rdquo;, click the map to place the pin where the customer is, then send it.</div><div id="map"></div><button class="pbtn g" id="sendloc" style="margin-top:10px" disabled>Send this location on WhatsApp</button></div>
-<div class="card" id="courier" style="display:none"><b>Courier app</b><p id="cdata" style="margin:6px 0">&nbsp;</p><button class="pbtn" id="deliver" disabled>Mark as delivered</button></div></div></div><div class="cta"><p><b>Want an assistant or automation like this for your business?</b>I build and run AI assistants, automations and custom software. Free first conversation.</p><a class="btn" href="https://bollastudio.com" data-k="web-cta">bollastudio.com</a> <a class="btn o" href="https://linkedin.com/in/marcelo-bolla-ai" data-k="linkedin-cta" target="_blank" rel="noopener">LinkedIn</a></div></main><footer>Portfolio demo by <b>BOLLA STUDIO</b> &middot; Marcelo Bolla, software engineer &middot; <a href="https://bollastudio.com" data-k="web-foot">bollastudio.com</a> &middot; <a href="https://linkedin.com/in/marcelo-bolla-ai" data-k="linkedin-foot" target="_blank" rel="noopener">linkedin.com/in/marcelo-bolla-ai</a><br>All businesses, names, vehicles, patients and numbers on this page are fictional sample data. No messages are sent from this page.</footer><script>
+<div><div class="card" style="margin-top:0"><b>3 &middot; Customer picks the exact spot</b><div class="note" style="margin-top:4px" id="mapnote">After tapping &ldquo;Share location&rdquo;, use a fictional location to finish the simulation, or open the optional map. Do not use a personal address.</div>
+<button class="pbtn g" id="fakeloc" type="button" disabled>Use fictional location</button>
+<button class="pbtn sec" id="openmap" type="button" disabled>Open optional map</button>
+<div class="mapph" id="mapph">The map is not loaded. You can finish the whole simulation with the fictional location, without any map connection.</div>
+<div id="map" hidden></div>
+<div class="mapmsg" id="mapmsg" hidden role="status" aria-live="polite"></div>
+<button class="pbtn g" id="sendloc" type="button" style="margin-top:10px" disabled>Send this location on WhatsApp</button></div>
+<div class="card" id="courier" style="display:none"><b>Courier app</b><p id="cdata" style="margin:6px 0">&nbsp;</p><button class="pbtn" id="deliver" type="button" disabled>Mark as delivered</button></div></div></div><div class="cta"><p><b>Want an assistant or automation like this for your business?</b>I build and run AI assistants, automations and custom software. Free first conversation.</p><a class="btn" href="https://bollastudio.com" data-k="web-cta">bollastudio.com</a> <a class="btn o" href="https://linkedin.com/in/marcelo-bolla-ai" data-k="linkedin-cta" target="_blank" rel="noopener">LinkedIn</a></div></main><footer>Portfolio demo by <b>BOLLA STUDIO</b> &middot; Marcelo Bolla, software engineer &middot; <a href="https://bollastudio.com" data-k="web-foot">bollastudio.com</a> &middot; <a href="https://linkedin.com/in/marcelo-bolla-ai" data-k="linkedin-foot" target="_blank" rel="noopener">linkedin.com/in/marcelo-bolla-ai</a><br>All businesses, names, vehicles, patients and numbers on this page are fictional sample data. No messages are sent from this page.</footer><script>
 (function(){
 window.BS=window.BS||{};
 if(/nohero=1/.test(location.hash)){document.addEventListener('DOMContentLoaded',function(){var h=document.querySelector('.hero');if(h)h.style.display='none';var c=document.querySelector('.cta');if(c)c.style.display='none'})}
@@ -122,27 +134,84 @@ BS.chat=function(o){
 })();
 </script><script>BS.tabs();
 BS.tabs&&0;
-var lat=47.3769,lng=8.5417,marker=null,placed=false,stage=0;
-var map=L.map('map',{scrollWheelZoom:false}).setView([lat,lng],14);
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+var lat=null,lng=null,marker=null,placed=false,stage=0,usingSample=false,map=null,mapReady=false,mapFailed=false,leafletPromise=null;
+var SAMPLE_LABEL='Fictional sample point';
+var MAP_TIMEOUT_MS=8000;
+var LEAFLET_CSS='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+var LEAFLET_JS='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
 var msgs=document.getElementById('msgs'),opts=document.getElementById('opts');
 function add(t,c,html){var d=document.createElement('div');d.className='m '+c;if(html)d.innerHTML=t;else d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
 function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
 function tl(id,extra){var li=document.getElementById(id);li.classList.add('done');var now=new Date();var tt=('0'+now.getHours()).slice(-2)+':'+('0'+now.getMinutes()).slice(-2);li.innerHTML=li.textContent+'<small>'+tt+(extra?' \u00b7 '+extra:'')+'</small>'}
 function reset(){location.reload()}
+function setMapMsg(text){var el=document.getElementById('mapmsg');if(!text){el.hidden=true;el.textContent='';return}el.hidden=false;el.textContent=text}
+function enableLocationActions(){document.getElementById('fakeloc').disabled=false;document.getElementById('openmap').disabled=false}
+function applySample(fromMapFail){
+ usingSample=true;placed=true;lat=null;lng=null;
+ document.getElementById('sendloc').disabled=false;
+ document.getElementById('mapnote').innerHTML='<b>Fictional location selected.</b> Press &ldquo;Send this location&rdquo; to continue. No map was required.';
+ if(fromMapFail)setMapMsg('The map could not be loaded. The simulation continues with a fictional sample location. No map connection is needed.');
+ else setMapMsg('');
+}
+function loadCss(href){return new Promise(function(resolve,reject){var l=document.createElement('link');l.rel='stylesheet';l.href=href;l.onload=function(){resolve()};l.onerror=function(){reject(new Error('css'))};document.head.appendChild(l)})}
+function loadJs(src){return new Promise(function(resolve,reject){var s=document.createElement('script');s.src=src;s.onload=function(){resolve()};s.onerror=function(){reject(new Error('js'))};document.head.appendChild(s)})}
+function withTimeout(promise,ms){return new Promise(function(resolve,reject){var t=setTimeout(function(){reject(new Error('timeout'))},ms);promise.then(function(v){clearTimeout(t);resolve(v)},function(e){clearTimeout(t);reject(e)})})}
+function failMap(){
+ mapFailed=true;mapReady=false;
+ document.getElementById('map').hidden=true;
+ document.getElementById('mapph').hidden=false;
+ document.getElementById('mapph').textContent='The optional map is unavailable. Use the fictional location to finish the simulation.';
+ document.getElementById('openmap').disabled=true;
+ if(stage===1)applySample(true);
+ else setMapMsg('The map could not be loaded. You can still finish with the fictional location.');
+}
+function initMap(){
+ if(mapFailed)return;
+ if(typeof L==='undefined'||!L.map)throw new Error('noleaflet');
+ var mapEl=document.getElementById('map');
+ document.getElementById('mapph').hidden=true;
+ mapEl.hidden=false;
+ map=L.map('map',{scrollWheelZoom:false}).setView([47.3769,8.5417],14);
+ var tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'});
+ var tileOk=0,tileErr=0;
+ tiles.on('tileload',function(){tileOk++});
+ tiles.on('tileerror',function(){tileErr++;if(tileOk===0&&tileErr>=4)setMapMsg('Map tiles from a third-party CDN did not load. You can still click the map, or use the fictional location.')});
+ tiles.addTo(map);
+ map.on('click',function(e){if(stage!==1||mapFailed)return;usingSample=false;lat=e.latlng.lat;lng=e.latlng.lng;placed=true;if(marker)marker.setLatLng(e.latlng);else marker=L.circleMarker(e.latlng,{radius:10,color:'#fff',weight:3,fillColor:'#c0392b',fillOpacity:1}).addTo(map);document.getElementById('sendloc').disabled=false;document.getElementById('mapnote').innerHTML='<b>Map pin placed.</b> Press &ldquo;Send this location&rdquo;. Opening an external map later will share this point.';setMapMsg('')});
+ setTimeout(function(){if(map)map.invalidateSize()},50);
+ mapReady=true;
+ document.getElementById('mapnote').innerHTML='<b>Click the map</b> to place the pin, then press &ldquo;Send this location&rdquo;. Do not use a personal address.';
+}
+function ensureMap(){
+ if(mapReady)return Promise.resolve();
+ if(mapFailed)return Promise.reject(new Error('failed'));
+ if(leafletPromise)return leafletPromise;
+ setMapMsg('Loading the optional map from third-party CDNs\u2026');
+ leafletPromise=withTimeout(loadCss(LEAFLET_CSS).then(function(){if(mapFailed)return;return loadJs(LEAFLET_JS)}).then(function(){if(mapFailed)return;initMap()}),MAP_TIMEOUT_MS).then(function(){if(!mapFailed)setMapMsg('Map loaded from third-party CDNs. Click the map to place a pin. Do not use a personal address.')}).catch(function(){failMap();leafletPromise=null});
+ return leafletPromise;
+}
 document.getElementById('scanbtn').addEventListener('click',async function(){
  var b=this;b.disabled=true;BS.t('/step/scan','Scan package');document.getElementById('bc').classList.add('sc2');await wait(1300);tl('s1','PKG-48213');
  msgs.innerHTML='';await wait(500);tl('s2');
  add('Hi Anna! \ud83d\udce6 Your parcel PKG-48213 is on its way and will arrive today.\n\nSo the courier finds you exactly, could you share your location? It takes one tap.','b');
- opts.innerHTML='';var o=document.createElement('button');o.textContent='\ud83d\udccd Share location';o.onclick=function(){o.disabled=true;BS.t('/step/share','Tap share location');add('\ud83d\udccd Share location','u');document.getElementById('mapnote').innerHTML='<b>Click the map</b> to place the pin, then press &ldquo;Send this location&rdquo;.';document.getElementById('map').scrollIntoView({behavior:'smooth',block:'center'});stage=1};opts.appendChild(o)});
-map.on('click',function(e){if(stage!==1)return;lat=e.latlng.lat;lng=e.latlng.lng;placed=true;if(marker)marker.setLatLng(e.latlng);else marker=L.circleMarker(e.latlng,{radius:10,color:'#fff',weight:3,fillColor:'#c0392b',fillOpacity:1}).addTo(map);document.getElementById('sendloc').disabled=false});
+ opts.innerHTML='';var o=document.createElement('button');o.type='button';o.textContent='\ud83d\udccd Share location';o.onclick=function(){o.disabled=true;BS.t('/step/share','Tap share location');add('\ud83d\udccd Share location','u');enableLocationActions();document.getElementById('mapnote').innerHTML='Use <b>fictional location</b> to finish without a map, or open the optional map and click to place a pin.';document.getElementById('fakeloc').focus();stage=1};opts.appendChild(o)});
+document.getElementById('fakeloc').addEventListener('click',function(){if(stage!==1)return;applySample(false)});
+document.getElementById('openmap').addEventListener('click',function(){if(stage!==1||mapFailed)return;ensureMap()});
 document.getElementById('sendloc').addEventListener('click',async function(){
- if(!placed||stage!==1)return;stage=2;this.disabled=true;BS.t('/step/send','Send location');
- var p=lat.toFixed(5)+', '+lng.toFixed(5);
- add('<div class="loc"><div class="mini">\ud83d\udccd</div>Live location<br><b>'+p+'</b></div>','u',true);tl('s3',p);
+ if(!placed||stage!==1)return;stage=2;this.disabled=true;document.getElementById('fakeloc').disabled=true;document.getElementById('openmap').disabled=true;
+ BS.t('/step/send','Send location');
+ var sample=usingSample||lat==null||lng==null;
+ var p=sample?SAMPLE_LABEL:(lat.toFixed(5)+', '+lng.toFixed(5));
+ add('<div class="loc"><div class="mini">\ud83d\udccd</div>'+(sample?'Fictional sample location':'Live location')+'<br><b>'+p+'</b></div>','u',true);tl('s3',p);
  await wait(900);add('Thank you, Anna! \u2705 Location received. Your courier has the exact point and will deliver to you today.','b');
  await wait(600);tl('s4');var c=document.getElementById('courier');c.style.display='block';
- document.getElementById('cdata').innerHTML='Stop 12 \u00b7 <b>Anna R.</b> \u00b7 PKG-48213<br>Exact point: <b>'+p+'</b> \u00b7 <a href="https://www.openstreetmap.org/?mlat='+lat.toFixed(5)+'&mlon='+lng.toFixed(5)+'#map=18/'+lat.toFixed(5)+'/'+lng.toFixed(5)+'" target="_blank" rel="noopener">open map</a>';
+ if(sample){
+  document.getElementById('cdata').innerHTML='Stop 12 \u00b7 <b>Anna R.</b> \u00b7 PKG-48213<br>Exact point: <b>'+SAMPLE_LABEL+'</b>';
+ }else{
+  var href='https://www.openstreetmap.org/?mlat='+lat.toFixed(5)+'&mlon='+lng.toFixed(5)+'#map=18/'+lat.toFixed(5)+'/'+lng.toFixed(5);
+  document.getElementById('cdata').innerHTML='Stop 12 \u00b7 <b>Anna R.</b> \u00b7 PKG-48213<br>Exact point: <b>'+p+'</b> \u00b7 <a href="'+href+'" id="extmap" target="_blank" rel="noopener">open map</a>';
+  document.getElementById('extmap').addEventListener('click',function(ev){ev.preventDefault();var ok=window.confirm('This opens an external map site and shares the point you chose on the map. Continue?');if(ok)window.open(this.href,'_blank','noopener')});
+ }
  await wait(900);tl('s5');var d=document.getElementById('deliver');d.disabled=false;
- d.onclick=async function(){d.disabled=true;BS.t('/step/delivered','Delivered');tl('s6');await wait(500);add('\ud83d\udce6 Delivered! Thank you, Anna.','b');opts.innerHTML='';var r=document.createElement('button');r.textContent='\u21BA Run the simulation again';r.onclick=reset;opts.appendChild(r)}});
+ d.onclick=async function(){d.disabled=true;BS.t('/step/delivered','Delivered');tl('s6');await wait(500);add('\ud83d\udce6 Delivered! Thank you, Anna.','b');opts.innerHTML='';var r=document.createElement('button');r.type='button';r.textContent='\u21BA Run the simulation again';r.onclick=reset;opts.appendChild(r)}});
 </script><script src="/bolla-analytics.js" defer></script></body></html>
