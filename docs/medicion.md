@@ -49,7 +49,7 @@ Náutica, náutica-cat, `/es/` y concesionarios siguen metiendo `p` como tramo d
 
 ## Inventario
 
-652 demos cuentan. 405 tienen al menos un uso. 247 solo tienen la visita. 47 redirecciones no cargan el contador. La portada tampoco.
+661 demos cuentan. 405 tienen al menos un uso. 256 solo tienen la visita. 48 redirecciones no cargan el contador. La portada tampoco.
 
 En la columna Visita, `{p}` es la etiqueta saneada y solo se añade cuando existe. `|` separa la ruta sin etiqueta y la ruta con etiqueta cuando `p` es un tramo, no una búsqueda.
 
@@ -267,6 +267,7 @@ En la columna Visita, `{p}` es la etiqueta saneada y solo se añade cuando exist
 | /es-umbria-ribera/ | /es-umbria-ribera-demo/?p={p} | /es-umbria-ribera-demo/chat?p={p} · Chat replay; /es-umbria-ribera-demo/book?p={p} · Demo reserva |
 | /es-veterinaria/ | /es-veterinaria/?p={p} | /es-veterinaria/chat/{button}?p={p} · Chat {…}; /es-veterinaria/chat/replay?p={p} · Chat replay; /es-veterinaria/solicitud/confirmar?p={p} · Demo solicitud; /es-veterinaria/informe/{id}?p={p} · Informe {…} |
 | /es/ | /demo-es-general \| /{p}/demo-es-general | solo visita |
+| /estetica-pro/es/ | /bolla-demo-estetica-pro/es/?p={p} | solo visita |
 | /expert-mobiles/ | /bolla-demo-expert-mobiles/?p={p} | solo visita |
 | /expresiva-cejas-pestanas/ | /bolla-demo-expresiva-cejas-pestanas/?p={p} | solo visita |
 | /fahrschule-ch/de/ | /bolla-demo-fahrschule-ch/de/?p={p} | /bolla-demo-fahrschule-ch/de/chat/{button}?p={p} · script-option; /bolla-demo-fahrschule-ch/de/request/confirm?p={p} · Demo-Anfrage |
@@ -362,6 +363,14 @@ En la columna Visita, `{p}` es la etiqueta saneada y solo se añade cuando exist
 | /inktuitive-tattoo/ | /bolla-demo-inktuitive-tattoo/?p={p} | solo visita |
 | /inmobiliaria-abrapar-py/ | /inmobiliaria-abrapar-py/?p={p} | solo visita |
 | /inmobiliaria-esteche-py/ | /inmobiliaria-esteche-py/?p={p} | solo visita |
+| /inmobiliaria-v1/de/ | /bolla-demo-inmobiliaria-v1/?p={p} | solo visita |
+| /inmobiliaria-v1/es/ | /bolla-demo-inmobiliaria-v1/?p={p} | solo visita |
+| /inmobiliaria-v1/ | /bolla-demo-inmobiliaria-v1/?p={p} | solo visita |
+| /inmobiliaria-v1/it/ | /bolla-demo-inmobiliaria-v1/?p={p} | solo visita |
+| /inmobiliaria-v2/de/ | /bolla-demo-inmobiliaria-v2/?p={p} | solo visita |
+| /inmobiliaria-v2/es/ | /bolla-demo-inmobiliaria-v2/?p={p} | solo visita |
+| /inmobiliaria-v2/ | /bolla-demo-inmobiliaria-v2/?p={p} | solo visita |
+| /inmobiliaria-v2/it/ | /bolla-demo-inmobiliaria-v2/?p={p} | solo visita |
 | /inmobiliaria/de/ | /bolla-demo-inmobiliaria/?p={p} | solo visita |
 | /inmobiliaria/es/ | /bolla-demo-inmobiliaria/?p={p} | solo visita |
 | /inmobiliaria/ | /bolla-demo-inmobiliaria/?p={p} | solo visita |
@@ -712,6 +721,6 @@ En la columna Visita, `{p}` es la etiqueta saneada y solo se añade cuando exist
 
 La portada `/` es el letrero del servidor.
 
-Redirecciones (47), conservan la búsqueda y el hash, y no cargan el contador: `/aesthetik-ch/`, `/ausfluege-ch/`, `/barber/`, `/bergbahn-ch/`, `/canyoning-ch/`, `/charter-de/`, `/charter-intl/`, `/charter/`, `/coiffeur-ch/`, `/concesionarios/`, `/dentist-intl/`, `/dentist/`, `/fahrschule-ch/`, `/ferienwohnung-ch/`, `/fitness-ch/`, `/garage-ch/`, `/garage/`, `/gastro-gruppe/`, `/hair-salon/`, `/hotel-ch/`, `/hotel-de/`, `/hotel/`, `/immobilien-ch/`, `/industrie-de/`, `/marina-pirita/`, `/movers/`, `/musikschule-ch/`, `/optician/`, `/optiker-ch/`, `/paragliding-ch/`, `/physio-ch/`, `/physio/`, `/real-estate/`, `/restaurant-ch/`, `/restaurant-de/`, `/restaurant/`, `/schifffahrt-ch/`, `/skischule-ch/`, `/skiverleih-ch/`, `/tierarzt-ch/`, `/tourismus-berlin/`, `/umzug-ch/`, `/velomiete-ch/`, `/velowerkstatt-ch/`, `/vet/`, `/video/comunidad-argentina/`, `/zahnarzt-ch/`.
+Redirecciones (48), conservan la búsqueda y el hash, y no cargan el contador: `/aesthetik-ch/`, `/ausfluege-ch/`, `/barber/`, `/bergbahn-ch/`, `/canyoning-ch/`, `/charter-de/`, `/charter-intl/`, `/charter/`, `/coiffeur-ch/`, `/concesionarios/`, `/dentist-intl/`, `/dentist/`, `/estetica-pro/`, `/fahrschule-ch/`, `/ferienwohnung-ch/`, `/fitness-ch/`, `/garage-ch/`, `/garage/`, `/gastro-gruppe/`, `/hair-salon/`, `/hotel-ch/`, `/hotel-de/`, `/hotel/`, `/immobilien-ch/`, `/industrie-de/`, `/marina-pirita/`, `/movers/`, `/musikschule-ch/`, `/optician/`, `/optiker-ch/`, `/paragliding-ch/`, `/physio-ch/`, `/physio/`, `/real-estate/`, `/restaurant-ch/`, `/restaurant-de/`, `/restaurant/`, `/schifffahrt-ch/`, `/skischule-ch/`, `/skiverleih-ch/`, `/tierarzt-ch/`, `/tourismus-berlin/`, `/umzug-ch/`, `/velomiete-ch/`, `/velowerkstatt-ch/`, `/vet/`, `/video/comunidad-argentina/`, `/zahnarzt-ch/`.
 
 Retiradas (4), la URL sigue publicada con un aviso de no disponible y no carga el contador: `/da-serafino-food-cost/`, `/garage-crotta-lugano/voce/`, `/la-tavernetta-porto-taverna/`, `/voz/lagoon42/`.
