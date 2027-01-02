@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Clinica Bestwell · Demo Bolla Studio</title>
+<meta name="description" content="Demo personalizzata per Clinica Bestwell: assistente 24/7, agenda Cagliari e Sassari, inbox, promemoria e cruscotto. Dati di esempio.">
+<link rel="canonical" href="https://demo.bollastudio.com/bestwell/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BOLLA STUDIO">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Clinica Bestwell · Demo Bolla Studio">
+<meta property="og:description" content="Demo personalizzata per Clinica Bestwell: assistente 24/7, agenda Cagliari e Sassari, inbox, promemoria e cruscotto. Dati di esempio.">
+<meta property="og:url" content="https://demo.bollastudio.com/bestwell/">
+<meta property="og:image" content="https://demo.bollastudio.com/bestwell/og.jpg">
+<meta property="og:image:secure_url" content="https://demo.bollastudio.com/bestwell/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Demo Clinica Bestwell con agenda delle sedi di Cagliari e Sassari">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Clinica Bestwell · Demo Bolla Studio">
+<meta name="twitter:description" content="Demo personalizzata per Clinica Bestwell: assistente 24/7, agenda Cagliari e Sassari, inbox, promemoria e cruscotto. Dati di esempio.">
+<meta name="twitter:image" content="https://demo.bollastudio.com/bestwell/og.jpg">
+<meta name="twitter:image:alt" content="Demo Clinica Bestwell con agenda delle sedi di Cagliari e Sassari">
+<link rel="stylesheet" href="assets/app.css">
+<!-- GoatCounter (BOLLA STUDIO): page /bolla-demo-bestwell/?p=<tag>; events under /bolla-demo-bestwell/...; ?internal=1 or ?owner=1 -> localStorage skipgc=t, nothing counted or loaded (?internal=0 resets) -->
+<script>
+(function(){
+ var BASE='/bolla-demo-bestwell';
+ var m=(location.search+location.hash).match(/[?&#]internal=([01])/);
+ var mo=(location.search+location.hash).match(/[?&#]interno=([01])/);
+ var mw=(location.search+location.hash).match(/[?&#]owner=([01])/);
+ var bollaOff=false;
+ function bollaCookie(on){try{var secure="";try{if(location.protocol==="https:")secure="; Secure";}catch(e){}document.cookie=on?"bolla_internal=1; Path=/; Max-Age=34560000; SameSite=Lax"+secure:"bolla_internal=; Path=/; Max-Age=0; SameSite=Lax";}catch(e){}}
+ function bollaStore(on){try{if(on)localStorage.setItem("skipgc","t");else localStorage.removeItem("skipgc");}catch(e){}bollaCookie(on);}
+ try{var qh=location.search+location.hash;var ia=m?qh.lastIndexOf("internal="):-1;var io=mo?qh.lastIndexOf("interno="):-1;var iw=mw?qh.lastIndexOf("owner="):-1;if(ia>=0||io>=0||iw>=0){var pick=m;var at=ia;if(io>at){pick=mo;at=io;}if(iw>at){pick=mw;at=iw;}var bollaOn=pick[1]==="1";bollaOff=!bollaOn;bollaStore(bollaOn);}}catch(e){}
+ var internal=false;try{internal=localStorage.getItem("skipgc")==="t";}catch(e){}
+ try{if(!internal&&/(?:^|; )bolla_internal=1(?:;|$)/.test(document.cookie||"")){internal=true;try{localStorage.setItem("skipgc","t");}catch(e){}}else if(internal)bollaCookie(true);}catch(e){}
+ var bollaAudit="";try{var bollaPm=location.search.match(/[?&]p=([^&#]*)/)||location.search.match(/[?&]link_id=([^&#]*)/);if(bollaPm)bollaAudit=decodeURIComponent(bollaPm[1]).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60);}catch(e){}if(bollaAudit.indexOf("bmaudit-")===0){internal=true;if(!bollaOff)bollaStore(true);}
+ var sm=location.search.match(/[?&]p=([^&#]*)/);
+ var tag=sm?decodeURIComponent(sm[1]).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60):"";
+ var q=[]; window.bsTrack=function(sub,title){ if(internal) return;
+   var ep=BASE+sub+(tag?'?p='+tag:'');if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:ep,title:title||sub,event:true}); else q.push([ep,title||sub]); };
+ if(internal) return;
+ window.goatcounter={no_onload:true};
+ var s=document.createElement("script"); s.async=true; s.src="https://gc.zgo.at/count.js";
+ s.setAttribute("data-goatcounter","https://bollastudio.goatcounter.com/count");
+ s.onload=function(){ try{ window.goatcounter.count({path:BASE+'/'+(tag?'?p='+tag:''),title:'bestwell demo'});
+   q.forEach(function(e){window.goatcounter.count({path:e[0],title:e[1],event:true});}); q=[]; }catch(e){} };
+ document.head.appendChild(s);
+})();
+</script>
+</head>
+<body>
+<div class="banner">Demo personalizzata di <a href="https://bollastudio.com">Bolla Studio</a> per Clinica Bestwell. Dati di esempio, nessun invio reale. <a href="https://linkedin.com/in/marcelo-bolla-ai">LinkedIn</a>.</div>
+<header class="app-top">
+  <div class="top-row">
+    <a class="brand" href="#home"><span class="mark">B</span><span><b>Clinica Bestwell</b><span>Cagliari · Sassari · demo</span></span></a>
+    <div class="tools">
+      <button class="icon-btn" id="noteBtn" type="button" aria-label="Avvisi">Avvisi<span class="badge" id="noteCount"></span></button>
+      <button class="icon-btn" id="resetBtn" type="button">↺</button>
+    </div>
+  </div>
+  <nav class="tabs">
+    <a href="#home" data-view="home">Panoramica</a>
+    <a href="#assist" data-view="assist">Assistente</a>
+    <a href="#agenda" data-view="agenda">Agenda</a>
+    <a href="#inbox" data-view="inbox">Inbox</a>
+    <a href="#reminders" data-view="reminders">Promemoria</a>
+    <a href="#followup" data-view="followup">Follow-up</a>
+    <a href="#callback" data-view="callback">Richiamate</a>
+    <a href="#reactivate" data-view="reactivate">Riattivazione</a>
+    <a href="#morning" data-view="morning">Cruscotto</a>
+  </nav>
+</header>
+<main id="app">
+  <section class="view" id="home"></section>
+  <section class="view" id="assist"></section>
+  <section class="view" id="agenda"></section>
+  <section class="view" id="inbox"></section>
+  <section class="view" id="reminders"></section>
+  <section class="view" id="followup"></section>
+  <section class="view" id="callback"></section>
+  <section class="view" id="reactivate"></section>
+  <section class="view" id="morning"></section>
+</main>
+<aside class="drawer" id="drawer" hidden></aside>
+<div class="toast" id="toast" hidden></div>
+<footer>BOLLA STUDIO · <a href="https://bollastudio.com">bollastudio.com</a> · <a href="https://linkedin.com/in/marcelo-bolla-ai">LinkedIn</a> · demo, non un servizio clinico</footer>
+<script src="assets/app.js"></script>
+<script src="/bolla-analytics.js" defer></script>
+</body>
+</html>
