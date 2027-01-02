@@ -1,8 +1,8 @@
 (function () {
-  const KEY = "bolla-bestwell-demo-v1";
+  const KEY = "bolla-bestwell-demo-v2";
   const drawer = document.getElementById("drawer");
   const toastEl = document.getElementById("toast");
-  const views = ["home", "assist", "agenda", "inbox", "reminders", "followup", "callback", "reactivate", "morning"];
+  const views = ["home", "assist", "agenda", "inbox", "reminders", "followup", "callback", "reactivate"];
 
   const treatments = [
     { id: "body", name: "Body Mapping / Lipo Advance", siteHint: "Prima visita di valutazione" },
@@ -25,7 +25,7 @@
     inbox: [
       { id: "th1", channel: "Sito", name: "Richiesta serale", site: "cagliari", topic: "Check-up cutaneo", status: "assistant", messages: ["Vorrei un appuntamento la settimana prossima."] },
       { id: "th2", channel: "WhatsApp", name: "Messaggio fuori orario", site: "sassari", topic: "Orari", status: "assistant", messages: ["Siete aperti sabato?"] },
-      { id: "th3", channel: "Instagram", name: "Domanda clinica", site: "cagliari", topic: "Indicazione medica", status: "handoff", messages: ["Posso fare il trattamento se prendo questo farmaco?"] },
+      { id: "th3", channel: "Instagram", name: "Messaggio Instagram", site: "cagliari", topic: "Indicazione medica", status: "handoff", messages: ["Posso fare il trattamento se prendo questo farmaco?"] },
     ],
     slots: {
       cagliari: [
@@ -61,11 +61,11 @@
       { id: "d2", who: "Esempio H.", last: "Seduta tatuaggio da fissare di nuovo", messages: 1, stop: false },
       { id: "d3", who: "Esempio I.", last: "Ha scritto STOP", messages: 1, stop: true },
     ],
-    notifications: [{ id: "n1", text: "Domanda clinica passata al team", read: false, at: "21:12" }],
+    notifications: [{ id: "n1", text: "Richiesta passata al team medico", read: false, at: "21:12" }],
     selectedThread: "th1",
     bookSite: "cagliari",
     bookTreatment: "skin",
-    lastReply: "",
+    lastChat: null,
   });
 
   let state = load();
@@ -104,8 +104,15 @@
     const n = state.notifications.filter((item) => !item.read).length;
     document.getElementById("noteCount").textContent = n ? String(n) : "";
   }
+  function esc(value) {
+    return String(value).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  }
+  function countLabel(n, one, many) {
+    return n === 1 ? one : many;
+  }
   function route() {
     const hash = (location.hash || "#home").slice(1);
+    if (hash === "morning") return "home";
     return views.includes(hash) ? hash : "home";
   }
   function go(view) { location.hash = view; }
@@ -117,16 +124,20 @@
     ({
       home: renderHome, assist: renderAssist, agenda: renderAgenda, inbox: renderInbox,
       reminders: renderReminders, followup: renderFollowup, callback: renderCallback,
-      reactivate: renderReactivate, morning: renderMorning,
+      reactivate: renderReactivate,
     })[view]();
     paintBadge();
     window.scrollTo(0, 0);
+    document.documentElement.scrollLeft = 0;
+    document.body.scrollLeft = 0;
   }
 
   function renderHome() {
     const el = document.getElementById("home");
-    const openLeads = state.leads.filter((l) => l.status === "open").length;
+    const openLeads = state.leads.filter((l) => l.status === "open");
     const free = [...state.slots.cagliari, ...state.slots.sassari].filter((s) => !s.taken).length;
+    const handoffs = state.inbox.filter((t) => t.status === "handoff").length;
+    const followOpen = state.followups.filter((f) => !f.done);
     el.innerHTML = `
       <section class="hero">
         <img src="assets/img/hero.webp" alt="">
@@ -141,16 +152,22 @@
         </div>
       </section>
       <div class="grid g4">
-        <div class="card kpi"><b>${openLeads}</b><span>Lead da richiamare</span></div>
-        <div class="card kpi"><b>${free}</b><span>Slot liberi di esempio</span></div>
-        <div class="card kpi"><b>${state.inbox.filter((t) => t.status === "handoff").length}</b><span>Passaggi al team</span></div>
-        <div class="card kpi"><b>${state.followups.filter((f) => !f.done).length}</b><span>Follow-up aperti</span></div>
+        <div class="card kpi"><b>${openLeads.length}</b><span>${countLabel(openLeads.length, "Lead da richiamare", "Lead da richiamare")}</span></div>
+        <div class="card kpi"><b>${free}</b><span>${countLabel(free, "Slot libero di esempio", "Slot liberi di esempio")}</span></div>
+        <div class="card kpi"><b>${handoffs}</b><span>${countLabel(handoffs, "Passaggio al team", "Passaggi al team")}</span></div>
+        <div class="card kpi"><b>${followOpen.length}</b><span>${countLabel(followOpen.length, "Follow-up aperto", "Follow-up aperti")}</span></div>
       </div>
       <div class="sites" style="margin-top:12px">
-        <article class="card"><img src="assets/img/consult.webp" alt=""><h3>Cagliari</h3><p class="muted">${sites.cagliari.address}</p><p class="small">Lunedì–venerdì 9:00–18:00</p></article>
-        <article class="card"><img src="assets/img/sassari.webp" alt=""><h3>Sassari</h3><p class="muted">${sites.sassari.address}</p><p class="small">Orario da confermare con la clinica</p></article>
+        <article class="card"><img src="assets/img/consult.webp" alt=""><h3>Cagliari</h3><p class="muted">${sites.cagliari.address}</p><p class="small">Lunedì–venerdì 9:00–18:00</p><p class="caption">Immagine illustrativa</p></article>
+        <article class="card"><img src="assets/img/sassari.webp" alt=""><h3>Sassari</h3><p class="muted">${sites.sassari.address}</p><p class="small">Ricevimento su appuntamento</p><p class="caption">Immagine illustrativa</p></article>
       </div>
-      <div class="card" style="margin-top:12px"><h2>Demo</h2><p class="muted">Tutto resta nel browser. Nomi, slot e messaggi sono esempi. Nessun messaggio reale viene inviato. L'assistente non dà consigli medici e non indica risultati.</p></div>`;
+      <div class="card" style="margin-top:12px"><h2>Stamattina</h2>
+        <p class="muted">Cosa resta aperto per la direzione: richiami, promemoria e controlli.</p>
+        ${openLeads.map((l) => `<p class="small">Da richiamare: ${esc(l.name)}</p>`).join("")}
+        ${state.reminders.filter((r) => !r.sent).map((r) => `<p class="small">Promemoria da inviare: ${esc(r.who)}</p>`).join("")}
+        ${followOpen.map((f) => `<p class="small">Follow-up: ${esc(f.who)} · ${esc(f.phase)}</p>`).join("")}
+        <p class="small muted">Dati di esempio. Le immagini sono illustrative. Nessun messaggio reale viene inviato.</p>
+      </div>`;
     el.classList.add("on");
   }
 
@@ -159,19 +176,20 @@
     el.innerHTML = `<div class="grid g2">
       <div class="phone">
         <div class="phone-head"><b>Clinica Bestwell</b><span>21:40 · chat</span></div>
-        <div class="chat" id="chat">${state.chat.map((m) => `<div class="msg ${m.who}">${m.text}</div>`).join("")}</div>
-        <div class="row" id="chips">
-          <button class="btn ghost" data-prompt="orari">Orari e sedi</button>
-          <button class="btn ghost" data-prompt="checkup">Check-up cutaneo</button>
-          <button class="btn ghost" data-prompt="clinica">Domanda clinica</button>
-          <button class="btn ghost" data-prompt="prenota">Vorrei prenotare</button>
+        <div class="chat" id="chat">${state.chat.map((m) => `<div class="msg ${m.who}">${esc(m.text)}</div>`).join("")}</div>
+        <div class="chips" id="chips">
+          <button class="btn ghost" data-prompt="orari">Quali sono gli orari?</button>
+          <button class="btn ghost" data-prompt="checkup">Vorrei un check-up cutaneo</button>
+          <button class="btn ghost" data-prompt="clinica">Posso farlo se prendo questo farmaco?</button>
+          <button class="btn ghost" data-prompt="prenota">Vorrei prenotare una visita</button>
         </div>
-        <form class="composer" id="chat-form"><input id="chat-input" maxlength="240" placeholder="Scrivi come farebbe un paziente" autocomplete="off"><button class="btn warm" type="submit">Invia</button></form>
+        <form class="composer" id="chat-form"><input id="chat-input" maxlength="240" placeholder="Scriva un messaggio" autocomplete="off"><button class="btn warm" type="submit">Invia</button></form>
       </div>
-      <div class="card"><h2>Assistente 24/7</h2>
-        <p class="muted">La reception risponde su sedi, orari e prime visite. Le domande cliniche passano al team.</p>
-        <p>${state.lastReply || "Nessuna risposta ancora in questa sessione."}</p>
-        <img class="shot" src="assets/img/corridor.webp" alt="">
+      <div class="card"><h2>Scheda della richiesta</h2>
+        <p class="muted">Si aggiorna mentre la reception risponde.</p>
+        <div class="live-step"><span class="small muted">Messaggio</span><b>${state.lastChat ? esc(state.lastChat.question) : "In attesa del primo messaggio"}</b></div>
+        <div class="live-step"><span class="small muted">Risposta della reception</span><p>${state.lastChat ? esc(state.lastChat.reply) : "La risposta compare qui"}</p></div>
+        <div class="live-step"><span class="small muted">Esito</span><b>${state.lastChat ? esc(state.lastChat.outcome) : "Nessuna richiesta ancora"}</b></div>
       </div></div>`;
     el.classList.add("on");
     const chat = document.getElementById("chat");
@@ -180,8 +198,8 @@
 
   function replyFor(text) {
     const lower = text.toLowerCase();
-    if (/farmac|dolor|diagnos|posso fare|controindic|sintom/.test(lower)) {
-      return { text: "Su questo la metto subito in contatto con il team medico. Loro possono risponderle in modo preciso.", handoff: true, topic: "Domanda clinica" };
+    if (/farmac|dolor|diagnos|posso far|controindic|sintom/.test(lower)) {
+      return { text: "Su questo la metto subito in contatto con il team medico. Loro possono risponderle in modo preciso.", handoff: true, topic: "Indicazione medica" };
     }
     if (/orari|sabato|domenica|sede|cagliari|sassari|dove/.test(lower)) {
       return { text: "A Cagliari siamo in Via Nuoro 10, dal lunedì al venerdì dalle 9 alle 18. A Sassari la sede è in Via Porcellana 9. Se scrive ora, prendo io la richiesta.", handoff: false, topic: "Orari e sedi" };
@@ -204,7 +222,7 @@
     const reply = replyFor(text);
     state.chat.push({ who: "out", text });
     state.chat.push({ who: "in", text: reply.text });
-    state.lastReply = reply.text;
+    state.lastChat = { question: text, reply: reply.text, outcome: reply.handoff ? "Passata al team medico" : "Resta in reception · " + reply.topic };
     state.inbox.unshift({
       id: "th-" + Date.now(),
       channel: "Chat",
@@ -214,7 +232,7 @@
       status: reply.handoff ? "handoff" : "assistant",
       messages: [text, reply.text],
     });
-    if (reply.handoff) notify("Domanda clinica passata al team");
+    if (reply.handoff) notify("Richiesta passata al team medico");
     else notify("Nuova richiesta in inbox");
     save();
     track(reply.handoff ? "handoff" : "assist-reply");
@@ -329,32 +347,12 @@
     el.classList.add("on");
   }
 
-  function renderMorning() {
-    const el = document.getElementById("morning");
-    const openLeads = state.leads.filter((l) => l.status === "open");
-    const handoff = state.inbox.filter((t) => t.status !== "assistant");
-    el.innerHTML = `<div class="card"><h2>Cruscotto del mattino</h2>
-      <p class="muted">Riepilogo per la direzione: lead, visite e conversazioni ancora aperte.</p>
-      <div class="grid g4">
-        <div class="kpi"><b>${state.leads.length}</b><span>Lead in coda</span></div>
-        <div class="kpi"><b>${state.leads.filter((l) => l.status !== "open").length}</b><span>Contattati</span></div>
-        <div class="kpi"><b>${state.bookings.length}</b><span>Visite fissate</span></div>
-        <div class="kpi"><b>${handoff.length}</b><span>Conversazioni al team</span></div>
-      </div>
-      <h3 style="margin-top:16px">Da gestire</h3>
-      ${openLeads.map((l) => `<p class="small">Lead aperto: ${l.name}</p>`).join("") || `<p class="muted">Nessun lead aperto.</p>`}
-      ${state.reminders.filter((r) => !r.sent).map((r) => `<p class="small">Promemoria da inviare: ${r.who}</p>`).join("")}
-      ${state.followups.filter((f) => !f.done).map((f) => `<p class="small">Follow-up: ${f.who} · ${f.phase}</p>`).join("")}
-    </div>`;
-    el.classList.add("on");
-  }
-
   document.body.addEventListener("click", (event) => {
     const goBtn = event.target.closest("[data-go]");
     if (goBtn) { go(goBtn.dataset.go); track(goBtn.dataset.go); }
     const promptBtn = event.target.closest("[data-prompt]");
     if (promptBtn) {
-      const map = { orari: "Quali sono gli orari e le sedi?", checkup: "Vorrei un check-up cutaneo", clinica: "Posso fare il trattamento se prendo questo farmaco?", prenota: "Vorrei prenotare una visita" };
+      const map = { orari: "Quali sono gli orari?", checkup: "Vorrei un check-up cutaneo", clinica: "Posso farlo se prendo questo farmaco?", prenota: "Vorrei prenotare una visita" };
       answer(map[promptBtn.dataset.prompt]);
     }
     const slotBtn = event.target.closest("[data-slot]");

@@ -1,7 +1,7 @@
 (function () {
   const pack = JSON.parse(document.getElementById("pack").textContent);
   const t = pack.t;
-  const KEY = "bolla-industria-pro-v1-" + pack.lang;
+  const KEY = "bolla-industria-pro-v2-" + pack.lang;
   const drawer = document.getElementById("drawer");
   const toastEl = document.getElementById("toast");
   const seed = () => JSON.parse(JSON.stringify(pack.seed));
@@ -28,6 +28,9 @@
     toastEl.textContent = text;
     clearTimeout(toast.timer);
     toast.timer = setTimeout(() => { toastEl.hidden = true; }, 2400);
+  }
+  function esc(value) {
+    return String(value).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
   }
   function money(value) {
     const n = Number(value);
@@ -68,6 +71,8 @@
     ({ home: renderHome, stock: renderStock, quotes: renderQuotes, orders: renderOrders, crm: renderCrm, assist: renderAssist })[view]();
     paintBadge();
     window.scrollTo(0, 0);
+    document.documentElement.scrollLeft = 0;
+    document.body.scrollLeft = 0;
   }
 
   function renderHome() {
@@ -96,8 +101,9 @@
         <div class="card"><h2>${t.today}</h2>
           ${state.tasks.map((task) => `<div class="check"><input type="checkbox" data-task="${task.id}" ${task.done ? "checked" : ""}><div><b>${task.title}</b><div class="small muted">${task.when}</div></div></div>`).join("")}
         </div>
-        <div class="card"><h2>${t.demoNoteTitle}</h2><p class="muted">${t.demoNote}</p>
-          <img class="shot" src="../assets/img/dock.webp" alt="">
+        <div class="card"><h2>${t.openOrdersTitle}</h2>
+          ${state.orders.filter((o) => o.status !== "delivered").map((o) => `<article class="lead"><b>${o.id}</b><div class="small">${o.account} · ${o.dest}</div><span class="pill">${t.orderStatus[o.status]}</span></article>`).join("")}
+          <p class="small muted">${t.demoNote}</p>
         </div>
       </div>`;
     el.classList.add("on");
@@ -197,13 +203,14 @@
     el.innerHTML = `<div class="grid g2">
       <div class="phone">
         <div class="phone-head"><b>${pack.company}</b><span>21:40 · WhatsApp</span></div>
-        <div class="chat" id="chat">${state.chat.map((m) => `<div class="msg ${m.who}">${m.text}</div>`).join("")}</div>
-        <div class="row" id="chips">${pack.prompts.map((p) => `<button class="btn ghost" data-prompt="${p.id}">${p.q}</button>`).join("")}</div>
+        <div class="chat" id="chat">${state.chat.map((m) => `<div class="msg ${m.who}">${esc(m.text)}</div>`).join("")}</div>
+        <div class="chips" id="chips">${pack.prompts.map((p) => `<button class="btn ghost" data-prompt="${p.id}">${esc(p.q)}</button>`).join("")}</div>
         <form class="composer" id="chat-form"><input id="chat-input" maxlength="240" placeholder="${t.placeholder}" autocomplete="off"><button class="btn warm" type="submit">${t.send}</button></form>
       </div>
-      <div class="card"><h2>${t.assistTitle}</h2><p class="muted">${t.assistLead}</p>
-        <div class="lead">${state.lastLead ? `<b>${state.lastLead.name}</b><p>${state.lastLead.need}</p>` : t.leadEmpty}</div>
-        <img class="shot" src="../assets/img/parts.webp" alt="">
+      <div class="card"><h2>${t.liveTitle}</h2><p class="muted">${t.liveLead}</p>
+        <div class="live-step"><span class="small muted">${t.liveAsk}</span><b>${state.lastChat ? esc(state.lastChat.question) : t.liveWait}</b></div>
+        <div class="live-step"><span class="small muted">${t.liveReply}</span><p>${state.lastChat ? esc(state.lastChat.reply) : t.liveWait}</p></div>
+        <div class="live-step"><span class="small muted">${t.liveNext}</span><b>${state.lastChat ? esc(state.lastChat.lead) : t.leadEmpty}</b>${state.lastChat ? `<div class="small muted">${esc(state.lastChat.need)}</div>` : ""}</div>
       </div></div>`;
     el.classList.add("on");
     const chat = document.getElementById("chat");
@@ -223,6 +230,7 @@
     const lead = { id: "lead-" + Date.now(), name: prompt.leadName, need: prompt.need, stage: "new" };
     const existing = state.leads.find((item) => item.name === lead.name);
     state.lastLead = existing || lead;
+    state.lastChat = { question: text, reply: prompt.a, lead: state.lastLead.name, need: state.lastLead.need };
     if (!existing) state.leads.unshift(lead);
     notify(t.leadArrived + " " + lead.name, "crm");
     save();
