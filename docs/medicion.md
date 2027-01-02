@@ -49,7 +49,7 @@ Náutica, náutica-cat, `/es/` y concesionarios siguen metiendo `p` como tramo d
 
 ## Inventario
 
-661 demos cuentan. 405 tienen al menos un uso. 256 solo tienen la visita. 48 redirecciones no cargan el contador. La portada tampoco.
+663 demos cuentan. 405 tienen al menos un uso. 258 solo tienen la visita. 48 redirecciones no cargan el contador. La portada tampoco.
 
 En la columna Visita, `{p}` es la etiqueta saneada y solo se añade cuando existe. `|` separa la ruta sin etiqueta y la ruta con etiqueta cuando `p` es un tramo, no una búsqueda.
 
@@ -267,7 +267,9 @@ En la columna Visita, `{p}` es la etiqueta saneada y solo se añade cuando exist
 | /es-umbria-ribera/ | /es-umbria-ribera-demo/?p={p} | /es-umbria-ribera-demo/chat?p={p} · Chat replay; /es-umbria-ribera-demo/book?p={p} · Demo reserva |
 | /es-veterinaria/ | /es-veterinaria/?p={p} | /es-veterinaria/chat/{button}?p={p} · Chat {…}; /es-veterinaria/chat/replay?p={p} · Chat replay; /es-veterinaria/solicitud/confirmar?p={p} · Demo solicitud; /es-veterinaria/informe/{id}?p={p} · Informe {…} |
 | /es/ | /demo-es-general \| /{p}/demo-es-general | solo visita |
+| /estetica-pro/de/ | /bolla-demo-estetica-pro/de/?p={p} | solo visita |
 | /estetica-pro/es/ | /bolla-demo-estetica-pro/es/?p={p} | solo visita |
+| /estetica-pro/it/ | /bolla-demo-estetica-pro/it/?p={p} | solo visita |
 | /expert-mobiles/ | /bolla-demo-expert-mobiles/?p={p} | solo visita |
 | /expresiva-cejas-pestanas/ | /bolla-demo-expresiva-cejas-pestanas/?p={p} | solo visita |
 | /fahrschule-ch/de/ | /bolla-demo-fahrschule-ch/de/?p={p} | /bolla-demo-fahrschule-ch/de/chat/{button}?p={p} · script-option; /bolla-demo-fahrschule-ch/de/request/confirm?p={p} · Demo-Anfrage |

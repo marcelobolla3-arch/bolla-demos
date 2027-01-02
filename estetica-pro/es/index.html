@@ -59,7 +59,10 @@
   <div class="top-row">
     <a class="brand" href="#home"><span class="mark" aria-hidden="true">V</span><span><b>Clínica Valnera</b><span>Medicina estética · clínica de ejemplo</span></span></a>
     <div class="langs" data-langs="es">
-      <button class="icon-btn" id="noteBtn" type="button" aria-label="Avisos">Avisos<span class="badge" id="noteCount"></span></button>
+      <a href="../es/" data-keep-query lang="es" aria-current="page">ES</a>
+      <a href="../it/" data-keep-query lang="it">IT</a>
+      <a href="../de/" data-keep-query lang="de-CH">DE</a>
+      <button class="icon-btn" id="noteBtn" type="button" aria-label="Avisos"><span class="note-word">Avisos</span><span class="badge" id="noteCount"></span></button>
       <button class="icon-btn" id="resetBtn" type="button" aria-label="Reiniciar demo">↺</button>
     </div>
   </div>
@@ -88,7 +91,7 @@
   "lang": "es",
   "locale": "es-ES",
   "clinic": "Clínica Valnera",
-  "readyLangs": ["es"],
+  "readyLangs": ["es", "it", "de"],
   "days": ["Martes", "Miércoles", "Jueves"],
   "slots": ["10:00", "12:30", "16:00", "18:30"],
   "interests": [
@@ -98,7 +101,7 @@
   ],
   "t": {
     "kicker": "Para la dirección de la clínica",
-    "heroTitle": "Quien escribe de noche recibe respuesta y sale con la primera visita reservada.",
+    "heroTitle": "Quien escribe de noche recibe respuesta al momento y reserva su primera visita.",
     "heroLead": "Recepción por WhatsApp a cualquier hora, la cita entra en la agenda y el presupuesto se sigue sin perseguirlo a mano.",
     "openAssist": "Abrir WhatsApp",
     "openBooking": "Pedir primera consulta",
@@ -136,6 +139,7 @@
     "bookingTitle": "Primera consulta",
     "bookingLead": "Elige el motivo, un día y una hora libre. La cita queda en la agenda.",
     "interest": "Motivo",
+    "interestLabel": "Interés",
     "patientName": "Nombre",
     "patientPlaceholder": "Nombre y apellidos",
     "pickDay": "Día",
@@ -175,7 +179,7 @@
     "resetDone": "Demo reiniciada",
     "stages": {
       "new": "Nuevo",
-      "consult": "Consulta pedida",
+      "consult": "Cita reservada",
       "quote": "Presupuesto enviado",
       "follow": "Seguimiento",
       "closed": "Cerrado"
@@ -190,8 +194,8 @@
   "prompts": [
     {
       "id": "night",
-      "match": "noche",
-      "q": "Escribo de noche. ¿Puedo pedir una primera consulta?",
+      "match": ["primera consulta", "noche"],
+      "q": "Hola, ¿podría pedir una primera consulta?",
       "a": "Buenas noches. Claro. Te dejo aquí los huecos libres más cercanos para la primera consulta. Elige el que mejor te venga.",
       "leadName": "Paciente de WhatsApp",
       "need": "Primera consulta pedida de noche",

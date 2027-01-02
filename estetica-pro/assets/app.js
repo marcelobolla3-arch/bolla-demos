@@ -69,6 +69,17 @@
     });
     return open.slice(0, limit || 3);
   }
+  function dayInText(day) {
+    if (pack.lang === "de") return day;
+    return String(day).charAt(0).toLocaleLowerCase(pack.locale) + String(day).slice(1);
+  }
+  function fill(template, values) {
+    return String(template).replace(/\{(\w+)\}/g, (_, key) => values[key] ?? "");
+  }
+  function promptMatches(prompt, lower) {
+    const keys = Array.isArray(prompt.match) ? prompt.match : [prompt.match];
+    return keys.some((key) => key && lower.includes(String(key).toLowerCase()));
+  }
 
   function route() {
     const hash = (location.hash || "#home").slice(1);
@@ -168,7 +179,7 @@
     return `<article class="lead">
       <b>${escapeHtml(lead.name)}</b>
       <dl>
-        <dt>Interés</dt><dd>${escapeHtml(lead.interest || lead.need)}</dd>
+        <dt>${escapeHtml(t.interestLabel || t.interest)}</dt><dd>${escapeHtml(lead.interest || lead.need)}</dd>
         <dt>${t.stage}</dt><dd>${escapeHtml(stageLabel(lead.stage))}</dd>
         <dt>${t.nextStep}</dt><dd>${escapeHtml(lead.next || t.nextDefault)}</dd>
       </dl>
@@ -358,12 +369,12 @@
     lead.interest = interestName(pending.interest);
     lead.need = lead.interest + " · " + pending.day + " " + pending.slot;
     lead.stage = "consult";
-    lead.next = t.nextAfterBook.replace("{day}", pending.day).replace("{slot}", pending.slot);
+    lead.next = fill(t.nextAfterBook, { day: dayInText(pending.day), slot: pending.slot });
     lead.channel = "WhatsApp";
     state.lastLead = lead;
     state.awaitingName = null;
     addChat("out", name);
-    addChat("in", t.bookedChat.replace("{name}", name).replace("{day}", pending.day).replace("{slot}", pending.slot));
+    addChat("in", fill(t.bookedChat, { name, day: dayInText(pending.day), slot: pending.slot }));
     notify(t.bookingArrived + " " + name, "agenda");
     save();
     track("booking/confirm");
@@ -390,13 +401,13 @@
       name,
       need: interestName(draft.interest) + " · " + draft.day + " " + draft.slot,
       interest: interestName(draft.interest),
-      next: t.nextAfterBook.replace("{day}", draft.day).replace("{slot}", draft.slot),
+      next: fill(t.nextAfterBook, { day: dayInText(draft.day), slot: draft.slot }),
       stage: "consult",
       channel: t.webChannel,
     };
     state.leads.unshift(lead);
     state.lastLead = lead;
-    state.lastBooking = t.bookOk.replace("{name}", name).replace("{interest}", interestName(draft.interest)).replace("{day}", draft.day).replace("{slot}", draft.slot);
+    state.lastBooking = fill(t.bookOk, { name, interest: interestName(draft.interest), day: dayInText(draft.day), slot: draft.slot });
     notify(t.bookingArrived + " " + name, "agenda");
     save();
     track("booking/confirm");
@@ -475,7 +486,7 @@
       return;
     }
     const lower = text.toLowerCase();
-    const prompt = pack.prompts.find((p) => lower.includes(p.match)) || pack.fallback;
+    const prompt = pack.prompts.find((p) => promptMatches(p, lower)) || pack.fallback;
     qualify({ ...prompt, q: text }, "");
   });
 
