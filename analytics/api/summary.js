@@ -19,14 +19,11 @@ export default async function handler(req, res) {
   const since = parseSince(url.searchParams.get("since"));
   const hideInternal = url.searchParams.get("internal") !== "1";
   const hideBots = url.searchParams.get("bots") !== "1";
+  const showTest = url.searchParams.get("test") === "1";
+  const prospect = (url.searchParams.get("prospect") || url.searchParams.get("p") || "").toLowerCase();
+  const demo = (url.searchParams.get("demo") || "").toLowerCase();
   try {
-    let visits = await loadVisits({ since, limit: 800 });
-    if (hideInternal) visits = visits.filter((visit) => !visit.internal);
-    if (hideBots) visits = visits.filter((visit) => !visit.bot);
-    const prospect = (url.searchParams.get("prospect") || "").toLowerCase();
-    const demo = (url.searchParams.get("demo") || "").toLowerCase();
-    if (prospect) visits = visits.filter((visit) => (visit.prospect || "") === prospect);
-    if (demo) visits = visits.filter((visit) => (visit.demo || "") === demo);
+    const visits = await loadVisits({ since, limit: 800, internal: !hideInternal, bots: !hideBots, test: showTest, prospect, demo });
     const byProspect = {};
     const byDemo = {};
     for (const visit of visits) {
@@ -70,6 +67,8 @@ export default async function handler(req, res) {
         durationMs: visit.durationMs,
         scroll: visit.scroll,
         clicks: (visit.clicks || []).length,
+        actions: (visit.clicks || []).slice(-15).map((click) => [click.kind, click.label].filter(Boolean).join(": ")),
+        pages: visit.paths || [],
         kind: visit.kind,
       })),
       prospects: Object.values(byProspect).map((row) => ({

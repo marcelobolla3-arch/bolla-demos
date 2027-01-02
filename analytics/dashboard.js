@@ -109,6 +109,6 @@ fetch("/api/visits", { credentials: "same-origin" }).then((res) => {
     loginEl.hidden = true;
     appEl.hidden = false;
     load();
-    setInterval(load, 20000);
+    setInterval(() => { if (!document.hidden) load(); }, 60000);
   }
 });

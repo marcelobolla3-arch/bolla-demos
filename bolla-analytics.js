@@ -13,6 +13,8 @@
   var clicks = [];
   var visitId = "";
   var sentLeave = 0;
+  var lastSig = "";
+  var flushTimer = 0;
 
   function storeGet(kind, key) {
     try { return window[kind].getItem(key); } catch (e) { return null; }
@@ -131,7 +133,14 @@
     return body;
   }
 
-  function send(extra) {
+  function send(extra, force) {
+    // Own devices (?internal=1 / owner=1) send nothing: no request, no storage.
+    if (isInternal()) return;
+    tick();
+    // Skip a send when nothing new happened since the last one.
+    var sig = clicks.length + "|" + depth() + "|" + Math.round(visibleMs / 15000) + "|" + location.pathname;
+    if (!force && sig === lastSig) return;
+    lastSig = sig;
     var body = JSON.stringify(payload(extra));
     try {
       if (navigator.sendBeacon) {
@@ -167,7 +176,9 @@
     var info = clickKind(event.target);
     if (!info) return;
     clicks.push({ t: Date.now(), kind: info.kind, label: info.label });
-    send();
+    // Contact clicks go out at once; other clicks are grouped in one send every 10 s.
+    if (info.kind === "whatsapp" || info.kind === "telefono" || info.kind === "email") { send(null, true); return; }
+    if (!flushTimer) flushTimer = setTimeout(function () { flushTimer = 0; send(); }, 10000);
   }
 
   function onScroll() {
@@ -195,7 +206,7 @@
 
   var start = function () {
     try {
-      send();
+      send(null, true);
       document.addEventListener("click", onClick, true);
       window.addEventListener("scroll", onScroll, { passive: true });
       document.addEventListener("visibilitychange", function () {
