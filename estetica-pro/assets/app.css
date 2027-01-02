@@ -39,7 +39,8 @@ a { color: var(--accent-2); }
 .app-top { position: sticky; top: 0; z-index: 20; background: rgba(255, 253, 249, 0.96); border-bottom: 1px solid var(--line); }
 .top-row { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
 .brand { display: flex; gap: 10px; align-items: center; text-decoration: none; color: inherit; min-width: 0; }
-.mark { width: 40px; height: 40px; border-radius: 12px; background: #234640; color: #fffdf8; display: grid; place-items: center; font-family: var(--serif); font-size: 20px; line-height: 1; }
+.mark { width: 40px; height: 40px; border-radius: 12px; background: #234640; color: #fff; display: grid; place-items: center; font-family: var(--serif); font-size: 20px; line-height: 1; }
+.brand .mark { color: #fff; }
 .brand b { display: block; font-family: var(--serif); font-size: 22px; line-height: 1; font-weight: 400; }
 .brand span { color: var(--muted); font-size: 12px; }
 .langs { display: flex; gap: 6px; margin-left: auto; align-items: center; }
@@ -130,10 +131,14 @@ footer { color: var(--muted); font-size: 12px; text-align: center; padding: 8px 
   .quote-table tr { border-bottom: 1px solid var(--line); padding: 10px 0; }
   .quote-table td { border: 0; padding: 3px 0; }
   .quote-table td:last-child { padding-top: 8px; }
-  .top-row { flex-wrap: wrap; align-items: flex-start; }
-  .brand { width: 100%; }
-  .brand b { white-space: nowrap; }
-  .langs { margin-left: 0; width: 100%; flex-wrap: wrap; }
+  .top-row { flex-wrap: nowrap; align-items: center; gap: 8px; padding: 8px 10px; }
+  .brand { width: auto; flex: 1 1 auto; min-width: 0; gap: 8px; }
+  .brand b { white-space: nowrap; font-size: 16px; overflow: hidden; text-overflow: ellipsis; }
+  .brand span span { display: none; }
+  .mark { width: 32px; height: 32px; border-radius: 10px; font-size: 16px; }
+  .langs { margin-left: 0; width: auto; flex: none; flex-wrap: nowrap; gap: 4px; }
+  .langs a, .icon-btn { min-width: 32px; min-height: 32px; padding: 0 8px; font-size: 12px; }
+  .note-word { display: none; }
   .hero { min-height: 0; }
   .hero h1 { font-size: 30px; }
   .hero .in { padding: 18px; }
