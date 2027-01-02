@@ -1,7 +1,7 @@
 (function () {
   const pack = JSON.parse(document.getElementById("pack").textContent);
   const t = pack.t;
-  const KEY = "bolla-estetica-pro-v1-" + pack.lang;
+  const KEY = "bolla-estetica-pro-v2-" + pack.lang;
   const app = document.getElementById("app");
   const drawer = document.getElementById("drawer");
   const toastEl = document.getElementById("toast");
@@ -18,7 +18,7 @@
       const raw = localStorage.getItem(KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed && parsed.leads && parsed.quotes && parsed.bookings) return parsed;
+        if (parsed && parsed.leads && parsed.quotes && parsed.bookings && parsed.chat) return parsed;
       }
     } catch (e) {}
     return seed();
@@ -33,7 +33,7 @@
     toastEl.hidden = false;
     toastEl.textContent = text;
     clearTimeout(toast.timer);
-    toast.timer = setTimeout(() => { toastEl.hidden = true; }, 2600);
+    toast.timer = setTimeout(() => { toastEl.hidden = true; }, 2400);
   }
   function nowLabel() {
     return new Date().toLocaleString(pack.locale, { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
@@ -59,6 +59,15 @@
   }
   function taken(day, slot) {
     return state.bookings.some((item) => item.day === day && item.slot === slot && item.status !== "cancelled");
+  }
+  function freeSlots(limit) {
+    const open = [];
+    pack.days.forEach((day) => {
+      pack.slots.forEach((slot) => {
+        if (!taken(day, slot)) open.push({ day, slot });
+      });
+    });
+    return open.slice(0, limit || 3);
   }
 
   function route() {
@@ -113,17 +122,14 @@
       <div class="grid g2" style="margin-top:12px">
         <div class="card">
           <h2>${t.today}</h2>
-          ${state.bookings.slice(0, 4).map((item) => `<p><span class="pill">${item.day} · ${item.slot}</span> ${item.name} · ${interestName(item.interest)}</p>`).join("")}
+          ${state.bookings.slice(0, 4).map((item) => `<p><span class="pill">${item.day} · ${item.slot}</span> ${escapeHtml(item.name)} · ${escapeHtml(interestName(item.interest))}</p>`).join("")}
         </div>
         <div class="card">
-          <h2>${t.demoNoteTitle}</h2>
-          <p class="muted">${t.demoNote}</p>
-          <p class="small muted">${t.noAdvice}</p>
+          <h2>${t.spacesTitle}</h2>
+          <p class="muted">${t.spacesLead}</p>
         </div>
       </div>
       <div class="card" style="margin-top:12px">
-        <h2>${t.spacesTitle}</h2>
-        <p class="muted">${t.spacesLead}</p>
         <div class="spaces">
           <figure><img src="../assets/img/wait.webp" alt=""><figcaption>${t.spaceWait}</figcaption></figure>
           <figure><img src="../assets/img/consult.webp" alt=""><figcaption>${t.spaceConsult}</figcaption></figure>
@@ -136,19 +142,21 @@
 
   function renderAssist() {
     const el = document.getElementById("assist");
+    const offer = state.offer;
     el.innerHTML = `<div class="grid g2">
       <div class="phone">
-        <div class="row" style="justify-content:space-between"><b>${pack.clinic}</b><span>22:40 · WhatsApp</span></div>
-        <div class="chat" id="chat">${state.chat.map((m) => `<div class="msg ${m.who}">${escapeHtml(m.text)}</div>`).join("")}</div>
-        <div class="row" id="chips">${pack.prompts.map((p) => `<button class="btn ghost" data-prompt="${p.id}">${escapeHtml(p.q)}</button>`).join("")}</div>
-        <form class="composer" id="chat-form"><input id="chat-input" maxlength="240" placeholder="${t.placeholder}" autocomplete="off"><button class="btn warm" type="submit">${t.send}</button></form>
+        <div class="phone-head"><b>${pack.clinic}</b><span>22:40 · WhatsApp</span></div>
+        <div class="chat" id="chat">
+          ${state.chat.map((m) => `<div class="msg ${m.who}">${escapeHtml(m.text)}</div>`).join("")}
+          ${offer ? `<div class="slot-row">${offer.slots.map((item) => `<button class="btn" type="button" data-chat-slot="${item.day}|${item.slot}">${item.day} · ${item.slot}</button>`).join("")}</div>` : ""}
+        </div>
+        <div class="chips" id="chips">${pack.prompts.map((p) => `<button class="btn ghost" data-prompt="${p.id}">${escapeHtml(p.q)}</button>`).join("")}</div>
+        <form class="composer" id="chat-form"><input id="chat-input" maxlength="240" placeholder="${state.awaitingName ? t.namePlaceholder : t.placeholder}" autocomplete="off"><button class="btn warm" type="submit">${t.send}</button></form>
       </div>
       <div class="card">
         <h2>${t.assistTitle}</h2>
         <p class="muted">${t.assistLead}</p>
-        <div id="lead" class="lead">${state.lastLead ? leadSummary(state.lastLead) : t.leadEmpty}</div>
-        <button class="btn" id="play-night" type="button">${t.playNight}</button>
-        <p class="small muted" style="margin-top:10px">${t.noAdvice}</p>
+        <div id="lead">${state.lastLead ? leadSummary(state.lastLead) : `<p class="muted">${t.leadEmpty}</p>`}</div>
       </div>
     </div>`;
     el.classList.add("on");
@@ -157,7 +165,14 @@
   }
 
   function leadSummary(lead) {
-    return `<b>${escapeHtml(lead.name)}</b><p>${escapeHtml(lead.need)}</p><p class="small">${stageLabel(lead.stage)} · ${escapeHtml(lead.channel)}</p>`;
+    return `<article class="lead">
+      <b>${escapeHtml(lead.name)}</b>
+      <dl>
+        <dt>Interés</dt><dd>${escapeHtml(lead.interest || lead.need)}</dd>
+        <dt>${t.stage}</dt><dd>${escapeHtml(stageLabel(lead.stage))}</dd>
+        <dt>${t.nextStep}</dt><dd>${escapeHtml(lead.next || t.nextDefault)}</dd>
+      </dl>
+    </article>`;
   }
 
   function renderBooking() {
@@ -187,7 +202,6 @@
       <div class="card">
         <h3>${t.bookingSideTitle}</h3>
         <p class="muted">${t.bookingSide}</p>
-        <p class="small muted">${t.sampleHours}</p>
       </div>
     </div>`;
     el.classList.add("on");
@@ -209,7 +223,6 @@
           <td><button class="btn ghost" type="button" data-follow="${quote.id}">${t.markFollow}</button></td>
         </tr>`).join("")}</tbody>
       </table></div>
-      <p class="small muted">${t.quotesNote}</p>
     </div>`;
     el.classList.add("on");
   }
@@ -226,7 +239,7 @@
   }
 
   function leadCard(lead) {
-    return `<article class="lead"><b>${escapeHtml(lead.name)}</b><div class="small muted">${escapeHtml(lead.need)}</div><div class="small">${escapeHtml(lead.channel)}</div>
+    return `<article class="lead"><b>${escapeHtml(lead.name)}</b><div class="small muted">${escapeHtml(lead.interest || lead.need)}</div><div class="small">${escapeHtml(lead.next || "")}</div>
       <label class="small">${t.stage}<select data-lead-stage="${lead.id}">${["new", "consult", "quote", "follow", "closed"].map((stage) => `<option value="${stage}" ${lead.stage === stage ? "selected" : ""}>${stageLabel(stage)}</option>`).join("")}</select></label></article>`;
   }
 
@@ -258,29 +271,102 @@
 
   function addChat(who, text) {
     state.chat.push({ who, text });
-    save();
+  }
+
+  function upsertLead(lead) {
+    const existing = state.leads.find((item) => item.id === lead.id || (item.name === lead.name && item.interest === lead.interest && lead.name !== t.guestName));
+    if (existing && lead.name !== t.guestName) {
+      Object.assign(existing, lead, { id: existing.id });
+      state.lastLead = existing;
+      return existing;
+    }
+    if (state.lastLead && state.lastLead.name === t.guestName && lead.name === t.guestName) {
+      Object.assign(state.lastLead, lead, { id: state.lastLead.id });
+      return state.lastLead;
+    }
+    state.leads.unshift(lead);
+    state.lastLead = lead;
+    return lead;
   }
 
   function qualify(prompt, trackId) {
+    state.offer = null;
+    state.awaitingName = null;
     addChat("out", prompt.q);
     addChat("in", prompt.a);
-    const lead = {
+    const lead = upsertLead({
       id: "lead-" + Date.now(),
       name: prompt.leadName,
       need: prompt.need,
+      interest: prompt.interest,
+      next: prompt.next,
       stage: prompt.stage || "new",
       channel: prompt.channel || "WhatsApp",
-    };
-    const existing = state.leads.find((item) => item.name === lead.name && item.need === lead.need);
-    if (existing) state.lastLead = existing;
-    else {
-      state.leads.unshift(lead);
-      state.lastLead = lead;
+    });
+    if (prompt.offerSlots) {
+      const slots = freeSlots(3);
+      if (slots.length) {
+        state.offer = { interest: prompt.interestId || "first", slots, leadId: lead.id };
+        lead.next = t.nextPickSlot;
+        lead.stage = "new";
+      }
     }
     if (prompt.handoff) notify(t.handoffNote + " " + lead.name, "crm");
     else notify(t.leadArrived + " " + lead.name, "crm");
     save();
     if (trackId) track("chat/" + trackId);
+    render();
+  }
+
+  function chooseChatSlot(day, slot) {
+    if (!state.offer || taken(day, slot)) return;
+    const interest = state.offer.interest;
+    state.offer = null;
+    state.awaitingName = { day, slot, interest };
+    addChat("out", day + " · " + slot);
+    addChat("in", t.askName);
+    if (state.lastLead) {
+      state.lastLead.next = t.nextAskName;
+      state.lastLead.interest = interestName(interest);
+    }
+    save();
+    track("chat/slot");
+    render();
+  }
+
+  function confirmChatName(name) {
+    const pending = state.awaitingName;
+    if (!pending) return;
+    if (taken(pending.day, pending.slot)) {
+      addChat("in", t.slotGone);
+      state.awaitingName = null;
+      state.offer = { interest: pending.interest, slots: freeSlots(3) };
+      save();
+      render();
+      return;
+    }
+    state.bookings.unshift({
+      id: "bk-" + Date.now(),
+      name,
+      interest: pending.interest,
+      day: pending.day,
+      slot: pending.slot,
+      status: "confirmed",
+    });
+    const lead = state.lastLead || {};
+    lead.name = name;
+    lead.interest = interestName(pending.interest);
+    lead.need = lead.interest + " · " + pending.day + " " + pending.slot;
+    lead.stage = "consult";
+    lead.next = t.nextAfterBook.replace("{day}", pending.day).replace("{slot}", pending.slot);
+    lead.channel = "WhatsApp";
+    state.lastLead = lead;
+    state.awaitingName = null;
+    addChat("out", name);
+    addChat("in", t.bookedChat.replace("{name}", name).replace("{day}", pending.day).replace("{slot}", pending.slot));
+    notify(t.bookingArrived + " " + name, "agenda");
+    save();
+    track("booking/confirm");
     render();
   }
 
@@ -291,19 +377,20 @@
     if (!name) { toast(t.needName); return; }
     if (!draft.slot) { toast(t.needSlot); return; }
     if (taken(draft.day, draft.slot)) { toast(t.slotTaken); draft.slot = ""; render(); return; }
-    const booking = {
+    state.bookings.unshift({
       id: "bk-" + Date.now(),
       name,
       interest: draft.interest,
       day: draft.day,
       slot: draft.slot,
       status: "confirmed",
-    };
-    state.bookings.unshift(booking);
+    });
     const lead = {
       id: "lead-" + Date.now(),
       name,
       need: interestName(draft.interest) + " · " + draft.day + " " + draft.slot,
+      interest: interestName(draft.interest),
+      next: t.nextAfterBook.replace("{day}", draft.day).replace("{slot}", draft.slot),
       stage: "consult",
       channel: t.webChannel,
     };
@@ -314,7 +401,6 @@
     save();
     track("booking/confirm");
     draft.slot = "";
-    toast(t.bookedToast);
     render();
   }
 
@@ -326,7 +412,11 @@
       const prompt = pack.prompts.find((p) => p.id === promptBtn.dataset.prompt);
       if (prompt) qualify(prompt, prompt.id);
     }
-    if (event.target.id === "play-night") qualify(pack.prompts[0], pack.prompts[0].id);
+    const chatSlot = event.target.closest("[data-chat-slot]");
+    if (chatSlot) {
+      const [day, slot] = chatSlot.dataset.chatSlot.split("|");
+      chooseChatSlot(day, slot);
+    }
     const dayBtn = event.target.closest("[data-day]");
     if (dayBtn) { draft.day = dayBtn.dataset.day; draft.slot = ""; render(); }
     const slotBtn = event.target.closest("[data-slot]");
@@ -339,11 +429,10 @@
         quote.status = "follow";
         quote.next = t.followNext;
         const lead = state.leads.find((item) => item.name === quote.name);
-        if (lead) lead.stage = "follow";
+        if (lead) { lead.stage = "follow"; lead.next = t.followNext; }
         notify(t.followDone + " " + quote.ref, "quotes");
         save();
         track("quote/follow");
-        toast(t.followDone);
         render();
       }
     }
@@ -381,6 +470,10 @@
     const text = input.value.trim();
     if (!text) return;
     input.value = "";
+    if (state.awaitingName) {
+      confirmChatName(text);
+      return;
+    }
     const lower = text.toLowerCase();
     const prompt = pack.prompts.find((p) => lower.includes(p.match)) || pack.fallback;
     qualify({ ...prompt, q: text }, "");
@@ -391,7 +484,6 @@
     draft = { interest: pack.interests[0].id, day: "", slot: "", name: "" };
     save();
     render();
-    toast(t.resetDone);
     track("reset");
   });
 
