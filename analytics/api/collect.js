@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { cors, readBody, send, clientIp, geoFrom } from "../lib/http.js";
 import { isBotUa, parseUa } from "../lib/bots.js";
 import { referrerSource } from "../lib/classify.js";
-import { mergeVisit, readVisit, saveVisit } from "../lib/store.js";
+import { upsertVisit } from "../lib/store.js";
 
 function clean(value, max = 80) {
   return String(value || "").replace(/\s+/g, " ").trim().slice(0, max);
@@ -46,8 +46,11 @@ export default async function handler(req, res) {
     demo: clean(body.demo, 80) || "desconocida",
     lang: clean(body.lang, 8),
     path: clean(body.path, 180),
+    paths: body.path ? [clean(body.path, 180)] : [],
     prospect: clean(body.prospect, 60).toLowerCase().replace(/[^a-z0-9-]/g, ""),
     internal: Boolean(body.internal),
+    // Test events: prospect tag starting with bmaudit- or an explicit test flag. Hidden from the summary.
+    test: Boolean(body.test) || /^bmaudit-/.test(clean(body.prospect, 60).toLowerCase()),
     bot: Boolean(body.bot) || isBotUa(ua),
     city: geo.city,
     region: geo.region,
@@ -67,15 +70,16 @@ export default async function handler(req, res) {
     ipHash: hashIp(clientIp(req)),
     ua,
   };
+  // Own devices are not stored (the tracker no longer sends them either).
+  if (incoming.internal && !incoming.test) {
+    send(res, 204, "");
+    return;
+  }
   try {
-    const existing = await readVisit(id, incoming.ts);
-    const visit = mergeVisit(existing, incoming);
-    if (visit.bot) visit.kind = "bot";
-    else if (visit.internal) visit.kind = "interno";
-    else visit.kind = "prospecto";
-    await saveVisit(visit);
+    await upsertVisit(incoming);
     send(res, 204, "");
   } catch (error) {
+    console.error("collect store error", error && error.message);
     send(res, 500, { error: "store" });
   }
 }
